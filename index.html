@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cosa Vera</title>
+<meta name="description" content="Cosa Vera — svědectví, ne motivace. Devět pravd o penězích, respektu a poctivý cestě, který ti nikdo neřekl nahlas." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#0e1310;
+    --surface:#161c17;
+    --surface-2:#1f261f;
+    --parchment:#ece2c8;
+    --parchment-dim:#a89c7c;
+    --gold:#b3893f;
+    --gold-bright:#dab567;
+    --oxblood:#8a2a34;
+    --oxblood-bright:#a83a45;
+    --line:rgba(236,226,200,0.14);
+    --line-strong:rgba(236,226,200,0.24);
+    --shadow: 0 30px 60px -30px rgba(0,0,0,0.7);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--parchment);
+    font-family:'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{ text-wrap:balance; margin:0; }
+  p{ text-wrap:pretty; }
+  a{ color:inherit; }
+
+  .display{ font-family:'Bodoni Moda', 'Playfair Display', serif; }
+  .mono{ font-family:'IBM Plex Mono', ui-monospace, monospace; }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:3;
+    opacity:0.05; mix-blend-mode:overlay;
+  }
+
+  /* ---------- spine (bookmark ribbon) ---------- */
+  .spine{
+    position:fixed; left:0; top:0; bottom:0; width:5px; z-index:40;
+    background:linear-gradient(var(--surface-2), var(--surface-2)) padding-box;
+  }
+  .spine::before{
+    content:""; position:absolute; inset:0; background:var(--line);
+  }
+  .spine-fill{
+    position:absolute; left:0; top:0; width:100%; height:0%;
+    background:linear-gradient(180deg, var(--oxblood-bright), var(--gold));
+    transition:height .05s linear;
+  }
+  .spine-pin{
+    position:fixed; left:5px; top:0%; z-index:41;
+    transform:translateY(-50%);
+    display:flex; align-items:center; gap:10px;
+    transition:top .08s linear;
+    pointer-events:none;
+  }
+  .spine-pin .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--gold-bright);
+    box-shadow:0 0 0 3px var(--ground), 0 0 12px 2px color-mix(in srgb, var(--gold-bright) 70%, transparent);
+  }
+  .spine-pin .tag{
+    font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--parchment-dim); white-space:nowrap;
+    background:color-mix(in srgb, var(--ground) 85%, transparent);
+    padding:3px 8px 3px 0;
+  }
+  @media (max-width:720px){ .spine-pin .tag{ display:none; } }
+
+  /* ---------- desk scene: writes while you read, closes into the book ---------- */
+  .desk-scene{
+    display:none;
+    position:fixed; right:4vw; top:50%;
+    transform:translateY(-50%);
+    width:220px; z-index:12;
+    pointer-events:none;
+    flex-direction:column; align-items:center; gap:10px;
+    opacity:0.92;
+  }
+  @media (min-width:1360px) and (prefers-reduced-motion: no-preference){
+    .desk-scene{ display:flex; }
+  }
+  .desk-scene svg{ width:100%; height:auto; overflow:visible; }
+  .desk-caption{
+    font-family:'IBM Plex Mono', monospace; font-size:9px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--parchment-dim); opacity:0.7;
+  }
+  #bookClosed, #bookOpen, #pen{ transform-box:fill-box; transform-origin:center; }
+  #bookOpen, #pen{ opacity:0; }
+
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px clamp(24px,6vw,72px) 20px clamp(34px,7vw,84px);
+    background:color-mix(in srgb, var(--ground) 82%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .topbar.scrolled{ border-color:var(--line); background:color-mix(in srgb, var(--ground) 93%, transparent); }
+  .topbar .mark{
+    display:flex; align-items:center; gap:10px;
+    font-size:15px; letter-spacing:0.06em;
+  }
+  .topbar .mark .seal{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; color:var(--gold-bright); flex:none;
+  }
+  .topbar nav{ display:flex; gap:clamp(16px,3vw,30px); font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--parchment-dim); }
+  .topbar nav a{ text-decoration:none; transition:color .15s ease; }
+  .topbar nav a:hover, .topbar nav a:focus-visible{ color:var(--gold-bright); }
+  .topbar nav a:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; border-radius:2px; }
+  @media (max-width:700px){
+    .topbar nav{ gap:14px; font-size:10px; letter-spacing:0.1em; }
+    .topbar .wordtext{ display:none; }
+  }
+  @media (max-width:400px){
+    .topbar nav{ gap:10px; font-size:9px; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:clamp(64px,12vw,140px) clamp(24px,6vw,72px) clamp(76px,12vw,140px) clamp(34px,7vw,84px);
+    position:relative;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(560px circle at var(--mx,30%) var(--my,15%), color-mix(in srgb, var(--gold) 12%, transparent), transparent 65%);
+    pointer-events:none;
+    transition:background .4s ease;
+  }
+  @media (prefers-reduced-motion: reduce){ .hero::before{ display:none; } }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:11px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--gold-bright); font-weight:600;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--gold); }
+
+  .hero-title{
+    font-weight:700; font-style:italic;
+    font-size:clamp(60px,13vw,150px);
+    line-height:0.92;
+    letter-spacing:0.005em;
+    margin-top:20px;
+    color:var(--parchment);
+  }
+  .hero-title .n{ font-style:normal; font-weight:900; }
+
+  .hero-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--parchment-dim);
+    margin-top:22px;
+  }
+
+  .hero-lead{
+    margin-top:34px;
+    max-width:62ch;
+    font-size:clamp(19px,2.3vw,25px);
+    line-height:1.55;
+    color:var(--parchment);
+    font-weight:300;
+  }
+  .hero-lead em{ font-style:italic; color:var(--gold-bright); }
+
+  .hero-cue{
+    margin-top:44px;
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--parchment-dim); text-decoration:none;
+    border-bottom:1px solid var(--line-strong);
+    padding-bottom:6px;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .hero-cue:hover{ color:var(--gold-bright); border-color:var(--gold); }
+  .hero-cue svg{ animation:bob 1.8s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(4px);} }
+
+  /* ---------- torn divider ---------- */
+  .tear{
+    height:22px;
+    background:
+      linear-gradient(135deg, transparent 50%, var(--ground) 50%) 0 0/16px 22px repeat-x,
+      linear-gradient(-135deg, transparent 50%, var(--ground) 50%) 0 0/16px 22px repeat-x,
+      var(--surface);
+    background-position: 0 -11px, 0 -11px, 0 0;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{
+    opacity:0; transform:translateY(22px);
+    transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- chapters ---------- */
+  .chapter{
+    position:relative;
+    background:var(--surface);
+    padding:clamp(72px,11vw,128px) clamp(24px,6vw,72px) clamp(72px,11vw,128px) clamp(34px,7vw,84px);
+  }
+  .chapter:nth-of-type(even){ background:var(--surface); }
+
+  .chapter-grid{
+    display:grid;
+    grid-template-columns:minmax(120px,240px) 1fr;
+    gap:clamp(8px,3vw,32px);
+    align-items:start;
+    max-width:1080px;
+  }
+  .chapter-num{
+    font-family:'Bodoni Moda', serif;
+    font-weight:800;
+    font-size:clamp(120px,16vw,220px);
+    line-height:0.8;
+    color:transparent;
+    -webkit-text-stroke:1.4px var(--gold);
+    letter-spacing:-0.02em;
+    margin-top:-0.06em;
+  }
+  .chapter-label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--parchment-dim);
+    margin-top:6px;
+  }
+  .chapter-body h2{
+    font-family:'Bodoni Moda', serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:clamp(28px,4vw,44px);
+    color:var(--parchment);
+    margin-bottom:20px;
+  }
+  .chapter-body p{
+    font-size:clamp(16px,1.9vw,18px);
+    line-height:1.75;
+    color:var(--parchment-dim);
+    max-width:62ch;
+  }
+  .chapter-body p + p{ margin-top:16px; }
+  .chapter-body p strong{ color:var(--parchment); font-weight:500; }
+
+  .pull{
+    margin-top:28px;
+    max-width:44ch;
+    padding-left:20px;
+    border-left:2px solid var(--gold);
+    font-family:'Bodoni Moda', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(19px,2.2vw,24px);
+    color:var(--gold-bright);
+    line-height:1.4;
+  }
+
+  @media (max-width:680px){
+    .chapter-grid{ grid-template-columns:1fr; }
+    .chapter-num{ font-size:clamp(88px,28vw,120px); }
+  }
+
+  /* ---------- epilogue ---------- */
+  .epilogue{
+    padding:clamp(72px,11vw,128px) clamp(24px,6vw,72px) clamp(72px,11vw,128px) clamp(34px,7vw,84px);
+    background:var(--ground);
+    text-align:left;
+  }
+  .epilogue .chapter-label{ color:var(--oxblood-bright); }
+  .epilogue h2{
+    font-family:'Bodoni Moda', serif;
+    font-style:italic; font-weight:700;
+    font-size:clamp(30px,4.4vw,48px);
+    margin-top:10px; max-width:20ch;
+  }
+  .epilogue p{
+    margin-top:22px;
+    max-width:60ch;
+    font-size:clamp(17px,2vw,19px);
+    line-height:1.75;
+    color:var(--parchment-dim);
+  }
+  .epilogue p + p{ margin-top:14px; }
+
+  /* ---------- offer ---------- */
+  .offer{
+    padding:clamp(80px,12vw,140px) clamp(24px,6vw,72px) clamp(80px,12vw,140px) clamp(34px,7vw,84px);
+    background:var(--surface);
+    border-top:1px solid var(--line);
+  }
+  .offer-grid{
+    display:grid;
+    grid-template-columns:minmax(220px,340px) 1fr;
+    gap:clamp(40px,7vw,80px);
+    align-items:center;
+    max-width:1180px;
+  }
+  @media (max-width:820px){ .offer-grid{ grid-template-columns:1fr; } }
+
+  /* book object */
+  .book-wrap{ perspective:1400px; display:flex; justify-content:center; position:relative; }
+  .assemble-piece{
+    position:absolute; inset:0;
+    transform-style:preserve-3d;
+    will-change:transform, opacity;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .assemble-piece{ transition:transform .1s linear, opacity .1s linear; }
+  }
+  .assemble-frag{
+    position:absolute; z-index:5;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--parchment-dim);
+    background:var(--surface-2);
+    border:1px solid var(--line-strong);
+    border-radius:3px;
+    padding:6px 10px;
+    pointer-events:none;
+    opacity:0;
+    will-change:transform, opacity;
+  }
+  .assemble-frag .redact{ background:#08100b; color:#08100b; border-radius:1px; }
+  .assemble-frag-stamp{
+    font-weight:600; letter-spacing:0.16em;
+    color:var(--oxblood-bright);
+    border-color:var(--oxblood-bright);
+    background:transparent;
+  }
+  #fragA{ top:10%; left:-8%; }
+  #fragB{ top:64%; left:-14%; }
+  #fragC{ top:36%; right:-16%; }
+  @media (max-width:640px){ .assemble-frag{ display:none; } }
+  .book{
+    width:min(260px,80vw); aspect-ratio:3/4.3;
+    position:relative;
+    transform-style:preserve-3d;
+    transform:rotateY(-14deg) rotateX(2deg);
+    transition:transform .3s ease;
+  }
+  .book-pages{
+    position:absolute; inset:6px -10px 6px 0;
+    background:repeating-linear-gradient(90deg, #d8cba3 0 2px, #c9bb90 2px 4px);
+    border-radius:1px;
+    box-shadow:2px 2px 0 rgba(0,0,0,0.3);
+  }
+  .book-cover{
+    position:relative; width:100%; height:100%;
+    background:
+      radial-gradient(120% 90% at 15% 10%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 60%),
+      linear-gradient(160deg, #16241a, #0b1210 70%);
+    border:1px solid var(--line-strong);
+    border-radius:2px;
+    box-shadow:var(--shadow), inset 0 0 0 1px rgba(236,226,200,0.06);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:24px;
+  }
+  .book-cover .seal{
+    width:52px; height:52px; border-radius:50%; border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bodoni Moda',serif; font-weight:700; font-size:16px; color:var(--gold-bright);
+    margin-bottom:18px;
+  }
+  .book-cover .btitle{
+    font-family:'Bodoni Moda', serif; font-weight:800; font-style:italic;
+    font-size:clamp(26px,4vw,32px); color:var(--gold-bright); line-height:1.05;
+  }
+  .book-cover .bsub{
+    margin-top:10px; font-family:'IBM Plex Mono', monospace; font-size:9px;
+    letter-spacing:0.16em; text-transform:uppercase; color:var(--parchment-dim);
+  }
+  .book-spine{
+    position:absolute; left:-14px; top:6px; bottom:6px; width:14px;
+    background:linear-gradient(90deg, #0a0f0c, #16221a);
+    border-radius:2px 0 0 2px;
+    transform:rotateY(90deg) translateZ(7px) translateX(-7px);
+    transform-origin:right center;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .book-spine span{
+    writing-mode:vertical-rl; transform:rotate(180deg);
+    font-family:'IBM Plex Mono', monospace; font-size:9px; letter-spacing:0.18em;
+    color:var(--gold); text-transform:uppercase;
+  }
+
+  .book-wrap{ flex-direction:column; align-items:center; }
+  .book{ cursor:pointer; }
+  .book:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:6px; }
+  .book-hint{
+    display:block; text-align:center; margin-top:18px;
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--parchment-dim); opacity:0.75;
+    transition:opacity .3s ease;
+  }
+  .book-hint[hidden]{ display:none; }
+  .book-peek{
+    margin-top:18px;
+    width:min(260px,80vw);
+    background:var(--surface-2);
+    border:1px solid var(--line-strong);
+    border-radius:6px;
+    padding:16px 18px;
+    box-shadow:var(--shadow);
+    animation:declassIn .4s cubic-bezier(.16,1,.3,1);
+  }
+  .book-peek[hidden]{ display:none; }
+  .peek-label{
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:9px;
+    letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-bright);
+    margin-bottom:8px;
+  }
+  .book-peek p{
+    font-family:'Bodoni Moda', serif; font-style:italic; font-weight:500;
+    font-size:14px; line-height:1.5; color:var(--parchment); margin:0;
+  }
+
+  .offer-copy .chapter-label{ color:var(--gold-bright); }
+  .offer-copy h2{
+    font-family:'Bodoni Moda', serif; font-style:italic; font-weight:700;
+    font-size:clamp(30px,4.6vw,50px); margin-top:10px;
+  }
+  .offer-copy .osub{
+    margin-top:10px; font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:0.1em; color:var(--parchment-dim);
+  }
+  .offer-list{ list-style:none; margin:28px 0 0; padding:0; display:flex; flex-direction:column; gap:14px; max-width:52ch; }
+  .offer-list li{
+    display:flex; gap:12px; align-items:baseline;
+    font-size:16px; line-height:1.5; color:var(--parchment);
+  }
+  .offer-list li::before{
+    content:"—"; color:var(--gold); flex:none; font-weight:600;
+  }
+  .offer-price{
+    margin-top:32px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+  }
+  .offer-price .amount{
+    font-family:'Bodoni Moda', serif; font-weight:800; font-size:clamp(34px,4vw,44px);
+    color:var(--gold-bright);
+  }
+  .offer-price .note{ font-size:13px; color:var(--parchment-dim); }
+
+  /* payment stamps */
+  .pay-methods{ margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
+  .pay-methods .stamp{
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--parchment-dim);
+    border:1px solid var(--line-strong); border-radius:999px;
+    padding:6px 14px;
+  }
+  .pay-methods[hidden]{ display:none; }
+
+  /* offer as the one true pricing card */
+  .offer-copy{
+    background:var(--surface-2);
+    border:1px solid var(--line-strong);
+    border-radius:14px;
+    padding:clamp(32px,4.5vw,52px);
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .offer-copy::before{
+    content:""; position:absolute; top:14px; right:14px; bottom:14px; left:14px;
+    border:1px solid var(--line); border-radius:8px; pointer-events:none;
+  }
+
+  /* ---------- promise: co dostaneš / co ne ---------- */
+  .promise{
+    padding:clamp(72px,11vw,128px) clamp(24px,6vw,72px) clamp(72px,11vw,128px) clamp(34px,7vw,84px);
+    background:var(--surface);
+  }
+  .promise-head{ max-width:760px; }
+  .promise-head h2{
+    font-family:'Bodoni Moda', serif; font-style:italic; font-weight:700;
+    font-size:clamp(28px,4vw,44px); margin-top:10px; text-wrap:balance;
+  }
+  .promise-grid{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:clamp(28px,5vw,56px);
+    margin-top:clamp(36px,5vw,56px);
+    max-width:920px;
+  }
+  .promise-col-label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .promise-not .promise-col-label{ color:var(--oxblood-bright); }
+  .promise-yes .promise-col-label{ color:var(--gold-bright); }
+  .promise-col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .promise-col li{ font-size:15px; line-height:1.5; display:flex; gap:10px; }
+  .promise-not li{
+    color:var(--parchment-dim);
+    text-decoration:line-through;
+    text-decoration-color:var(--oxblood-bright);
+    text-decoration-thickness:1px;
+    opacity:0.75;
+  }
+  .promise-not li::before{ content:"×"; color:var(--oxblood-bright); flex:none; font-weight:600; text-decoration:none; }
+  .promise-yes li{ color:var(--parchment); }
+  .promise-yes li::before{ content:"—"; color:var(--gold); flex:none; font-weight:600; }
+  @media (max-width:600px){
+    .promise-grid{ grid-template-columns:1fr; gap:32px; }
+  }
+
+  /* ---------- interlude: redacted file fragment ---------- */
+  .interlude{
+    position:relative;
+    overflow:hidden;
+    padding:clamp(50px,8vw,84px) clamp(24px,6vw,72px) clamp(50px,8vw,84px) clamp(34px,7vw,84px);
+    background:
+      repeating-linear-gradient(0deg, rgba(236,226,200,0.025) 0 1px, transparent 1px 3px),
+      var(--ground);
+  }
+  .interlude-stamp{
+    position:absolute; top:18%; right:6%;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(24px,4vw,40px);
+    font-weight:600; letter-spacing:0.22em;
+    color:var(--oxblood-bright);
+    border:3px solid var(--oxblood-bright);
+    padding:8px 18px;
+    opacity:0.4;
+    transform:translateY(40px);
+    pointer-events:none;
+    white-space:nowrap;
+  }
+  .interlude-head{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--parchment-dim);
+    display:flex; gap:16px; flex-wrap:wrap;
+    padding-bottom:18px; margin-bottom:26px;
+    border-bottom:1px dashed var(--line-strong);
+    max-width:640px;
+  }
+  .interlude-sheet{
+    max-width:640px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; line-height:2.1; letter-spacing:0.01em;
+    color:var(--parchment-dim);
+  }
+  .interlude-sheet .field{ display:block; }
+  .interlude-sheet .field b{
+    color:var(--parchment); font-weight:600; letter-spacing:0.06em;
+  }
+  .interlude-sheet .redact{
+    display:inline-block;
+    background:#08100b;
+    color:#08100b;
+    border-radius:1px;
+    box-shadow:inset 0 0 0 1px rgba(236,226,200,0.05);
+    user-select:none;
+  }
+  .interlude-note{
+    margin-top:26px;
+    max-width:56ch;
+    font-family:'Bodoni Moda', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(18px,2.2vw,22px);
+    line-height:1.6;
+    color:var(--gold-bright);
+  }
+
+  .declass{ margin-top:28px; max-width:56ch; }
+  .declass-blocked{ display:flex; flex-direction:column; gap:9px; margin-bottom:18px; }
+  .declass-blocked span{ display:block; height:13px; background:#08100b; border-radius:1px; }
+  .declass-blocked span:nth-child(1){ width:100%; }
+  .declass-blocked span:nth-child(2){ width:88%; }
+  .declass-blocked span:nth-child(3){ width:52%; }
+  .declass-reveal{
+    font-family:'Bodoni Moda', serif; font-style:italic; font-weight:500;
+    font-size:clamp(17px,2vw,20px); line-height:1.6;
+    color:var(--gold-bright);
+    margin:0 0 18px;
+    animation:declassIn .6s cubic-bezier(.16,1,.3,1);
+  }
+  @keyframes declassIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:translateY(0); } }
+  .declass-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:11px 20px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:transparent;
+    color:var(--parchment-dim);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;
+    cursor:pointer;
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .declass-btn:hover{ border-color:var(--gold); color:var(--gold-bright); background:color-mix(in srgb, var(--gold) 8%, transparent); }
+  .declass-btn:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; }
+  .declass.revealed .declass-blocked,
+  .declass.revealed .declass-btn{ display:none; }
+
+  /* ---------- newsletter ---------- */
+  .newsletter{
+    padding:clamp(72px,11vw,128px) clamp(24px,6vw,72px) clamp(72px,11vw,128px) clamp(34px,7vw,84px);
+    background:var(--ground);
+    border-top:1px solid var(--line);
+  }
+  .newsletter-grid{
+    max-width:720px;
+  }
+  .newsletter .chapter-label{ color:var(--oxblood-bright); }
+  .newsletter h2{
+    font-family:'Bodoni Moda', serif; font-style:italic; font-weight:700;
+    font-size:clamp(26px,3.8vw,40px); margin-top:10px; max-width:18ch;
+  }
+  .newsletter p.lede{
+    margin-top:16px; max-width:56ch; font-size:16px; line-height:1.7; color:var(--parchment-dim);
+  }
+  .nl-form{ margin-top:28px; max-width:480px; }
+  .nl-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .nl-row input[type="email"]{
+    flex:1 1 220px;
+    background:var(--surface-2);
+    border:1px solid var(--line-strong);
+    border-radius:999px;
+    padding:13px 22px;
+    font-family:'Schibsted Grotesk', sans-serif; font-size:16px;
+    color:var(--parchment);
+  }
+  .nl-row input[type="email"]::placeholder{ color:var(--parchment-dim); opacity:0.7; }
+  .nl-row input[type="email"]:focus, .nl-consent input:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .nl-row .btn{ margin-top:0; flex:none; }
+  .nl-consent{
+    margin-top:14px; display:flex; gap:10px; align-items:flex-start;
+    font-size:12.5px; line-height:1.5; color:var(--parchment-dim);
+  }
+  .nl-consent input{ margin-top:3px; flex:none; accent-color:var(--gold); }
+  .nl-note{
+    margin-top:14px; font-size:13px; color:var(--gold-bright);
+  }
+  .nl-note[hidden]{ display:none; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    margin-top:26px;
+    padding:17px 34px;
+    border-radius:999px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;
+    text-decoration:none;
+    white-space:nowrap;
+    background:var(--gold);
+    color:#141810;
+    border:1px solid var(--gold);
+    transition:transform .15s ease, background .15s ease, box-shadow .25s ease;
+  }
+  @media (max-width:380px){
+    .btn{ padding:15px 22px; font-size:10px; letter-spacing:0.1em; }
+  }
+  .btn:hover{
+    background:var(--gold-bright);
+    transform:translateY(-2px);
+    box-shadow:0 16px 32px -14px color-mix(in srgb, var(--gold-bright) 60%, transparent);
+  }
+  .btn:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; }
+  .offer-fine{ margin-top:16px; font-size:12px; color:var(--parchment-dim); max-width:44ch; line-height:1.6; }
+  .offer-cta-line{
+    margin-top:22px; max-width:42ch;
+    font-family:'Bodoni Moda', serif; font-style:italic; font-weight:600;
+    font-size:clamp(16px,1.9vw,19px); line-height:1.4;
+    color:var(--gold-bright);
+  }
+
+  footer{
+    padding:26px clamp(24px,6vw,72px) 26px clamp(34px,7vw,84px);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.06em; color:var(--parchment-dim);
+    border-top:1px solid var(--line);
+    background:var(--ground);
+  }
+</style>
+</head>
+<body>
+
+<svg class="grain" width="100%" height="100%">
+  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#n)"/>
+</svg>
+
+<div class="spine"><div class="spine-fill" id="spineFill"></div></div>
+<div class="spine-pin" id="spinePin"><span class="dot"></span><span class="tag" id="spineTag">Předmluva</span></div>
+
+<div class="desk-scene" id="deskScene" aria-hidden="true">
+  <svg viewBox="0 0 240 300" width="240" height="300">
+    <line x1="14" y1="230" x2="226" y2="230" stroke="#8a6a2f" stroke-width="1.3" stroke-linecap="round"/>
+    <line x1="30" y1="230" x2="20" y2="284" stroke="#8a6a2f" stroke-width="1.1"/>
+    <line x1="210" y1="230" x2="220" y2="284" stroke="#8a6a2f" stroke-width="1.1"/>
+
+    <g id="bookClosed" transform="translate(120,214) rotate(-4)">
+      <rect x="27" y="8" width="4" height="15" fill="#8a2a34"/>
+      <rect x="-38" y="-10" width="76" height="20" rx="2" fill="#151d16" stroke="#b3893f" stroke-width="1.2"/>
+      <line x1="0" y1="-10" x2="0" y2="10" stroke="#b3893f" stroke-width="1"/>
+      <circle cx="0" cy="0" r="4.5" fill="none" stroke="#dab567" stroke-width="0.8"/>
+      <text x="0" y="1.6" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="4.2" fill="#dab567">CV</text>
+    </g>
+
+    <g id="bookOpen" transform="translate(120,212)">
+      <path d="M -42,-8 L -4,-12 L -4,14 L -42,18 Z" fill="#efe6cf" fill-opacity="0.05" stroke="#b3893f" stroke-width="1"/>
+      <path d="M 42,-8 L 4,-12 L 4,14 L 42,18 Z" fill="#efe6cf" fill-opacity="0.05" stroke="#b3893f" stroke-width="1"/>
+      <line x1="-4" y1="-12" x2="4" y2="-12" stroke="#b3893f" stroke-width="1"/>
+      <path id="wLine1" d="M 9,-3 C 18,-5 27,-2 35,-4" stroke="#dab567" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path id="wLine2" d="M 9,3 C 17,1 26,4 33,2" stroke="#dab567" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path id="wLine3" d="M 9,9 C 19,7 28,10 38,8" stroke="#dab567" stroke-width="1" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <g id="pen" transform="translate(96,176) rotate(-38)">
+      <line x1="0" y1="0" x2="46" y2="0" stroke="#e9d6a3" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 46,0 L 40,-3 L 40,3 Z" fill="#8a2a34"/>
+    </g>
+  </svg>
+  <span class="desk-caption">Psáno potichu.</span>
+</div>
+
+<div class="topbar" id="topbar">
+  <span class="mark"><span class="seal">CV</span><span class="mono wordtext">COSA&nbsp;VERA</span></span>
+  <nav>
+    <a href="#predmluva">Předmluva</a>
+    <a href="#kapitola-1">Kapitoly</a>
+    <a href="#kniha">Kniha</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <span class="eyebrow reveal in-view">Svědectví. Bez podpisu.</span>
+  <h1 class="hero-title reveal in-view" style="transition-delay:.08s">Cosa <span class="n">Vera</span></h1>
+  <p class="hero-sub reveal in-view" style="transition-delay:.16s">/ ital. „ta pravá věc" — to, co zůstane, když zhasnou světla</p>
+  <p class="hero-lead reveal in-view" style="transition-delay:.24s">
+    Neřeknu ti, jak se jmenuju. Nepotřebuješ to vědět. Potřebuješ slyšet
+    tohle — <em>nejsi unavenej. Jsi pohodlnej. A pohodlí tě zabíjí pomaleji
+    než cokoliv jinýho, co znáš.</em>
+  </p>
+  <a class="hero-cue reveal in-view" href="#predmluva" style="transition-delay:.32s">
+    Otevři knihu
+    <svg width="12" height="16" viewBox="0 0 12 16" fill="none"><path d="M6 1v13M1 9l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</header>
+
+<div class="tear"></div>
+
+<section class="chapter" id="predmluva" data-chapter="Předmluva">
+  <div class="chapter-grid">
+    <div class="reveal">
+      <div class="chapter-num">0</div>
+    </div>
+    <div class="chapter-body reveal" style="transition-delay:.1s">
+      <h2>Pohled do zrcadla</h2>
+      <p>Znáš to. Vstaneš, slíbíš si, že dneska bude jinej den. V poledne
+      jsi zpátky u telefonu a scrolluješ přes životy lidí, co to podle
+      všeho už vyřešili. Večer si řekneš, že zejtra. Zejtra řekneš to
+      samý.</p>
+      <p>Není to lenost. Je to strach — že se pustíš naplno, a stejně to
+      nebude stačit. Takže radši nezačneš vůbec. Aspoň se nemusíš dívat,
+      jak selháváš na plnej výkon.</p>
+      <p>Okolí ti mezitím radí, ať se „nezblázníš", ať to bereš v klidu, že
+      máš čas. Máš. Jenže ten čas neběží pro tebe. Běží vedle tebe — a
+      každej den, kdy nic neuděláš, ho posouvá dál. Bez tebe.</p>
+      <div class="pull">„Pohodlí je strach v lepším oblečení.“</div>
+    </div>
+  </div>
+</section>
+
+<div class="tear"></div>
+
+<section class="chapter" id="kapitola-1" data-chapter="Kapitola I">
+  <div class="chapter-grid">
+    <div class="reveal">
+      <div class="chapter-num">I</div>
+    </div>
+    <div class="chapter-body reveal" style="transition-delay:.1s">
+      <h2>Půjčka na auto není úspěch</h2>
+      <p>Většina kluků si v mladým věku vezme půjčku na auto, aby se cejtili
+      jako něco víc. Sednou si za volant, stáhnou okno, a na chvíli to
+      funguje — lidi se otočej, někdo se usměje o vteřinu dýl. Jenže za
+      měsíc přijde splátka. A pak další. A další ještě dlouho potom, co ten
+      pocit dávno vyprchal.</p>
+      <p>Skutečnej úspěch není auto na dluh. Je to účet, kterej neklesne
+      pod nulu, i když se něco pokazí. Peníze, co mohly jít do splátek, patří
+      radši někam, kde rostou — ne někam, kde jenom stojej na parkovišti a
+      ztrácej hodnotu každej rok, co je vlastníš.</p>
+      <p>Nikdo nevidí rozdíl mezi klukem v leasovaným autě a klukem, co si
+      ho prostě nemůže dovolit. Pozná se to až za deset let, kdy jeden z
+      nich pořád splácí a druhej si kupuje auto v hotovosti — bez rozmyslu,
+      protože už dávno vyřešil to důležitější.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="kapitola-2" data-chapter="Kapitola II">
+  <div class="chapter-grid">
+    <div class="reveal">
+      <div class="chapter-num">II</div>
+    </div>
+    <div class="chapter-body reveal" style="transition-delay:.1s">
+      <h2>Ulice tě nezradí. Lidi jo.</h2>
+      <p>Online ti budou vykládat o týmu, co táhne za jeden provaz. Realita
+      je jednodušší: většina lidí kolem tebe zmizí ve chvíli, kdy přestaneš
+      bejt k něčemu dobrej. Netvař se překvapeně. To není zrada. To je
+      pravidlo, který ti nikdo neřekl nahlas.</p>
+      <p>Důvěra se nedá objednat, ani slíbit v e-mailu. Buduje se v tichu,
+      roky předtím, než ji vůbec budeš potřebovat — a nikdo ti nedá vědět,
+      že jsi na dobrý cestě, dokud nebude pozdě couvnout.</p>
+      <div class="pull">„Důvěru nekoupíš. Odpracuješ ji roky předtím, než víš, že ji budeš potřebovat.“</div>
+    </div>
+  </div>
+</section>
+
+<div class="tear"></div>
+
+<section class="chapter" id="kapitola-3" data-chapter="Kapitola III">
+  <div class="chapter-grid">
+    <div class="reveal">
+      <div class="chapter-num">III</div>
+    </div>
+    <div class="chapter-body reveal" style="transition-delay:.1s">
+      <h2>Respekt se nežebrá</h2>
+      <p>Pozornost a respekt vypadaj na displeji telefonu stejně. Nejsou.
+      Pozornost ti dá cizí člověk za tři vteřiny scrollování. Respekt ti dá
+      člověk, co tě sleduje roky a ani jednou tě neviděl padnout tak, aby si
+      o tobě přestal myslet svoje.</p>
+      <p>Kdo potřebuje publikum, aby si věřil, nevěří si vůbec. Jenom to
+      ještě neřekl nahlas — možná ani sám sobě.</p>
+    </div>
+  </div>
+</section>
+
+<section class="interlude reveal">
+  <span class="interlude-stamp">DŮVĚRNÉ</span>
+  <div class="interlude-head">
+    <span>FRAGMENT SPISU</span><span>·</span><span>STRANA 14 Z ██</span><span>·</span><span>NEVEŘEJNÉ</span>
+  </div>
+  <div class="interlude-sheet">
+    <span class="field"><b>SPIS Č.:</b> 07–<span class="redact">████</span></span>
+    <span class="field"><b>JMÉNO:</b> <span class="redact">████████████████</span></span>
+    <span class="field"><b>MÍSTO:</b> <span class="redact">████████</span>, okres <span class="redact">████████</span></span>
+    <span class="field"><b>DŮVOD ZÁZNAMU:</b> dodržel slovo, i když ho to stálo víc, než kdy přizná.</span>
+    <span class="field"><b>POZN. VYŠETŘOVATELE:</b> sledovaný subjekt si nikdy <span class="redact">██████████████</span>. Ani jednou. To je na něm ze všeho <span class="redact">████████████</span> nejvíc znepokojivý.</span>
+  </div>
+  <p class="interlude-note">Zbytek spisu se ke čtenářům dostává jinak. Tenhle kousek unikl náhodou.</p>
+
+  <div class="declass" id="declass">
+    <div class="declass-blocked" id="declassBlocked" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <p class="declass-reveal" id="declassReveal" hidden>Když se ho zeptali, proč to celý dělá, řekl jenom: „Protože mi jednou
+    někdo řekl pravdu, a nikdo jinej to předtím neudělal.“ Pak už nepromluvil.</p>
+    <button class="declass-btn" id="declassBtn" type="button">
+      <span class="declass-btn-label">Požádat o odtajnění</span>
+      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M3 6V4a3 3 0 016 0v2M1.5 6h9v7h-9V6z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</section>
+
+<div class="tear"></div>
+
+<section class="chapter" id="kapitola-4" data-chapter="Kapitola IV">
+  <div class="chapter-grid">
+    <div class="reveal">
+      <div class="chapter-num">IV</div>
+    </div>
+    <div class="chapter-body reveal" style="transition-delay:.1s">
+      <h2>Poctivá cesta je pomalejší. A jediná, co drží.</h2>
+      <p>Nikdo nenatáčí úterý, kdy jsi udělal to samý co v pondělí, protože
+      jsi věděl, že se to za rok sečte. Přesně proto to nikdo nevidí. A
+      přesně proto to funguje.</p>
+      <p>Zkratky existujou. Skoro všechny ale vedou na stejný místo — zpátky
+      na start, akorát o pár let starší a s menší chutí to zkoušet znovu.</p>
+    </div>
+  </div>
+</section>
+
+<div class="tear"></div>
+
+<section class="chapter" id="kapitola-5" data-chapter="Kapitola V">
+  <div class="chapter-grid">
+    <div class="reveal">
+      <div class="chapter-num">V</div>
+    </div>
+    <div class="chapter-body reveal" style="transition-delay:.1s">
+      <h2>Co po tobě zůstane</h2>
+      <p>Jednou budeš starej a nikoho nebude zajímat, kolik jsi vydělal ten
+      rok, co ses cejtil neporazitelnej. Zbydou dvě věci: lidi, co ti věřili,
+      aniž museli, a práce, za kterou se nemusíš dívat stranou. Všechno
+      ostatní byl jenom hluk, co uměl na chvíli zahrát na city.</p>
+      <div class="pull">„Neptej se, kolik jsi vydělal. Ptej se, komu jsi mohl věřit.“</div>
+    </div>
+  </div>
+</section>
+
+<div class="tear"></div>
+
+<section class="promise" id="co-dostanes">
+  <div class="promise-head reveal">
+    <span class="chapter-label">Co v tom najdeš. A co ne.</span>
+    <h2>Žádná teorie. Jenom to, co funguje ve čtyři ráno, když se ti nechce.</h2>
+  </div>
+  <div class="promise-grid">
+    <div class="promise-col promise-not reveal">
+      <span class="promise-col-label">Co tam nenajdeš</span>
+      <ul>
+        <li>Afirmace do zrcadla</li>
+        <li>„10 návyků úspěšných lidí" po sté</li>
+        <li>Vizualizace, který nikam nevedou</li>
+        <li>Sliby, že zbohatneš přes noc</li>
+      </ul>
+    </div>
+    <div class="promise-col promise-yes reveal" style="transition-delay:.1s">
+      <span class="promise-col-label">Co tam dostaneš</span>
+      <ul>
+        <li>Systém, jak jednat i ve dnech, kdy se ti nechce</li>
+        <li>Mentální model pro moment, kdy chceš přestat</li>
+        <li>Disciplínu bez závislosti na motivaci, co za týden zmizí</li>
+        <li>Konkrétní rutinu prvních 66 dní — ne 21, to je mýtus</li>
+        <li>Co dělat s lidma, co tě táhnou zpátky dolů</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="tear"></div>
+
+<section class="epilogue" id="doslov">
+  <span class="chapter-label reveal">Transformace</span>
+  <h2 class="reveal" style="transition-delay:.08s">Otoč stránku a uvidíš, co se stane.</h2>
+  <p class="reveal" style="transition-delay:.16s">Za měsíc se nezmění tvůj bankovní účet. Nezmění se tvoje postava
+  v zrcadle. Změní se jedna věc, a je důležitější než obojí: přestaneš
+  se sám sebe bát.</p>
+  <p class="reveal" style="transition-delay:.24s">Přestaneš čekat na pondělí, na nový rok, na tu „správnou chvíli", co
+  nikdy nepřijde. Začneš dělat věci přesně ve chvíli, kdy se ti nechce
+  — a zjistíš, že za tou nechutí je celej život, kterej sis dosud jenom
+  představoval.</p>
+  <p class="reveal" style="transition-delay:.32s">Tohle byl fragment. Pár stránek, co jsem nechal otevřený schválně —
+  abys viděl, jak mluvím, než se rozhodneš, jestli mi chceš věřit i se
+  zbytkem. Zbytek už je akce, ne čtení.</p>
+</section>
+
+<section class="offer" id="kniha">
+  <div class="offer-grid">
+    <div class="book-wrap" id="bookWrap">
+      <div class="assemble-frag" id="fragA"><span class="redact">████████</span></div>
+      <div class="assemble-frag" id="fragB">SPIS Č. 07</div>
+      <div class="assemble-frag assemble-frag-stamp" id="fragC">DŮVĚRNÉ</div>
+      <div class="book" id="bookObj" role="button" tabindex="0" aria-pressed="false" aria-label="Nahlédnout na první stránku">
+        <div class="assemble-piece" id="piecePages"><div class="book-pages"></div></div>
+        <div class="assemble-piece" id="pieceCover">
+          <div class="book-cover">
+            <span class="seal">CV</span>
+            <div class="btitle">Cosa<br/>Vera</div>
+            <div class="bsub">devět pravd</div>
+          </div>
+        </div>
+        <div class="assemble-piece" id="pieceSpine"><div class="book-spine"><span>Cosa Vera</span></div></div>
+      </div>
+      <span class="book-hint" id="bookHint">Klikni a nahlédni dovnitř ↗</span>
+      <div class="book-peek" id="bookPeek" hidden>
+        <span class="peek-label">Strana 1</span>
+        <p>„Pravidlo první: nikdy nezačínej tím, co cítíš. Začni tím, co uděláš. Pocit dožene tvůj čin, ne naopak.“</p>
+      </div>
+    </div>
+    <div class="offer-copy reveal" style="transition-delay:.1s">
+      <span class="chapter-label">Zbytek spisu</span>
+      <h2>Cosa Vera</h2>
+      <p class="osub">e-book, kterej nečteš. Použiješ.</p>
+      <ul class="offer-list">
+        <li>Systém pro dny, kdy se ti nechce</li>
+        <li>Disciplína, co nezávisí na náladě</li>
+        <li>Konkrétní prvních 66 dní</li>
+        <li>Žádná teorie. Jenom to, co fungovalo mně.</li>
+      </ul>
+      <div class="offer-price">
+        <span class="amount">297 Kč</span>
+        <span class="note">jednorázově · natrvalo tvoje · PDF na e-mail</span>
+      </div>
+      <p class="offer-cta-line">Zítra ráno vstaneš stejnej, jako jsi dneska usnul — pokud něco neuděláš jinak.</p>
+      <a class="btn" data-buy-btn href="#">
+        <span class="btn-label">Získat knihu</span>
+        <svg width="13" height="11" viewBox="0 0 13 11" fill="none"><path d="M1 5.5h11M7 1l5 4.5-5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="pay-methods" data-payment-methods hidden>
+        <span class="stamp">Karta</span>
+        <span class="stamp">Apple Pay</span>
+        <span class="stamp">Google Pay</span>
+      </div>
+      <p class="offer-fine">Žádný předplatný. Žádná druhá šance zítra — akorát ta, co si vytvoříš sám.</p>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-grid reveal">
+    <span class="chapter-label">Než odejdeš</span>
+    <h2>Až dopíšu zbytek, chci vědět, komu ho poslat první.</h2>
+    <p class="lede">Nesbírám e-maily do databáze pro reklamy. Nech mi tu svůj,
+    jenom pokud chceš — a až bude hotová druhá část spisu, dostaneš ji dřív,
+    než o ní řeknu kdekoliv jinde. Nic mezi tím. Žádný denní připomínky.</p>
+    <form class="nl-form" id="newsletterForm" novalidate>
+      <div class="nl-row">
+        <input type="email" name="email" id="nlEmail" placeholder="tvuj@email.cz" autocomplete="email" required />
+        <button class="btn" type="submit">Zůstat v kontaktu</button>
+      </div>
+      <label class="nl-consent">
+        <input type="checkbox" id="nlConsent" required />
+        <span>Souhlasím se zasíláním e-mailů o nových knihách a nabídkách Cosa
+        Vera. Odhlásit se můžu jedním kliknutím v kterémkoliv e-mailu.</span>
+      </label>
+      <p class="nl-note" id="nlNote" hidden>Otevřeli jsme ti e-mail s tímhle vzkazem — stačí ho odeslat.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Cosa Vera</span>
+  <span>Psáno potichu. Čteno o samotě.</span>
+</footer>
+
+<script>
+  (function(){
+    // ---------------------------------------------------------------
+    // OBCHODNÍ NASTAVENÍ — uprav tyhle tři hodnoty a web začne prodávat naostro.
+    //
+    // 1) stripePaymentLink: založ si účet na stripe.com (zdarma), přidej
+    //    produkt "Cosa Vera" za 297 Kč a vytvoř k němu Payment Link.
+    //    Stripe do něj sám nabídne kartu, Apple Pay i Google Pay, jakmile
+    //    si je v Dashboardu > Settings > Payment methods zapneš a ověříš
+    //    doménu. Vlož sem tu vygenerovanou adresu (https://buy.stripe.com/...).
+    // 2) ownerEmail: e-mail, kam chodí poptávky, dokud stripePaymentLink
+    //    není vyplněný, a kam padají přihlášky k odběru bez napojeného
+    //    e-mailového nástroje.
+    // 3) newsletterAction / newsletterField: action URL a název pole z
+    //    formuláře tvého e-mailového nástroje (Mailchimp, Brevo, ConvertKit…
+    //    — najdeš v "embed formulář" / "signup form" nastavení).
+    // ---------------------------------------------------------------
+    var CONFIG = {
+      stripePaymentLink: "",
+      ownerEmail: "tvuj@email.cz",
+      newsletterAction: "",
+      newsletterField: "email"
+    };
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var revealEls = document.querySelectorAll('.chapter-body.reveal, .chapter-grid > .reveal, .epilogue .reveal, .offer .reveal, .newsletter .reveal, .interlude.reveal, .promise .reveal');
+    if(!('IntersectionObserver' in window) || reduced){
+      revealEls.forEach(function(r){ r.classList.add('in-view'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+      revealEls.forEach(function(r){ io.observe(r); });
+    }
+
+    var topbar = document.getElementById('topbar');
+    var spineFill = document.getElementById('spineFill');
+    var spinePin = document.getElementById('spinePin');
+    var spineTag = document.getElementById('spineTag');
+    var chapters = Array.prototype.slice.call(document.querySelectorAll('[data-chapter]'));
+    var ticking = false;
+
+    function onScroll(){
+      var doc = document.documentElement;
+      var scrollTop = doc.scrollTop || document.body.scrollTop;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var pct = max > 0 ? (scrollTop / max) * 100 : 0;
+      spineFill.style.height = pct + '%';
+      spinePin.style.top = pct + '%';
+      topbar.classList.toggle('scrolled', scrollTop > 8);
+
+      var current = chapters[0];
+      var viewLine = scrollTop + window.innerHeight * 0.35;
+      chapters.forEach(function(c){
+        if(c.offsetTop <= viewLine){ current = c; }
+      });
+      if(current){ spineTag.textContent = current.getAttribute('data-chapter'); }
+
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ window.requestAnimationFrame(onScroll); ticking = true; }
+    }, { passive:true });
+    onScroll();
+
+    if(!reduced && window.matchMedia('(pointer: fine)').matches){
+      var book = document.getElementById('bookObj');
+      var wrap = book && book.parentElement;
+      if(wrap){
+        wrap.addEventListener('mousemove', function(e){
+          var r = wrap.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          book.style.transform = 'rotateY(' + (-14 - x*14) + 'deg) rotateX(' + (2 - y*10) + 'deg)';
+        });
+        wrap.addEventListener('mouseleave', function(){
+          book.style.transform = 'rotateY(-14deg) rotateX(2deg)';
+        });
+      }
+
+      var heroEl = document.querySelector('.hero');
+      if(heroEl){
+        heroEl.addEventListener('mousemove', function(e){
+          var r = heroEl.getBoundingClientRect();
+          heroEl.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+          heroEl.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+        });
+      }
+    }
+
+    // ---------- book: click to peek at page one ----------
+    (function(){
+      var book = document.getElementById('bookObj');
+      var hint = document.getElementById('bookHint');
+      var peek = document.getElementById('bookPeek');
+      if(!book || !peek) return;
+      var open = false;
+      function toggle(){
+        open = !open;
+        book.setAttribute('aria-pressed', String(open));
+        peek.hidden = !open;
+        if(hint){ hint.textContent = open ? 'Zavřít ↙' : 'Klikni a nahlédni dovnitř ↗'; }
+      }
+      book.addEventListener('click', toggle);
+      book.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+      });
+    })();
+
+    // ---------- book-wrap: spis se skládá do knihy while scrolling in ----------
+    (function(){
+      if(reduced) return;
+      var wrap = document.getElementById('bookWrap');
+      if(!wrap) return;
+      var pieces = [
+        { el: document.getElementById('pieceCover'), x:[-190,0], y:[50,0], r:[-16,0] },
+        { el: document.getElementById('piecePages'), x:[170,0], y:[-40,0], r:[20,0] },
+        { el: document.getElementById('pieceSpine'), x:[-90,0], y:[-110,0], r:[-34,0] }
+      ];
+      var frags = [
+        { el: document.getElementById('fragA'), x:[-30,10], y:[-20,50], r:[-10,0] },
+        { el: document.getElementById('fragB'), x:[-20,20], y:[30,-30], r:[8,0] },
+        { el: document.getElementById('fragC'), x:[30,-10], y:[10,25], r:[12,0] }
+      ];
+      var hint = document.getElementById('bookHint');
+
+      function lerp(a,b,t){ return a + (b - a) * t; }
+      function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+
+      function update(){
+        var r = wrap.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var start = vh * 0.88, end = vh * 0.32;
+        var p = clamp01((start - r.top) / (start - end));
+        var scale = Math.max(0.35, Math.min(1, window.innerWidth / 820));
+
+        pieces.forEach(function(pc){
+          if(!pc.el) return;
+          var x = lerp(pc.x[0] * scale, pc.x[1], p);
+          var y = lerp(pc.y[0] * scale, pc.y[1], p);
+          var rot = lerp(pc.r[0], pc.r[1], p);
+          pc.el.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg)';
+          pc.el.style.opacity = String(lerp(0.05, 1, p));
+        });
+
+        var fadeP = clamp01((p - 0.6) / 0.4);
+        frags.forEach(function(fr){
+          if(!fr.el) return;
+          var x = lerp(fr.x[0], fr.x[1], p);
+          var y = lerp(fr.y[0], fr.y[1], p);
+          var rot = lerp(fr.r[0], fr.r[1], p);
+          var sc = lerp(1, 0.4, fadeP);
+          fr.el.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg) scale(' + sc + ')';
+          fr.el.style.opacity = String(lerp(0.9, 0, fadeP));
+        });
+
+        if(hint){
+          hint.style.opacity = String(p);
+          hint.style.pointerEvents = p > 0.85 ? 'auto' : 'none';
+        }
+      }
+
+      var ticking2 = false;
+      window.addEventListener('scroll', function(){
+        if(!ticking2){ window.requestAnimationFrame(function(){ update(); ticking2 = false; }); ticking2 = true; }
+      }, { passive:true });
+      update();
+    })();
+
+    // ---------- interlude: request declassification ----------
+    (function(){
+      var btn = document.getElementById('declassBtn');
+      var wrapEl = document.getElementById('declass');
+      var text = document.getElementById('declassReveal');
+      if(!btn || !wrapEl || !text) return;
+      btn.addEventListener('click', function(){
+        wrapEl.classList.add('revealed');
+        text.hidden = false;
+      });
+    })();
+
+    // ---------- desk scene: writes while you read, closes into the book at the end ----------
+    (function(){
+      if(reduced) return;
+      var scene = document.getElementById('deskScene');
+      var offerEl = document.getElementById('kniha');
+      if(!scene || !offerEl) return;
+
+      var bookClosed = document.getElementById('bookClosed');
+      var bookOpen = document.getElementById('bookOpen');
+      var pen = document.getElementById('pen');
+      var lines = ['wLine1', 'wLine2', 'wLine3'].map(function(id){
+        var el = document.getElementById(id);
+        var len = el ? el.getTotalLength() : 0;
+        if(el){ el.style.strokeDasharray = len; el.style.strokeDashoffset = len; }
+        return { el: el, len: len };
+      });
+
+      var P1 = 0.15, P2 = 0.28, P3 = 0.82, P4 = 0.92;
+      function lerp(a, b, t){ return a + (b - a) * t; }
+      function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+      function seg(p, from, to){ return clamp01((p - from) / (to - from)); }
+
+      var offerTop = 0;
+      function measure(){
+        offerTop = offerEl.getBoundingClientRect().top + window.scrollY;
+      }
+      measure();
+      window.addEventListener('resize', measure);
+
+      function update(){
+        var p = clamp01(window.scrollY / Math.max(1, offerTop - 120));
+
+        var closedOpacity;
+        if(p < P1){ closedOpacity = lerp(0, 1, seg(p, 0, P1)); }
+        else if(p < P2){ closedOpacity = lerp(1, 0, seg(p, P1, P2)); }
+        else if(p < P3){ closedOpacity = 0; }
+        else if(p < P4){ closedOpacity = lerp(0, 1, seg(p, P3, P4)); }
+        else { closedOpacity = lerp(1, 0, seg(p, P4, 1)); }
+
+        var openOpacity;
+        if(p < P1){ openOpacity = 0; }
+        else if(p < P2){ openOpacity = lerp(0, 1, seg(p, P1, P2)); }
+        else if(p < P3){ openOpacity = 1; }
+        else if(p < P4){ openOpacity = lerp(1, 0, seg(p, P3, P4)); }
+        else { openOpacity = 0; }
+
+        var penOpacity = 0;
+        var penWobble = 0;
+        if(p >= P2 && p < P3){
+          var pf = seg(p, P2, P2 + 0.05);
+          var pfOut = seg(p, P3 - 0.05, P3);
+          penOpacity = pf < 1 ? pf : (1 - pfOut);
+          penWobble = Math.sin(p * 46) * 3;
+        }
+
+        if(bookClosed){
+          var flyT = seg(p, P4, 1);
+          var flyOpacity = lerp(1, 0, seg(flyT, 0.8, 1));
+          bookClosed.style.opacity = String(flyT > 0 ? flyOpacity : closedOpacity);
+          var dx = lerp(0, 92, flyT), dy = lerp(0, 100, flyT), sc = lerp(1, 0.3, flyT);
+          var flips = 2;
+          var scaleX = sc * Math.cos(flyT * Math.PI * 2 * flips);
+          bookClosed.setAttribute('transform', 'translate(' + (120 + dx) + ',' + (214 + dy) + ') rotate(-4) scale(' + scaleX + ',' + sc + ')');
+        }
+        if(bookOpen){ bookOpen.style.opacity = String(openOpacity); }
+        if(pen){
+          pen.style.opacity = String(penOpacity);
+          pen.setAttribute('transform', 'translate(96,176) rotate(' + (-38 + penWobble) + ')');
+        }
+
+        var writeStart = P2, writeEnd = P3, span = (writeEnd - writeStart) / lines.length;
+        lines.forEach(function(ln, i){
+          if(!ln.el) return;
+          var t = seg(p, writeStart + span * i, writeStart + span * (i + 1));
+          ln.el.style.strokeDashoffset = String(lerp(ln.len, 0, t));
+        });
+      }
+
+      var ticking3 = false;
+      window.addEventListener('scroll', function(){
+        if(!ticking3){ window.requestAnimationFrame(function(){ update(); ticking3 = false; }); ticking3 = true; }
+      }, { passive:true });
+      update();
+    })();
+
+    // ---------- buy buttons: Stripe when configured, honest mailto fallback otherwise ----------
+    var configured = !!CONFIG.stripePaymentLink;
+    var buyBtns = document.querySelectorAll('[data-buy-btn]');
+    buyBtns.forEach(function(btn){
+      var label = btn.querySelector('.btn-label');
+      if(configured){
+        btn.href = CONFIG.stripePaymentLink;
+        btn.removeAttribute('target');
+        if(label){ label.textContent = 'Zaplatit kartou nebo Apple Pay'; }
+      } else {
+        var subject = encodeURIComponent('Cosa Vera – chci knihu');
+        var body = encodeURIComponent('Ahoj,\n\nmám zájem o knihu Cosa Vera.\n\nDej mi vědět, jak dál.');
+        btn.href = 'mailto:' + CONFIG.ownerEmail + '?subject=' + subject + '&body=' + body;
+        if(label){ label.textContent = 'Poptat knihu'; }
+      }
+    });
+    document.querySelectorAll('[data-payment-methods]').forEach(function(row){
+      row.hidden = !configured;
+    });
+
+    // ---------- newsletter: real ESP form when configured, mailto draft otherwise ----------
+    var nlForm = document.getElementById('newsletterForm');
+    if(nlForm){
+      if(CONFIG.newsletterAction){
+        nlForm.setAttribute('action', CONFIG.newsletterAction);
+        nlForm.setAttribute('method', 'POST');
+        nlForm.setAttribute('target', '_blank');
+        var emailInput = document.getElementById('nlEmail');
+        if(emailInput){ emailInput.setAttribute('name', CONFIG.newsletterField); }
+      } else {
+        nlForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          var email = document.getElementById('nlEmail').value.trim();
+          var consent = document.getElementById('nlConsent').checked;
+          if(!email || !consent){ return; }
+          var subject = encodeURIComponent('Přihlášení k odběru – Cosa Vera');
+          var body = encodeURIComponent('Nový e-mail k odběru novinek: ' + email + '\nSouhlas se zasíláním: ano');
+          window.location.href = 'mailto:' + CONFIG.ownerEmail + '?subject=' + subject + '&body=' + body;
+          var note = document.getElementById('nlNote');
+          if(note){ note.hidden = false; }
+        });
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
