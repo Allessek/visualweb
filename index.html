@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurace Gurmánie | Litoměřice</title>
+    <meta name="description" content="Gurmánie — Pasta, Pinsa, Grill &amp; Caffe na Mírovém náměstí v Litoměřicích. Denní menu, rozvoz, vinný lístek a rezervace stolu.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9D%3C/text%3E%3C/svg%3E" />
+
+    <!-- Sociální náhledy (WhatsApp, Facebook, Instagram, Messenger...) -->
+    <!-- Po nasazení nahraďte og:url skutečnou adresou webu (např. https://gurmanie.netlify.app/) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gurmánie" />
+    <meta property="og:title" content="Gurmánie — Pasta, Pinsa, Grill & Caffe v Litoměřicích" />
+    <meta property="og:description" content="Restaurace na Mírovém náměstí v Litoměřicích. Denní menu, rozvoz, vinný lístek a rezervace stolu." />
+    <meta property="og:image" content="images/hero-namesti-vecer.jpg" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:url" content="https://gurmanie.netlify.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gurmánie — Pasta, Pinsa, Grill & Caffe v Litoměřicích" />
+    <meta name="twitter:description" content="Restaurace na Mírovém náměstí v Litoměřicích. Denní menu, rozvoz, vinný lístek a rezervace stolu." />
+    <meta name="twitter:image" content="images/hero-namesti-vecer.jpg" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter + Fraunces (display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        /* Gurmánie's real logo colors: raspberry-pink + olive green */
+                        brand: {
+                            50: '#fdf3f7',
+                            100: '#fbe1ec',
+                            200: '#f5bdd6',
+                            500: '#c22c68',
+                            600: '#9c1f52',
+                            700: '#7c1841',
+                            900: '#4a0f27',
+                        },
+                        olive: {
+                            50: '#f5f7ec',
+                            100: '#e7edd1',
+                            500: '#869b45',
+                            600: '#6b7a35',
+                            700: '#546028',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Fraunces', serif; }
+
+        .hero-bg-image {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(20,8,14,0.55), rgba(12,6,9,0.78)), url('images/hero-namesti-vecer.jpg');
+            background-size: cover;
+            background-position: center 35%;
+            filter: blur(3px) saturate(1.1);
+            animation: heroPan 24s ease-in-out infinite;
+        }
+        @keyframes heroPan {
+            0%, 100% { transform: scale(1.08) translate3d(0,0,0); }
+            50% { transform: scale(1.14) translate3d(-1.2%,-1%,0); }
+        }
+        .ticker-track {
+            display: inline-flex;
+            width: max-content;
+            animation: tickerScroll 32s linear infinite;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
+        @keyframes tickerScroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after {
+            content: "";
+            position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
+            background: linear-gradient(115deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-20deg);
+            animation: btnShine 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes btnShine {
+            0% { left: -60%; }
+            35%, 100% { left: 130%; }
+        }
+        .hero-watermark {
+            position: absolute; inset: 0; z-index: -1;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Fraunces', serif; font-weight: 700; font-style: italic;
+            font-size: clamp(90px, 17vw, 270px);
+            line-height: 1;
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(245,233,236,0.16);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+        }
+        @media (max-width: 640px) {
+            .hero-watermark { -webkit-text-stroke: 1.2px rgba(245,233,236,0.14); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, .reveal { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+        }
+
+        /* ---- reveal on scroll ---- */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+        .reveal.in-view { opacity: 1; transform: translateY(0); }
+        .card-lift { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s cubic-bezier(.16,1,.3,1), opacity .7s cubic-bezier(.16,1,.3,1); }
+        .card-lift:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -18px rgba(0,0,0,0.22); }
+
+        /* ---- intro splash ---- */
+        .intro {
+            position: fixed; inset: 0; z-index: 200;
+            display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(130% 120% at 50% 28%, #331722 0%, #1a0f14 60%, #100a0c 100%);
+            background-size: 160% 160%;
+            animation: introBreathe 7s ease-in-out infinite;
+            transition: opacity 1s cubic-bezier(.4,0,.2,1), filter 1s cubic-bezier(.4,0,.2,1), transform 1s cubic-bezier(.4,0,.2,1);
+        }
+        .intro.hide { opacity: 0; filter: blur(16px); transform: scale(1.035); pointer-events: none; }
+        @keyframes introBreathe { 0%,100%{ background-position:50% 30%; } 50%{ background-position:44% 22%; } }
+        .intro-line { display:block; width:1px; height:0; margin:0 auto 18px; background:linear-gradient(180deg, transparent, #d98ba3 55%, transparent); animation: introLine 1s cubic-bezier(.19,1,.22,1) .05s forwards; }
+        .intro-eyebrow { display:block; font-size:13px; letter-spacing:0.32em; text-transform:uppercase; color:#f0d8c9; opacity:0; filter:blur(8px); font-weight:600; animation: introReveal 1.1s cubic-bezier(.19,1,.22,1) .3s forwards; }
+        .intro-title { margin-top:16px; font-size:clamp(48px,11vw,104px); line-height:1; opacity:0; filter:blur(16px); transform:translateY(18px) scale(0.97); animation: introRevealBig 1.3s cubic-bezier(.19,1,.22,1) .6s forwards; }
+        .intro-sub { display:block; margin-top:20px; font-size:13px; letter-spacing:0.4em; text-transform:uppercase; color:#cbb8ae; opacity:0; filter:blur(8px); animation: introReveal 1.1s cubic-bezier(.19,1,.22,1) 1.35s forwards; }
+        .intro-sub::before{ content:"— "; } .intro-sub::after{ content:" —"; }
+        @keyframes introReveal{ to{ opacity:1; filter:blur(0);} }
+        @keyframes introRevealBig{ to{ opacity:1; filter:blur(0); transform:translateY(0) scale(1);} }
+        @keyframes introLine{ to{ height:44px; } }
+
+        /* ---- tabs ---- */
+        .tab-pane{ display:none; }
+        .tab-pane.active{ display:block; animation: fadeSlide .4s cubic-bezier(.16,1,.3,1); }
+        @keyframes fadeSlide{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:translateY(0);} }
+
+        .status-dot-open { box-shadow: 0 0 0 3px rgba(52,211,153,0.35); animation: pulseOpen 2.2s ease-in-out infinite; }
+        .status-dot-closed { box-shadow: 0 0 0 3px rgba(239,68,68,0.3); }
+        @keyframes pulseOpen { 0%,100%{ box-shadow:0 0 0 3px rgba(52,211,153,0.35);} 50%{ box-shadow:0 0 0 6px rgba(52,211,153,0.18);} }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-600 selection:text-white">
+
+<!-- Scroll progress -->
+<div id="scrollProgress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-brand-600 to-olive-500 z-[100]" style="width:0%"></div>
+
+<!-- Back to top -->
+<button id="backToTop" aria-label="Nahoru" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30 flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:bg-brand-700 hover:scale-110">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- Intro splash -->
+<div class="intro" id="intro">
+    <div class="text-center">
+        <span class="intro-line" aria-hidden="true"></span>
+        <span class="intro-eyebrow">Vítá Vás</span>
+        <h1 class="intro-title font-display italic font-semibold"><span class="text-brand-200">Gur</span><span class="text-olive-100">mánie</span></h1>
+        <span class="intro-sub">Litoměřice</span>
+    </div>
+</div>
+
+<!-- Navigace -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-2 group">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                G
+            </div>
+            <div>
+                <span class="text-2xl font-extrabold tracking-tight text-gray-900">Gurmánie</span>
+                <span class="block text-xs font-medium text-brand-600 uppercase tracking-widest">Litoměřice</span>
+            </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 font-medium text-gray-600">
+            <a href="#o-nas" class="hover:text-brand-600 transition-colors">O nás</a>
+            <a href="#menu" class="hover:text-brand-600 transition-colors">Menu</a>
+            <a href="#napoje" class="hover:text-brand-600 transition-colors">Nápoje &amp; Víno</a>
+            <a href="#recenze" class="hover:text-brand-600 transition-colors">Recenze</a>
+            <a href="#kontakt" class="hover:text-brand-600 transition-colors">Kontakt</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+            <span id="navStatus" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <span id="navStatusDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+                <span id="navStatusText">Otevírací doba</span>
+            </span>
+            <a href="https://www.instagram.com/gurmanie.ltm/" target="_blank" rel="noopener" aria-label="Instagram Gurmánie" class="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-50 text-brand-600 hover:bg-brand-100 hover:text-brand-700 transition-colors">
+                <i class="fa-brands fa-instagram text-lg"></i>
+            </a>
+            <a href="tel:+420725741790" class="flex items-center gap-2 bg-brand-50 text-brand-700 px-4 py-2.5 rounded-xl font-semibold hover:bg-brand-100 transition-colors">
+                <i class="fa-solid fa-phone text-sm"></i>
+                <span>725 741 790</span>
+            </a>
+            <a href="#rezervace" class="btn-shine bg-brand-600 text-white px-5 py-2.5 rounded-xl font-semibold shadow-lg shadow-brand-600/30 hover:bg-brand-700 transition-all hover:scale-105">
+                Rezervovat stůl
+            </a>
+        </div>
+
+        <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none p-2 rounded-lg hover:bg-gray-100">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 shadow-xl space-y-4">
+        <a href="#o-nas" class="block font-medium text-gray-700 hover:text-brand-600">O nás</a>
+        <a href="#menu" class="block font-medium text-gray-700 hover:text-brand-600">Menu</a>
+        <a href="#napoje" class="block font-medium text-gray-700 hover:text-brand-600">Nápoje &amp; Víno</a>
+        <a href="#recenze" class="block font-medium text-gray-700 hover:text-brand-600">Recenze</a>
+        <a href="#kontakt" class="block font-medium text-gray-700 hover:text-brand-600">Kontakt &amp; Otevírací doba</a>
+        <div class="pt-4 border-t border-gray-100 flex flex-col gap-3">
+            <a href="tel:+420725741790" class="flex items-center justify-center gap-2 bg-brand-50 text-brand-700 py-3 rounded-xl font-semibold">
+                <i class="fa-solid fa-phone"></i> 725 741 790
+            </a>
+            <a href="https://www.instagram.com/gurmanie.ltm/" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-brand-50 text-brand-700 py-3 rounded-xl font-semibold">
+                <i class="fa-brands fa-instagram"></i> @gurmanie.ltm
+            </a>
+            <a href="#rezervace" class="btn-shine bg-brand-600 text-white text-center py-3 rounded-xl font-semibold shadow-md">
+                Rezervovat stůl
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- Hero -->
+<section id="top" class="min-h-screen flex items-center justify-center text-center px-4 pt-20 relative overflow-hidden">
+    <div class="hero-bg-image" aria-hidden="true"></div>
+    <div class="max-w-4xl mx-auto space-y-6 text-white py-20 relative z-10">
+        <div class="relative">
+            <div class="hero-watermark" aria-hidden="true">Gurmánie</div>
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm font-medium border border-white/20">
+                <span id="heroStatusDot" class="flex h-2 w-2 rounded-full bg-gray-300"></span>
+                <span id="heroStatusText">Načítám otevírací dobu…</span>
+                <span class="text-white/50">•</span>
+                <span>200–300 Kč / osoba</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mt-6">
+                Pasta, pinsa a gril, které vás<br class="hidden sm:block" />
+                <span class="font-display italic font-semibold text-brand-200">nadchnou</span> v Litoměřicích
+            </h1>
+        </div>
+        <p class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto font-light">
+            Domácí těstoviny, křupavá římská pinsa, šťavnaté burgery a grilované speciality přímo na Mírovém náměstí — s bohatým italským vinným lístkem a rozvozem po celých Litoměřicích.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <a href="#rezervace" class="btn-shine w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-brand-600/30 transition-all hover:scale-105">
+                <i class="fa-solid fa-calendar-check mr-2"></i> Rezervovat stůl
+            </a>
+            <a href="#menu" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-bold px-8 py-4 rounded-xl transition-all">
+                Prohlédnout menu <i class="fa-solid fa-arrow-down ml-2"></i>
+            </a>
+            <a href="https://www.menicka.cz/mobilni/2489-gurmnie.html" target="_blank" rel="noopener" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-bold px-8 py-4 rounded-xl transition-all">
+                <i class="fa-solid fa-motorcycle mr-2"></i> Objednat rozvoz
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12 max-w-3xl mx-auto text-left">
+            <a href="https://www.google.com/maps/search/?api=1&query=Gurm%C3%A1nie+M%C3%ADrov%C3%A9+n%C3%A1m%C4%9Bst%C3%AD+44%2F1+Litom%C4%9B%C5%99ice" target="_blank" rel="noopener" class="bg-black/40 backdrop-blur-md p-4 rounded-2xl border border-white/10 flex items-center gap-3 hover:bg-black/55 transition-colors">
+                <div class="text-brand-200 text-2xl"><i class="fa-solid fa-star"></i></div>
+                <div>
+                    <div class="font-bold text-sm">4,3 / 5 Google</div>
+                    <div class="text-xs text-gray-300">Přes 1 500 recenzí</div>
+                </div>
+            </a>
+            <a href="https://www.menicka.cz/mobilni/2489-gurmnie.html" target="_blank" rel="noopener" class="bg-black/40 backdrop-blur-md p-4 rounded-2xl border border-white/10 flex items-center gap-3 hover:bg-black/55 transition-colors">
+                <div class="text-brand-200 text-2xl"><i class="fa-solid fa-motorcycle"></i></div>
+                <div>
+                    <div class="font-bold text-sm">Rozvoz denně</div>
+                    <div class="text-xs text-gray-300">11:00–21:30</div>
+                </div>
+            </a>
+            <div class="bg-black/40 backdrop-blur-md p-4 rounded-2xl border border-white/10 flex items-center gap-3">
+                <div class="text-brand-200 text-2xl"><i class="fa-solid fa-leaf"></i></div>
+                <div>
+                    <div class="font-bold text-sm">Vegetariánská volba</div>
+                    <div class="text-xs text-gray-300">Rozšiřujeme nabídku</div>
+                </div>
+            </div>
+            <div class="bg-black/40 backdrop-blur-md p-4 rounded-2xl border border-white/10 flex items-center gap-3">
+                <div class="text-brand-200 text-2xl"><i class="fa-solid fa-tv"></i></div>
+                <div>
+                    <div class="font-bold text-sm">Sportovní přenosy</div>
+                    <div class="text-xs text-gray-300">Skvělá atmosféra</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ticker -->
+<div class="bg-brand-700 text-white py-3 overflow-hidden">
+    <div class="ticker-track">
+        <span class="flex items-center gap-10 pr-10 text-xs sm:text-sm font-semibold uppercase tracking-wide">
+            <span>🍝 Domácí pasta</span>
+            <span>🍕 Pinsa Romana z pece</span>
+            <span>🥩 Steaky z grilu</span>
+            <span>🍷 Italský vinný lístek</span>
+            <span>🛵 Rozvoz denně 11–21:30</span>
+            <span>⭐ 4,3/5 na Googlu</span>
+            <span>🥗 Vegetariánská volba</span>
+            <span>📍 Mírové náměstí, Litoměřice</span>
+        </span>
+        <span class="flex items-center gap-10 pr-10 text-xs sm:text-sm font-semibold uppercase tracking-wide" aria-hidden="true">
+            <span>🍝 Domácí pasta</span>
+            <span>🍕 Pinsa Romana z pece</span>
+            <span>🥩 Steaky z grilu</span>
+            <span>🍷 Italský vinný lístek</span>
+            <span>🛵 Rozvoz denně 11–21:30</span>
+            <span>⭐ 4,3/5 na Googlu</span>
+            <span>🥗 Vegetariánská volba</span>
+            <span>📍 Mírové náměstí, Litoměřice</span>
+        </span>
+    </div>
+</div>
+
+<!-- O nás -->
+<section id="o-nas" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 reveal">
+                <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider">
+                    O naší restauraci
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+                    Místo, kde se italská kuchyně setkává s grilem a parádní atmosférou
+                </h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Restaurace Gurmánie sídlí přímo na Mírovém náměstí v Litoměřicích (roh s Velkou Krajskou) — pasta, římská pinsa, burgery a grilované speciality z čerstvých surovin. Ideální místo na rychlý oběd, rodinné posezení i večerní sledování sportovních přenosů se sklenkou italského vína.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                    <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                        <div class="text-brand-600 text-xl font-bold mb-2"><i class="fa-solid fa-leaf mr-2"></i> Vegetariánské menu</div>
+                        <p class="text-sm text-gray-600">Rozšiřujeme nabídku pro vegetariány a dbáme na přehledné složení pokrmů pro alergiky.</p>
+                    </div>
+                    <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                        <div class="text-brand-600 text-xl font-bold mb-2"><i class="fa-solid fa-glass-cheers mr-2"></i> Happy Hours</div>
+                        <p class="text-sm text-gray-600">Pravidelné akce na vybraná jídla a nápoje, italská vína a domácí limonády.</p>
+                    </div>
+                    <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                        <div class="text-brand-600 text-xl font-bold mb-2"><i class="fa-solid fa-futbol mr-2"></i> Živé sportovní přenosy</div>
+                        <p class="text-sm text-gray-600">Sledujte své oblíbené týmy v příjemné společnosti přímo na náměstí.</p>
+                    </div>
+                    <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                        <div class="text-brand-600 text-xl font-bold mb-2"><i class="fa-solid fa-bag-shopping mr-2"></i> S sebou i rozvoz</div>
+                        <p class="text-sm text-gray-600">Nestíháte? Objednejte si jídlo s sebou nebo využijte rozvoz po celých Litoměřicích, denně od 11:00 do 21:30.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 relative reveal" style="transition-delay:.1s">
+                <img src="https://images.unsplash.com/photo-1634111498162-0521b7f83a0f?auto=format&fit=crop&w=800&q=80" alt="Příprava domácí pasta v kuchyni Gurmánie" class="rounded-3xl shadow-xl w-full h-72 object-cover hover:scale-[1.02] transition-transform">
+                <img src="https://images.unsplash.com/photo-1573822028151-731623cb0722?auto=format&fit=crop&w=800&q=80" alt="Útulný interiér restaurace Gurmánie" class="rounded-3xl shadow-xl w-full h-72 object-cover mt-8 hover:scale-[1.02] transition-transform">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Menu -->
+<section id="menu" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Dnešní polední menu -->
+        <div class="bg-white rounded-3xl shadow-md border border-gray-100 p-6 sm:p-8 mb-16 reveal">
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+                <div>
+                    <div class="inline-block bg-olive-100 text-olive-700 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-2">Čtvrtek 17. 9.</div>
+                    <h3 class="text-xl font-bold text-gray-900">Dnešní polední menu</h3>
+                </div>
+                <span class="text-sm text-gray-500 font-medium">11:00–15:00</span>
+            </div>
+            <div class="mt-5 divide-y divide-gray-100 text-sm">
+                <div class="flex justify-between py-2.5"><span class="text-gray-700">Zelňačka s uzeninou</span><span class="font-bold text-brand-600">65 Kč</span></div>
+                <div class="flex justify-between py-2.5"><span class="text-gray-700">Tomatová polévka</span><span class="font-bold text-brand-600">65 Kč</span></div>
+                <div class="flex justify-between py-2.5"><span class="text-gray-700">1. Linguine Bolognese</span><span class="font-bold text-brand-600">155 Kč</span></div>
+                <div class="flex justify-between py-2.5"><span class="text-gray-700">2. Penne Amatriciana</span><span class="font-bold text-brand-600">185 Kč</span></div>
+                <div class="flex justify-between py-2.5"><span class="text-gray-700">3. Kuřecí plátek na curry, dušená rýže</span><span class="font-bold text-brand-600">185 Kč</span></div>
+                <div class="flex justify-between py-2.5"><span class="text-gray-700">4. Salát Caprese</span><span class="font-bold text-gray-400">dle nabídky</span></div>
+            </div>
+            <p class="mt-4 text-xs text-gray-400">Zdroj: <a href="https://www.menicka.cz/2489-gurmanie.html" target="_blank" rel="noopener" class="underline hover:text-brand-600">menicka.cz</a> · denní menu se mění, aktuální nabídku ověřte na místě nebo telefonicky.</p>
+        </div>
+
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider">
+                Naše speciality
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+                Doporučujeme z jídelního lístku
+            </h2>
+            <p class="text-gray-600">
+                Běžná cena hlavního jídla se pohybuje mezi 200–300 Kč. Vše připravujeme z čerstvých surovin.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+            <div class="card-lift bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between reveal">
+                <div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544009717-1c2561ae1439?auto=format&fit=crop&w=800&q=80" alt="Grilovaná vepřová panenka" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-4 right-4 bg-brand-600 text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">345 Kč</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wide text-olive-600">Gril</span>
+                        <h3 class="text-xl font-bold text-gray-900">Vepřová panenka 200 g</h3>
+                        <p class="text-gray-600 text-sm">Omáčka z hrubozrnné hořčice, fritované baby brambory.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-lift bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between reveal" style="transition-delay:.05s">
+                <div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=800&q=80" alt="Flank steak z grilu" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-4 right-4 bg-brand-600 text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">395 Kč</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wide text-olive-600">Gril</span>
+                        <h3 class="text-xl font-bold text-gray-900">Flank Steak 250 g</h3>
+                        <p class="text-gray-600 text-sm">Pepřová omáčka a fritované brambory, nebo mix salátů s bylinkovou focaccou.</p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 pt-0">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-check"></i> Oblíbená volba
+                    </span>
+                </div>
+            </div>
+
+            <div class="card-lift bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between reveal" style="transition-delay:.1s">
+                <div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="images/ig-linguine.jpg" alt="Linguine Aglio Olio s panenkou" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-4 right-4 bg-brand-600 text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">265 Kč</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wide text-olive-600">Pasta</span>
+                        <h3 class="text-xl font-bold text-gray-900">Aglio Olio s panenkou</h3>
+                        <p class="text-gray-600 text-sm">Linguine, česnek, feferonky, sušená rajčata a vepřová panenka.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-lift bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between reveal">
+                <div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="images/ig-risotto.jpg" alt="Risotto Parmigiano" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-4 right-4 bg-brand-600 text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">295 Kč</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wide text-olive-600">Risotto</span>
+                        <h3 class="text-xl font-bold text-gray-900">Risotto Parmigiano</h3>
+                        <p class="text-gray-600 text-sm">Rýže carnaroli, parmazán, máslo, cibule, bílé víno.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-lift bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between reveal" style="transition-delay:.05s">
+                <div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=800&q=80" alt="Pinsa Margherita z pece" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-4 right-4 bg-brand-600 text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">220 Kč</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wide text-olive-600">Pinsa Romana</span>
+                        <h3 class="text-xl font-bold text-gray-900">Margherita</h3>
+                        <p class="text-gray-600 text-sm">Sugo, mozzarella, čerstvá bazalka — na nadýchaném těstě z pece.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-lift bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between reveal" style="transition-delay:.1s">
+                <div>
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80" alt="BBQ burger Gurmánie" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-4 right-4 bg-brand-600 text-white font-bold px-3 py-1 rounded-full text-sm shadow-md">325 Kč</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-wide text-olive-600">Burger</span>
+                        <h3 class="text-xl font-bold text-gray-900">BBQ Burger</h3>
+                        <p class="text-gray-600 text-sm">Hovězí maso 170 g, slanina, čedar, BBQ dip, hranolky.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kompletní jídelní lístek -->
+        <div class="reveal">
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+                <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider">Jídelní lístek</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Kompletní nabídka kuchyně</h2>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 mb-8" data-tabs="menu">
+                <button class="tab-btn active px-4 py-2 rounded-full text-sm font-semibold border transition-colors" data-target="m-pasta"><i class="fa-solid fa-utensils mr-1.5"></i>Pasta &amp; Polévky</button>
+                <button class="tab-btn px-4 py-2 rounded-full text-sm font-semibold border transition-colors" data-target="m-pinsa"><i class="fa-solid fa-pizza-slice mr-1.5"></i>Pinsa Romana</button>
+                <button class="tab-btn px-4 py-2 rounded-full text-sm font-semibold border transition-colors" data-target="m-burger"><i class="fa-solid fa-burger mr-1.5"></i>Burger</button>
+                <button class="tab-btn px-4 py-2 rounded-full text-sm font-semibold border transition-colors" data-target="m-gril"><i class="fa-solid fa-fire mr-1.5"></i>Gril &amp; Risotto</button>
+                <button class="tab-btn px-4 py-2 rounded-full text-sm font-semibold border transition-colors" data-target="m-salaty"><i class="fa-solid fa-leaf mr-1.5"></i>Saláty</button>
+                <button class="tab-btn px-4 py-2 rounded-full text-sm font-semibold border transition-colors" data-target="m-deti"><i class="fa-solid fa-child mr-1.5"></i>Dětské menu</button>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-md border border-gray-100 p-6 sm:p-10">
+                <div class="tab-pane active" id="m-pasta">
+                    <div class="relative grid sm:grid-cols-2 gap-x-10 text-sm">
+                        <div class="hidden sm:flex absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gray-200 items-center justify-center" aria-hidden="true">
+                            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-50 border border-brand-100 shadow-sm text-base leading-none">🍝</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-olive-600 uppercase tracking-wide text-xs mb-2"><i class="fa-solid fa-bowl-food mr-1.5"></i>Polévky</h4>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><span>Tomatová <span class="ml-1 text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full align-middle">★ nejchválenější</span></span><span class="font-semibold">90 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><span>Dle denní nabídky</span><span class="font-semibold">90 Kč</span></div>
+                            <h4 class="font-bold text-olive-600 uppercase tracking-wide text-xs mt-5 mb-2"><i class="fa-solid fa-utensils mr-1.5"></i>Pasta</h4>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Aglio Olio</span><p class="text-xs text-gray-400">linguine, česnek, feferonky, sušená rajčata</p></div><span class="font-semibold whitespace-nowrap pl-3">235 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Aglio Olio s panenkou</span></div><span class="font-semibold whitespace-nowrap pl-3">265 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Bolognese</span><p class="text-xs text-gray-400">spaghetti, masové ragú, kořenová zelenina</p></div><span class="font-semibold whitespace-nowrap pl-3">235 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Funghi</span><p class="text-xs text-gray-400">pappardelle, hříbky, smetana, bílé víno, rukola</p></div><span class="font-semibold whitespace-nowrap pl-3">265 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Funghi s panenkou</span></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Manzo</span><p class="text-xs text-gray-400">penne, sušená rajčata, pesto, hovězí maso, rukola</p></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-olive-600 uppercase tracking-wide text-xs mb-2 sm:mt-0 mt-5">&nbsp;</h4>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Carbonara</span><p class="text-xs text-gray-400">spaghetti, pancetta, smetana, vejce</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Quatro Formagi</span><p class="text-xs text-gray-400">penne, smetana, gorgonzola, tvrdé sýry</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Spinaci</span><p class="text-xs text-gray-400">linguine, kuřecí maso, špenát, smetana</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Dijon</span><p class="text-xs text-gray-400">penne, panenka, smetana, hořčice, rukola</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Salmone</span><p class="text-xs text-gray-400">pappardelle, uzený losos, smetana</p></div><span class="font-semibold whitespace-nowrap pl-3">285 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Pomodoro</span><p class="text-xs text-gray-400">pappardelle, mozzarella, cherry rajčata, bazalka</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Pollo al Basilico</span><p class="text-xs text-gray-400">penne, kuřecí maso, bazalkové pesto</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Gamberetto</span><p class="text-xs text-gray-400">pappardelle, krevety, pesto, parmazán</p></div><span class="font-semibold whitespace-nowrap pl-3">325 Kč</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="m-pinsa">
+                    <div class="relative grid sm:grid-cols-2 gap-x-10 text-sm">
+                        <div class="hidden sm:flex absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gray-200 items-center justify-center" aria-hidden="true">
+                            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-50 border border-brand-100 shadow-sm text-base leading-none">🍕</span>
+                        </div>
+                        <div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Focaccia</span><p class="text-xs text-gray-400">olivový olej, bylinky</p></div><span class="font-semibold whitespace-nowrap pl-3">125 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Margherita</span><p class="text-xs text-gray-400">sugo, mozzarella, čerstvá bazalka</p></div><span class="font-semibold whitespace-nowrap pl-3">220 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Funghi</span><p class="text-xs text-gray-400">sugo, mozzarella, žampiony, rukola</p></div><span class="font-semibold whitespace-nowrap pl-3">245 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Prosciutto</span><p class="text-xs text-gray-400">sugo, mozzarella, šunka cotto</p></div><span class="font-semibold whitespace-nowrap pl-3">245 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Capricciosa</span><p class="text-xs text-gray-400">sugo, mozzarella, šunka cotto, žampiony</p></div><span class="font-semibold whitespace-nowrap pl-3">265 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Formaggi</span><p class="text-xs text-gray-400">smetana, mozzarella, ricotta, gorgonzola</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Tricolore</span><p class="text-xs text-gray-400">sugo, mozzarella, sušená rajčata, špenát</p></div><span class="font-semibold whitespace-nowrap pl-3">265 Kč</span></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Tonno</span><p class="text-xs text-gray-400">sugo, mozzarella, tuňák, olivy, cibule</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Piccante</span><p class="text-xs text-gray-400">sugo, mozzarella, salám, slanina, feferonky</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Crudo</span><p class="text-xs text-gray-400">sugo, mozzarella, šunka crudo, rukola</p></div><span class="font-semibold whitespace-nowrap pl-3">275 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Pancetta</span><p class="text-xs text-gray-400">houbová salza, mozzarella, slanina, rukola</p></div><span class="font-semibold whitespace-nowrap pl-3">285 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Gamberetto</span><p class="text-xs text-gray-400">sugo, mozzarella, krevety, olivy, rukola</p></div><span class="font-semibold whitespace-nowrap pl-3">285 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Salmone</span><p class="text-xs text-gray-400">smetana, mozzarella, uzený losos, olivy</p></div><span class="font-semibold whitespace-nowrap pl-3">285 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Burrata</span><p class="text-xs text-gray-400">sugo, burrata, čerstvá bazalka</p></div><span class="font-semibold whitespace-nowrap pl-3">285 Kč</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="m-burger">
+                    <div class="relative grid sm:grid-cols-2 gap-x-10 text-sm">
+                        <div class="hidden sm:flex absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gray-200 items-center justify-center" aria-hidden="true">
+                            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-50 border border-brand-100 shadow-sm text-base leading-none">🍔</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-olive-600 uppercase tracking-wide text-xs mb-2"><i class="fa-solid fa-burger mr-1.5"></i>Hovězí maso 170 g</h4>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>BBQ</span><p class="text-xs text-gray-400">slanina, čedar, salát, rajče, hranolky, BBQ dip</p></div><span class="font-semibold whitespace-nowrap pl-3">325 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Farm</span><p class="text-xs text-gray-400">vejce, čedar, slanina, cibulové chutney</p></div><span class="font-semibold whitespace-nowrap pl-3">345 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Jack Honey</span><p class="text-xs text-gray-400">niva, slanina, hruškové chutney, aioli</p></div><span class="font-semibold whitespace-nowrap pl-3">345 Kč</span></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-olive-600 uppercase tracking-wide text-xs mb-2 sm:mt-0 mt-5">&nbsp;</h4>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Hot Pepper</span><p class="text-xs text-gray-400">slanina, čedar, cibule, jalapeňo, guacamole</p></div><span class="font-semibold whitespace-nowrap pl-3">345 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Pork</span><p class="text-xs text-gray-400">trhané vepřové maso, slanina, BBQ dip</p></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Cheese</span><p class="text-xs text-gray-400">čedar, kečup, majonéza, salát, rajče</p></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="m-gril">
+                    <div class="relative grid sm:grid-cols-2 gap-x-10 text-sm">
+                        <div class="hidden sm:flex absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gray-200 items-center justify-center" aria-hidden="true">
+                            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-50 border border-brand-100 shadow-sm text-base leading-none">🥩</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-olive-600 uppercase tracking-wide text-xs mb-2"><i class="fa-solid fa-fire mr-1.5"></i>Gril</h4>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Flank Steak 250 g</span><p class="text-xs text-gray-400">pepřová omáčka, fritované brambory</p></div><span class="font-semibold whitespace-nowrap pl-3">395 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Flank Steak 250 g</span><p class="text-xs text-gray-400">mix salátů, bylinková focaccia, aioli</p></div><span class="font-semibold whitespace-nowrap pl-3">395 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Vepřová panenka 200 g</span><p class="text-xs text-gray-400">hořčičná omáčka, fritované baby brambory</p></div><span class="font-semibold whitespace-nowrap pl-3">345 Kč</span></div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-olive-600 uppercase tracking-wide text-xs mb-2 sm:mt-0 mt-5"><i class="fa-solid fa-wheat-awn mr-1.5"></i>Risotto</h4>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Risotto Parmigiano</span><p class="text-xs text-gray-400">rýže carnaroli, parmazán, máslo, bílé víno</p></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="m-salaty">
+                    <div class="relative grid sm:grid-cols-2 gap-x-10 text-sm">
+                        <div class="hidden sm:flex absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gray-200 items-center justify-center" aria-hidden="true">
+                            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-50 border border-brand-100 shadow-sm text-base leading-none">🥗</span>
+                        </div>
+                        <div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Caesar</span><p class="text-xs text-gray-400">kuřecí maso, slanina, parmazán, krutony</p></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Bisteca</span><p class="text-xs text-gray-400">flank steak, pečená rajčata, parmazán</p></div><span class="font-semibold whitespace-nowrap pl-3">345 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Messner</span><p class="text-xs text-gray-400">prosciutto crudo, pečené brambory, vejce</p></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Insalata di Barbabietole</span><p class="text-xs text-gray-400">červená řepa, sýr Fetta, vlašské ořechy</p></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Insalata di Burrata</span><p class="text-xs text-gray-400">sýr burrata, focaccia, cherry rajčata</p></div><span class="font-semibold whitespace-nowrap pl-3">295 Kč</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="m-deti">
+                    <p class="text-xs text-gray-400 mb-3">Pouze pro děti do 10 let.</p>
+                    <div class="relative grid sm:grid-cols-2 gap-x-10 text-sm">
+                        <div class="hidden sm:flex absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gray-200 items-center justify-center" aria-hidden="true">
+                            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-50 border border-brand-100 shadow-sm text-base leading-none">🍟</span>
+                        </div>
+                        <div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Křupavé stripsy</span><p class="text-xs text-gray-400">hranolky, kečup</p></div><span class="font-semibold whitespace-nowrap pl-3">195 Kč</span></div>
+                            <div class="flex justify-between py-2 border-b border-gray-100"><div><span>Penne Bambino</span><p class="text-xs text-gray-400">rajčatová omáčka, mozzarella, bazalka</p></div><span class="font-semibold whitespace-nowrap pl-3">180 Kč</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Nápoje & Vinný lístek -->
+<section id="napoje" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-12 reveal">
+            <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider">Nápojový &amp; vinný lístek</div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Od ranního espressa po italské víno</h2>
+        </div>
+
+        <div class="relative grid lg:grid-cols-2 gap-10">
+            <div class="hidden lg:flex absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gray-200 items-center justify-center" aria-hidden="true">
+                <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-50 border border-brand-100 shadow-sm text-base leading-none">🍷</span>
+            </div>
+            <!-- Nápoje -->
+            <div class="reveal">
+                <h3 class="font-display text-xl font-semibold text-gray-900 mb-4">Nápoje</h3>
+                <div class="flex flex-wrap gap-2 mb-6" data-tabs="drinks">
+                    <button class="tab-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="d-teple"><i class="fa-solid fa-mug-hot mr-1"></i>Teplé</button>
+                    <button class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="d-studene"><i class="fa-solid fa-glass-water mr-1"></i>Studené</button>
+                    <button class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="d-pivo"><i class="fa-solid fa-beer-mug-empty mr-1"></i>Pivo &amp; víno na sklenku</button>
+                    <button class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="d-michane"><i class="fa-solid fa-martini-glass-citrus mr-1"></i>Míchané</button>
+                    <button class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="d-destilaty"><i class="fa-solid fa-whiskey-glass mr-1"></i>Destiláty</button>
+                </div>
+                <div class="bg-gray-50 rounded-3xl border border-gray-100 p-6">
+                    <div class="tab-pane active" id="d-teple">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-mug-hot w-4 text-center text-brand-500 mr-2"></i>Espresso</span><span class="font-semibold">60 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-mug-hot w-4 text-center text-brand-500 mr-2"></i>Cappuccino</span><span class="font-semibold">75 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-mug-hot w-4 text-center text-brand-500 mr-2"></i>Flat White</span><span class="font-semibold">85 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-mug-hot w-4 text-center text-brand-500 mr-2"></i>Vídeňská káva</span><span class="font-semibold">95 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-mug-saucer w-4 text-center text-olive-600 mr-2"></i>Horká čokoláda</span><span class="font-semibold">80 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-mug-saucer w-4 text-center text-olive-600 mr-2"></i>Čaj (mátový / zázvorový s medem)</span><span class="font-semibold">75–85 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-wine-glass w-4 text-center text-brand-500 mr-2"></i>Svařené víno 0,2 l</span><span class="font-semibold">80 Kč</span></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="d-studene">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-glass-water w-4 text-center text-olive-500 mr-2"></i>Soda / voda 0,3 l</span><span class="font-semibold">30 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-glass-water w-4 text-center text-olive-500 mr-2"></i>Coca-Cola / Zero 0,33 l</span><span class="font-semibold">60 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-lemon w-4 text-center text-olive-500 mr-2"></i>Džus 0,2/0,3 l</span><span class="font-semibold">50/65 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-lemon w-4 text-center text-olive-500 mr-2"></i>Domácí malinová limonáda 0,4 l</span><span class="font-semibold">95 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-lemon w-4 text-center text-olive-500 mr-2"></i>Mátová / zázvorová limonáda 0,4 l</span><span class="font-semibold">90 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-glass-water w-4 text-center text-olive-500 mr-2"></i>Ice tea 0,4 l</span><span class="font-semibold">85 Kč</span></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="d-pivo">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-beer-mug-empty w-4 text-center text-olive-500 mr-2"></i>Pilsner Urquell 0,3 l</span><span class="font-semibold">50 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-beer-mug-empty w-4 text-center text-olive-500 mr-2"></i>Pilsner Urquell 0,5 l</span><span class="font-semibold">70 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-beer-mug-empty w-4 text-center text-olive-500 mr-2"></i>Radegast nealko 0,3 l</span><span class="font-semibold">60 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-wine-glass w-4 text-center text-brand-500 mr-2"></i>Chardonnay / Merlot Itálie 0,15 l</span><span class="font-semibold">60 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-champagne-glasses w-4 text-center text-brand-500 mr-2"></i>Prosecco Glera di Treviso 0,15 l</span><span class="font-semibold">95 Kč</span></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="d-michane">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-martini-glass-citrus w-4 text-center text-brand-500 mr-2"></i>Aperol Spritz 0,25 l</span><span class="font-semibold">145 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-martini-glass-citrus w-4 text-center text-brand-500 mr-2"></i>Hugo</span><span class="font-semibold">145 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-martini-glass-citrus w-4 text-center text-brand-500 mr-2"></i>Gurmánie Spritz</span><span class="font-semibold">145 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-martini-glass w-4 text-center text-brand-500 mr-2"></i>Mojito</span><span class="font-semibold">165 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-martini-glass w-4 text-center text-brand-500 mr-2"></i>Malfy Gin&amp;Tonic 0,2 l</span><span class="font-semibold">145 Kč</span></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="d-destilaty">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-whiskey-glass w-4 text-center text-olive-600 mr-2"></i>Finlandia Vodka 0,04 l</span><span class="font-semibold">65 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-whiskey-glass w-4 text-center text-olive-600 mr-2"></i>Becherovka 0,04 l</span><span class="font-semibold">65 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-whiskey-glass w-4 text-center text-olive-600 mr-2"></i>Jack Daniel's Honey 0,04 l</span><span class="font-semibold">80 Kč</span></div>
+                            <div class="flex justify-between py-2"><span><i class="fa-solid fa-whiskey-glass w-4 text-center text-olive-600 mr-2"></i>Jägermeister 0,04 l</span><span class="font-semibold">75 Kč</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vinný lístek -->
+            <div class="reveal" style="transition-delay:.1s">
+                <h3 class="font-display text-xl font-semibold text-gray-900 mb-4">Vinný lístek</h3>
+                <div class="flex flex-wrap gap-2 mb-6" data-tabs="wine">
+                    <button class="tab-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="w-sumiva"><i class="fa-solid fa-champagne-glasses mr-1"></i>Šumivá</button>
+                    <button class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="w-bila"><i class="fa-solid fa-wine-glass mr-1"></i>Bílá</button>
+                    <button class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="w-ruzova"><i class="fa-solid fa-wine-glass mr-1"></i>Růžová</button>
+                    <button class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors" data-target="w-cervena"><i class="fa-solid fa-wine-bottle mr-1"></i>Červená</button>
+                </div>
+                <div class="bg-gray-50 rounded-3xl border border-gray-100 p-6">
+                    <div class="tab-pane active" id="w-sumiva">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Prosecco DOC Millesimato <span class="font-normal text-gray-400">Extra Dry, 2023</span></span><span class="font-bold text-brand-600 pl-3">495 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Le Rive · Glera · zralá jablka, hrušky, bílé květy</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Bosa Prosecco DOC <span class="font-normal text-gray-400">Brut</span></span><span class="font-bold text-brand-600 pl-3">495 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Parolvini · Glera · zelená jablka, citrusy</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Prosecco Rosé DOC <span class="font-normal text-gray-400">Extra Dry, 2023</span></span><span class="font-bold text-brand-600 pl-3">375 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Parolvini · Glera, Pinot Nero · lesní jahody, maliny</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">1508 Grecanico Spumante <span class="font-normal text-gray-400">Brut</span></span><span class="font-bold text-brand-600 pl-3">495 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Cantine Paolini · Sicílie · citronová kůra, mandle</p></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="w-bila">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Gurgo' Grillo DOC <span class="font-normal text-gray-400">2022</span></span><span class="font-bold text-brand-600 pl-3">345 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Cantine Paolini · Sicílie · exotické ovoce</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Chardonnay Trevenezie IGT <span class="font-normal text-gray-400">2020</span></span><span class="font-bold text-brand-600 pl-3">345 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Villa Marin · jablka Golden, tabák</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Malvasia di Candia DOC <span class="font-normal text-gray-400">2023</span></span><span class="font-bold text-brand-600 pl-3">345 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Montemartini · meruňky, broskve</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Pinot Grigio Delle Venezie <span class="font-normal text-gray-400">2022</span></span><span class="font-bold text-brand-600 pl-3">295 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Decordi · ovocný buket, mandle, citrusy</p></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="w-ruzova">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Fontanaperla Rosé Acqui DOCG <span class="font-normal text-gray-400">2024</span></span><span class="font-bold text-brand-600 pl-3">445 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Tre Secoli · jahody, maliny, růže</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Conte di Matarocco Rosato IGT <span class="font-normal text-gray-400">2023</span></span><span class="font-bold text-brand-600 pl-3">345 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Cantine Paolini · Sicílie · zahradní ovoce</p></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="w-cervena">
+                        <div class="text-sm divide-y divide-gray-200">
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Primitivo Puglia <span class="font-normal text-gray-400">2021</span></span><span class="font-bold text-brand-600 pl-3">345 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Borgo Imperiale · ostružiny, višně, povidla</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Barone Nero IGT <span class="font-normal text-gray-400">2024</span></span><span class="font-bold text-brand-600 pl-3">375 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Parolvini · Merlot/Cabernet cuveé</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Merlot Trevenezie IGT <span class="font-normal text-gray-400">2023</span></span><span class="font-bold text-brand-600 pl-3">345 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Le Rive · svěží ovocný buket</p></div>
+                            <div class="py-2.5"><div class="flex justify-between"><span class="font-semibold">Malbech Veneto IGT</span><span class="font-bold text-brand-600 pl-3">345 Kč</span></div><p class="text-xs text-gray-400 mt-0.5">Le Rive · drobné zralé ovoce, maliny</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recenze -->
+<section id="recenze" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 reveal">
+            <div>
+                <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider mb-3">
+                    Hodnocení zákazníků
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+                    Co o nás říkají hosté
+                </h2>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Gurm%C3%A1nie+M%C3%ADrov%C3%A9+n%C3%A1m%C4%9Bst%C3%AD+44%2F1+Litom%C4%9B%C5%99ice" target="_blank" rel="noopener" class="mt-6 md:mt-0 flex items-center gap-3 bg-white p-4 rounded-2xl border border-gray-100 hover:border-brand-200 hover:shadow-md transition-all">
+                <div class="text-4xl font-extrabold text-gray-900">4,3</div>
+                <div>
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div class="text-xs text-gray-500 font-medium">Google · cca 1 500 recenzí</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-3xl border border-gray-100 flex flex-col justify-between space-y-4 reveal">
+                <div class="space-y-3">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic text-sm">
+                        „Božská rajčatová polévka a naprosto výborná malinová limonáda. Všechno bylo čerstvé, chutné a obsluha velmi příjemná. Určitě se sem ráda vrátím! 🥰"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-gray-200">
+                    <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center">KN</div>
+                    <div>
+                        <div class="font-bold text-sm text-gray-900">Kateryna Naumenko</div>
+                        <div class="text-xs text-gray-500">Google · před měsícem</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl border border-gray-100 flex flex-col justify-between space-y-4 reveal" style="transition-delay:.05s">
+                <div class="space-y-3">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic text-sm">
+                        „Co říct… 🤷🏻‍♂️ obsluha příjemná, usměvavá, hamburger 🍔 s hranolkami 🍟 chuťově docela dobrý 👍…"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-gray-200">
+                    <div class="w-10 h-10 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center">VP</div>
+                    <div>
+                        <div class="font-bold text-sm text-gray-900">Vladan Prada</div>
+                        <div class="text-xs text-gray-500">Google · před 6 měsíci</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl border border-gray-100 flex flex-col justify-between space-y-4 reveal" style="transition-delay:.1s">
+                <div class="space-y-3">
+                    <div class="flex text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic text-sm">
+                        „Vzhledem k tomu, že všechno sypají parmezánem, nemají nic pro vegetariány a vegany. Bylo by vhodné pro alergiky na menu napsat, že i tomatová polévka…"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-gray-200">
+                    <div class="w-10 h-10 rounded-full bg-gray-500 text-white font-bold flex items-center justify-center">MK</div>
+                    <div>
+                        <div class="font-bold text-sm text-gray-900">Michaela Kombrzová</div>
+                        <div class="text-xs text-gray-500">Google · před měsícem</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rezervace -->
+<section id="rezervace" class="py-24 bg-brand-50 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 sm:p-12 border border-gray-100 reveal">
+            <div class="text-center space-y-3 mb-10">
+                <div class="inline-block bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider">
+                    Rezervace stolu
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900">Rezervujte si stůl předem</h2>
+                <p class="text-gray-600 text-sm max-w-lg mx-auto">
+                    Vyplňte poptávku níže — <strong>rezervace ale není závazná</strong>, dokud ji telefonicky
+                    nepotvrdíme. Pro jistotu volejte rovnou na <a href="tel:+420725741790" class="text-brand-600 font-bold">725 741 790</a>.
+                </p>
+            </div>
+
+            <form id="reservation-form" class="space-y-6" onsubmit="handleReservation(event)">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Vaše jméno</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all" placeholder="Jan Novák">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Telefonní číslo</label>
+                        <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all" placeholder="+420 123 456 789">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Datum rezervace</label>
+                        <input type="date" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Čas</label>
+                        <input type="time" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Počet osob</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all bg-white">
+                            <option>1 osoba</option>
+                            <option>2 osoby</option>
+                            <option>3–4 osoby</option>
+                            <option>5–8 osob</option>
+                            <option>Větší skupina (více než 8)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Poznámka (např. alergie, dětská židlička)</label>
+                    <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all" placeholder="Vaše přání..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-brand-600/30 transition-all text-lg">
+                    Připravit poptávku
+                </button>
+            </form>
+
+            <div id="success-message" class="hidden mt-6 bg-amber-50 border border-amber-200 text-amber-900 p-6 rounded-2xl text-center space-y-3">
+                <div class="text-3xl text-amber-500"><i class="fa-solid fa-circle-info"></i></div>
+                <h3 class="font-bold text-lg">Poptávka je připravená — ještě ji dokončete telefonicky</h3>
+                <p class="text-sm">
+                    Tento formulář sám o sobě rezervaci neodesílá nikam do restaurace. Abychom vám stůl
+                    opravdu zarezervovali, prosím zavolejte a nadiktujte stejné údaje.
+                </p>
+                <a href="tel:+420725741790" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all">
+                    <i class="fa-solid fa-phone"></i> Zavolat na 725 741 790
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Kontakt a Otevírací doba -->
+<section id="kontakt" class="py-24 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div class="space-y-6 reveal">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl">G</div>
+                    <span class="text-2xl font-extrabold tracking-tight">Gurmánie</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Restaurace a bistro na Mírovém náměstí v Litoměřicích — pasta, pinsa, burgery, gril
+                    a italský vinný lístek. Rozvoz po celém městě, jídlo s sebou i denní menu.
+                </p>
+                <div class="space-y-3 text-sm text-gray-300">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-brand-500 mt-1"></i>
+                        <div>
+                            <span class="font-semibold block text-white">Adresa</span>
+                            Mírové náměstí 44/1 (roh s Velkou Krajskou)<br>412 01 Litoměřice
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-brand-500"></i>
+                        <div>
+                            <span class="font-semibold block text-white">Telefon</span>
+                            <a href="tel:+420725741790" class="hover:text-brand-400 transition-colors">725 741 790</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-instagram text-brand-500"></i>
+                        <div>
+                            <span class="font-semibold block text-white">Instagram</span>
+                            <a href="https://www.instagram.com/gurmanie.ltm/" target="_blank" rel="noopener" class="hover:text-brand-400 transition-colors">@gurmanie.ltm</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-bag-shopping text-brand-500"></i>
+                        <div>
+                            <span class="font-semibold block text-white">Služby</span>
+                            Jídlo s sebou &amp; rozvoz denně 11:00–21:30
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800/50 p-8 rounded-3xl border border-gray-800 space-y-6 reveal" style="transition-delay:.05s">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-brand-500"></i> Otevírací doba
+                </h3>
+                <div class="space-y-2 text-sm" id="hoursList">
+                    <div class="flex justify-between pb-2 border-b border-gray-700/50" data-day="1"><span class="text-gray-300">Pondělí</span><span class="font-semibold text-white">7:00–22:00</span></div>
+                    <div class="flex justify-between pb-2 border-b border-gray-700/50" data-day="2"><span class="text-gray-300">Úterý</span><span class="font-semibold text-white">7:00–22:00</span></div>
+                    <div class="flex justify-between pb-2 border-b border-gray-700/50" data-day="3"><span class="text-gray-300">Středa</span><span class="font-semibold text-white">7:00–22:00</span></div>
+                    <div class="flex justify-between pb-2 border-b border-gray-700/50" data-day="4"><span class="text-gray-300">Čtvrtek</span><span class="font-semibold text-white">7:00–22:00</span></div>
+                    <div class="flex justify-between pb-2 border-b border-gray-700/50" data-day="5"><span class="text-gray-300">Pátek</span><span class="font-semibold text-white">7:00–22:00</span></div>
+                    <div class="flex justify-between pb-2 border-b border-gray-700/50" data-day="6"><span class="text-gray-300">Sobota</span><span class="font-semibold text-white">8:00–22:00</span></div>
+                    <div class="flex justify-between pb-2" data-day="0"><span class="text-gray-300">Neděle</span><span class="font-semibold text-white">8:00–22:00</span></div>
+                </div>
+                <div class="text-xs text-gray-400 bg-gray-900/40 p-3 rounded-xl border border-gray-700/30 space-y-1">
+                    <div><i class="fa-solid fa-mug-hot text-brand-500 mr-1"></i> Snídaně: Po–Pá 7:00–10:30 · So–Ne 8:00–10:30</div>
+                    <div><i class="fa-solid fa-motorcycle text-brand-500 mr-1"></i> Rozvoz: denně 11:00–21:30</div>
+                    <div><i class="fa-solid fa-utensils text-brand-500 mr-1"></i> Polední menu: 11:00–15:00</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col justify-between space-y-6 bg-gray-800/50 p-8 rounded-3xl border border-gray-800 reveal" style="transition-delay:.1s">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-brand-500"></i> Kudy k nám
+                    </h3>
+                    <div class="rounded-2xl overflow-hidden border border-gray-700/50">
+                        <iframe src="https://www.google.com/maps?q=M%C3%ADrov%C3%A9%20n%C3%A1m%C4%9Bst%C3%AD%2044%2F1%2C%20412%2001%20Litom%C4%9B%C5%99ice&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa — Gurmánie, Mírové náměstí 44/1, Litoměřice" class="w-full h-40 grayscale-[15%]"></iframe>
+                    </div>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Gurm%C3%A1nie+M%C3%ADrov%C3%A9+n%C3%A1m%C4%9Bst%C3%AD+44%2F1+Litom%C4%9B%C5%99ice" target="_blank" rel="noopener" class="block w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-4 rounded-xl text-center transition-all shadow-md">
+                    <i class="fa-solid fa-diamond-turn-right mr-2"></i> Otevřít trasu v mapách
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-gray-800 text-center text-sm text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Restaurace Gurmánie Litoměřice.</p>
+            <div class="flex gap-6">
+                <a href="https://www.instagram.com/gurmanie.ltm/" target="_blank" rel="noopener" class="hover:text-brand-400 transition-colors">Instagram</a>
+                <a href="https://www.menicka.cz/mobilni/2489-gurmnie.html" target="_blank" rel="noopener" class="hover:text-brand-400 transition-colors">Denní menu &amp; rozvoz</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Mobilní menu
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => menu.classList.add('hidden'));
+    });
+
+    // Rezervační formulář — nepředstírá odeslání, jasně vyzve k telefonickému potvrzení
+    function handleReservation(event) {
+        event.preventDefault();
+        document.getElementById('reservation-form').style.display = 'none';
+        document.getElementById('success-message').classList.remove('hidden');
+        document.getElementById('success-message').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    (function(){
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ---- intro splash ----
+        var intro = document.getElementById('intro');
+        var alreadyShown = false;
+        try{ alreadyShown = sessionStorage.getItem('gurmanieIntroShown') === '1'; }catch(e){}
+        if(reduced || alreadyShown){
+            intro.remove();
+        } else {
+            document.documentElement.style.overflow = 'hidden';
+            setTimeout(function(){
+                intro.classList.add('hide');
+                document.documentElement.style.overflow = '';
+                try{ sessionStorage.setItem('gurmanieIntroShown', '1'); }catch(e){}
+                setTimeout(function(){ intro.remove(); }, 1050);
+            }, 2750);
+        }
+
+        // ---- scroll reveal ----
+        var revealEls = document.querySelectorAll('.reveal');
+        function forceShow(r){ r.classList.add('in-view'); r.style.opacity=1; r.style.transform='none'; }
+        if(!('IntersectionObserver' in window) || reduced){
+            revealEls.forEach(forceShow);
+        } else {
+            var io = new IntersectionObserver(function(entries){
+                entries.forEach(function(entry){
+                    if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+                });
+            }, { threshold:0, rootMargin:'80px 0px -5% 0px' });
+            revealEls.forEach(function(r){ io.observe(r); });
+            // Safety net: a fast fling/scrollbar-jump can skip an element's
+            // intersection window entirely (esp. tall grid columns). Never let
+            // content stay permanently invisible.
+            setTimeout(function(){
+                revealEls.forEach(function(r){
+                    if(!r.classList.contains('in-view')) forceShow(r);
+                });
+            }, 2500);
+        }
+
+        // ---- scroll progress bar + back-to-top ----
+        var progressBar = document.getElementById('scrollProgress');
+        var backToTop = document.getElementById('backToTop');
+        var ticking = false;
+        function onScrollUpdate(){
+            var doc = document.documentElement;
+            var scrollTop = doc.scrollTop || document.body.scrollTop;
+            var max = doc.scrollHeight - doc.clientHeight;
+            var pct = max > 0 ? (scrollTop / max) * 100 : 0;
+            if(progressBar) progressBar.style.width = pct + '%';
+            if(backToTop){
+                var show = scrollTop > 600;
+                backToTop.classList.toggle('opacity-0', !show);
+                backToTop.classList.toggle('translate-y-4', !show);
+                backToTop.classList.toggle('pointer-events-none', !show);
+                backToTop.classList.toggle('opacity-100', show);
+                backToTop.classList.toggle('translate-y-0', show);
+            }
+            ticking = false;
+        }
+        window.addEventListener('scroll', function(){
+            if(!ticking){ window.requestAnimationFrame(onScrollUpdate); ticking = true; }
+        }, { passive:true });
+        onScrollUpdate();
+        if(backToTop){
+            backToTop.addEventListener('click', function(){
+                window.scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        }
+
+        // ---- open / closed status: Po-Pá 7:00-22:00, So-Ne 8:00-22:00 ----
+        var now = new Date();
+        var day = now.getDay();
+        var hour = now.getHours() + now.getMinutes()/60;
+        var openFrom = (day === 0 || day === 6) ? 8 : 7;
+        var isOpen = hour >= openFrom && hour < 22;
+        var label = isOpen ? 'Právě otevřeno' : 'Právě zavřeno';
+
+        var heroDot = document.getElementById('heroStatusDot');
+        var heroText = document.getElementById('heroStatusText');
+        var navDot = document.getElementById('navStatusDot');
+        var navText = document.getElementById('navStatusText');
+        [heroDot, navDot].forEach(function(d){
+            if(!d) return;
+            d.classList.remove('bg-gray-300','bg-gray-400');
+            d.classList.add(isOpen ? 'bg-emerald-400' : 'bg-red-400');
+            d.classList.add(isOpen ? 'status-dot-open' : 'status-dot-closed');
+        });
+        if(heroText) heroText.textContent = label + ' · Po–Pá 7–22, So–Ne 8–22';
+        if(navText) navText.textContent = label;
+
+        var todayRow = document.querySelector('#hoursList [data-day="' + day + '"]');
+        if(todayRow){ todayRow.classList.add('text-brand-400'); todayRow.querySelector('span:last-child').classList.add('text-brand-400'); }
+
+        // ---- tabs ----
+        document.querySelectorAll('[data-tabs]').forEach(function(group){
+            var groupEl = group;
+            var btns = groupEl.querySelectorAll('.tab-btn');
+            btns.forEach(function(b){
+                b.classList.add('border-gray-200','text-gray-500','bg-white');
+            });
+            function paint(){
+                btns.forEach(function(b){
+                    if(b.classList.contains('active')){
+                        b.classList.remove('border-gray-200','text-gray-500','bg-white');
+                        b.classList.add('bg-brand-600','border-brand-600','text-white');
+                    } else {
+                        b.classList.add('border-gray-200','text-gray-500','bg-white');
+                        b.classList.remove('bg-brand-600','border-brand-600','text-white');
+                    }
+                });
+            }
+            paint();
+            btns.forEach(function(btn){
+                btn.addEventListener('click', function(){
+                    btns.forEach(function(b){ b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    paint();
+                    var targets = Array.from(btns).map(function(b){ return b.getAttribute('data-target'); });
+                    targets.forEach(function(id){
+                        var pane = document.getElementById(id);
+                        if(pane) pane.classList.remove('active');
+                    });
+                    var activePane = document.getElementById(btn.getAttribute('data-target'));
+                    if(activePane) activePane.classList.add('active');
+                });
+            });
+        });
+    })();
+</script>
+
+</body>
+</html>
