@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kafeta — kavárna Roudnice nad Labem</title>
+<meta name="description" content="Kafeta — kavárna na Karlově náměstí v Roudnici nad Labem. Italská káva, domácí dorty a zákusky, celodenní snídaně, polévky a kopečková zmrzlina. Otevřeno denně 8:00–20:00." />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kafeta" />
+<meta property="og:title" content="Kafeta — kavárna na Karlově náměstí v Roudnici nad Labem" />
+<meta property="og:description" content="Italská káva, domácí dorty a zákusky z vlastní výroby, celodenní snídaně a kopečková zmrzlina. Otevřeno denně 8:00–20:00." />
+<meta property="og:image" content="images/hero-interior.jpg" />
+<meta property="og:locale" content="cs_CZ" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Kafeta",
+  "servesCuisine": "Káva, čaje, domácí dorty a zákusky, celodenní snídaně, polévky, kopečková zmrzlina",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Karlovo náměstí 87",
+    "addressLocality": "Roudnice nad Labem",
+    "postalCode": "413 01",
+    "addressCountry": "CZ"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "20:00" }
+  ],
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Zahrádka", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Vstup se psem", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Vhodné pro děti", "value": true }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#201209" media="(prefers-color-scheme: dark)" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Jost:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *{box-sizing:border-box;}
+  :root{
+    --bg:#fbf6ef;
+    --bg-raised:#f4e8d8;
+    --surface:#ffffff;
+    --ink:#2b1810;
+    --ink-dim:#8a6f5c;
+    --ink-faint:#b9a391;
+    --caramel:#c17f3e;
+    --caramel-bright:#e0a564;
+    --caramel-deep:#8f5a26;
+    --terracotta:#b5543a;
+    --terracotta-bright:#d1704f;
+    --cream-foam:#fff8ec;
+    --line:rgba(43,24,16,0.11);
+    --line-strong:rgba(43,24,16,0.22);
+    --shadow-sm: 0 8px 20px -12px rgba(120,66,24,0.35);
+    --shadow: 0 26px 54px -28px rgba(120,66,24,0.38);
+    --shadow-lg: 0 40px 80px -30px rgba(120,66,24,0.45);
+    --status-open:#2fa84f;
+    --status-closed:#c6433a;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --ease: cubic-bezier(.16,.84,.44,1);
+    --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1c120b; --bg-raised:#241509; --surface:#271609;
+      --ink:#f3e6d8; --ink-dim:#c7ab95; --ink-faint:#7d6353;
+      --caramel:#e0a564; --caramel-bright:#eec08a; --caramel-deep:#c17f3e;
+      --terracotta:#d1704f; --terracotta-bright:#e68d6c;
+      --cream-foam:#2d1c10;
+      --line:rgba(243,230,216,0.14); --line-strong:rgba(243,230,216,0.26);
+      --shadow-sm: 0 8px 20px -12px rgba(0,0,0,0.5);
+      --shadow: 0 26px 54px -28px rgba(0,0,0,0.6);
+      --shadow-lg: 0 40px 80px -30px rgba(0,0,0,0.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1c120b; --bg-raised:#241509; --surface:#271609;
+    --ink:#f3e6d8; --ink-dim:#c7ab95; --ink-faint:#7d6353;
+    --caramel:#e0a564; --caramel-bright:#eec08a; --caramel-deep:#c17f3e;
+    --terracotta:#d1704f; --terracotta-bright:#e68d6c;
+    --cream-foam:#2d1c10;
+    --line:rgba(243,230,216,0.14); --line-strong:rgba(243,230,216,0.26);
+    --shadow-sm: 0 8px 20px -12px rgba(0,0,0,0.5);
+    --shadow: 0 26px 54px -28px rgba(0,0,0,0.6);
+    --shadow-lg: 0 40px 80px -30px rgba(0,0,0,0.7);
+  }
+
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  /* subtle film-grain overlay for tactile, premium texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:2147483646;
+    pointer-events:none;
+    opacity:0.035;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{ background:var(--terracotta); color:#fff8ec; }
+  :focus-visible{ outline:2px solid var(--terracotta); outline-offset:3px; border-radius:4px; }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0 0 0.5em;
+    line-height:1.12;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0 0 1em;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .accent-script{font-family:'Caveat', cursive; font-weight:600;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(22px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .reveal{ opacity:0; animation:fadeUp .9s var(--ease) forwards; }
+  .reveal-1{ animation-delay:.05s; }
+  .reveal-2{ animation-delay:.16s; }
+  .reveal-3{ animation-delay:.27s; }
+  .reveal-4{ animation-delay:.38s; }
+  .reveal-5{ animation-delay:.49s; }
+  .reveal-6{ animation-delay:.6s; }
+  .section{padding:96px 0;}
+  @media (max-width:720px){ .section{padding:64px 0;} }
+  .section-raised{background:var(--bg-raised);}
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--caramel-deep);
+    margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:28px; height:2px; background:var(--caramel); display:inline-block;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--terracotta); color:#fff8ec; box-shadow:0 14px 30px -12px rgba(181,84,58,0.55); }
+  .btn-primary:hover{ background:var(--terracotta-bright); transform:translateY(-2px); }
+  .btn-ghost{ background:transparent; border-color:var(--line-strong); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--surface); border-color:var(--caramel); transform:translateY(-2px); }
+
+  /* HEADER */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  header.scrolled{
+    border-bottom-color:var(--line);
+    box-shadow:var(--shadow-sm);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px;
+    transition:padding .35s var(--ease);
+  }
+  header.scrolled .nav{ padding:13px 24px; }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.4rem;
+    display:flex; align-items:center; gap:9px;
+    letter-spacing:-0.01em;
+  }
+  .logo-mark{
+    width:30px; height:30px; color:var(--terracotta); flex-shrink:0;
+    transition:transform .4s var(--ease-spring);
+  }
+  .logo:hover .logo-mark{ transform:rotate(-8deg) scale(1.08); }
+  .logo span.dot{color:var(--terracotta);}
+  .nav-links{
+    display:flex; align-items:center; gap:36px;
+    font-weight:500;
+  }
+  .nav-links a{
+    position:relative; padding:4px 1px; color:var(--ink); font-size:0.96rem;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:50%; bottom:-2px; width:0; height:2px;
+    background:var(--terracotta); transition:width .3s var(--ease), left .3s var(--ease);
+    transform:translateX(-50%);
+  }
+  .nav-links a:hover::after{ width:100%; left:50%; }
+  .status-badge{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:0.82rem; font-weight:600;
+    padding:8px 15px; border-radius:999px;
+    background:var(--surface); border:1px solid var(--line);
+    transition:border-color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .status-dot{
+    width:8px; height:8px; border-radius:50%; background:var(--status-closed);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--status-closed) 25%, transparent);
+    flex-shrink:0;
+  }
+  .status-badge.open{ border-color:color-mix(in srgb, var(--status-open) 35%, var(--line)); }
+  .status-badge.open .status-dot{
+    background:var(--status-open);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--status-open) 25%, transparent);
+    animation:pulseDot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseDot{
+    0%, 100%{ box-shadow:0 0 0 3px color-mix(in srgb, var(--status-open) 25%, transparent); }
+    50%{ box-shadow:0 0 0 7px color-mix(in srgb, var(--status-open) 12%, transparent); }
+  }
+  .burger{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:40px; height:40px; background:none; border:none; cursor:pointer; padding:6px;
+  }
+  .burger .bar{
+    width:100%; height:2px; background:var(--ink); border-radius:2px;
+    transition:transform .35s var(--ease), opacity .35s var(--ease);
+  }
+  header.menu-open .burger .bar:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  header.menu-open .burger .bar:nth-child(2){ opacity:0; }
+  header.menu-open .burger .bar:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+  .mobile-panel{
+    display:grid; grid-template-rows:0fr;
+    opacity:0;
+    transition:grid-template-rows .4s var(--ease), opacity .3s var(--ease);
+  }
+  .mobile-panel-inner{ overflow:hidden; }
+  .mobile-panel-content{
+    display:flex; flex-direction:column; gap:4px;
+    padding:4px 24px 22px;
+    border-top:1px solid var(--line);
+  }
+  .mobile-panel a{
+    padding:13px 4px; font-weight:500; border-bottom:1px solid var(--line);
+  }
+  header.menu-open .mobile-panel{ grid-template-rows:1fr; opacity:1; }
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:56px 0 64px;
+    background:
+      radial-gradient(ellipse 80% 60% at 85% 0%, color-mix(in srgb, var(--caramel) 32%, transparent), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 0% 100%, color-mix(in srgb, var(--terracotta) 20%, transparent), transparent 70%),
+      var(--bg);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr; gap:48px;} }
+  .hero-eyebrow-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+  .hero-eyebrow-row .eyebrow{ margin-bottom:0; }
+  .hero h1{
+    font-size:clamp(2.5rem, 5.4vw, 3.7rem);
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--terracotta); font-weight:500;
+    position:relative; white-space:nowrap;
+  }
+  .hero-sub{ font-size:1.15rem; color:var(--ink-dim); max-width:460px; }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:14px; margin:28px 0 32px;
+  }
+  .meta-chip{
+    display:flex; align-items:center; gap:10px;
+    background:var(--surface); border:1px solid var(--line);
+    padding:10px 16px; border-radius:999px; font-size:0.9rem; font-weight:500;
+    box-shadow:var(--shadow-sm);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .meta-chip:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
+  .meta-chip .ic{font-size:1.1rem;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+
+  .btn-primary{ position:relative; overflow:hidden; }
+  .btn:active{ transform:scale(.97); }
+  .btn-primary:hover{ box-shadow:0 18px 38px -14px rgba(181,84,58,0.6); }
+
+  .hero-visual{ position:relative; margin-bottom:40px; }
+  @media (max-width:900px){ .hero-visual{ margin-bottom:56px; } }
+  .photo-art{
+    position:relative; border-radius:var(--radius-lg); overflow:hidden; aspect-ratio:4/5;
+    box-shadow:var(--shadow-lg);
+    animation:floaty 6s ease-in-out infinite;
+    transition:transform .6s var(--ease-spring);
+  }
+  .photo-art:hover{ transform:rotate(.4deg) scale(1.012); }
+  @keyframes floaty{
+    0%, 100%{ transform:translateY(0); }
+    50%{ transform:translateY(-12px); }
+  }
+  .photo-art img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .8s var(--ease);
+  }
+  .photo-art:hover img{ transform:scale(1.04); }
+  .photo-art::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(185deg, rgba(43,24,16,0) 55%, rgba(43,24,16,0.55) 100%);
+    pointer-events:none;
+  }
+  .photo-caption{
+    position:absolute; top:18px; left:18px; z-index:2;
+    color:#fff8ec; font-size:0.78rem; font-weight:500;
+    display:flex; align-items:center; gap:8px;
+    background:rgba(43,24,16,0.4); backdrop-filter:blur(6px);
+    padding:7px 13px; border-radius:999px;
+  }
+
+  /* hand-written sticker badge */
+  .hero-sticker{
+    position:absolute; top:-18px; right:-14px; z-index:4;
+    width:118px; height:118px; border-radius:50%;
+    background:var(--cream-foam);
+    box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    transform:rotate(-9deg);
+    transition:transform .45s var(--ease-spring);
+    border:1px solid var(--line);
+  }
+  .hero-sticker:hover{ transform:rotate(0deg) scale(1.06); }
+  .hero-sticker span{
+    font-family:'Caveat', cursive; font-weight:700; color:var(--terracotta-bright);
+    font-size:1.05rem; line-height:1.15; padding:0 10px;
+  }
+  @media (max-width:560px){ .hero-sticker{ width:96px; height:96px; top:-12px; right:-6px;} .hero-sticker span{ font-size:0.92rem; } }
+
+  /* floating "open now" info card overlapping the photo */
+  .hero-float-card{
+    position:absolute; left:-18px; bottom:-22px; z-index:4;
+    display:flex; align-items:center; gap:12px;
+    background:var(--surface); border:1px solid var(--line);
+    padding:16px 20px; border-radius:var(--radius-md);
+    box-shadow:var(--shadow-lg);
+    max-width:240px;
+  }
+  .hero-float-card .dot-lg{
+    width:12px; height:12px; border-radius:50%; background:var(--status-closed); flex-shrink:0;
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--status-closed) 20%, transparent);
+  }
+  .hero-float-card.open .dot-lg{
+    background:var(--status-open);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--status-open) 18%, transparent);
+    animation:pulseDot 2.2s ease-in-out infinite;
+  }
+  .hero-float-card strong{ display:block; font-size:0.95rem; }
+  .hero-float-card .sub{ font-size:0.82rem; color:var(--ink-dim); }
+  @media (max-width:560px){ .hero-float-card{ left:10px; bottom:-18px; padding:13px 16px; max-width:200px;} }
+
+  /* scroll cue */
+  .scroll-cue{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    margin:64px auto 0; width:fit-content;
+    color:var(--ink-faint); font-size:0.76rem; letter-spacing:0.1em; text-transform:uppercase;
+  }
+  .scroll-cue .chev{
+    width:14px; height:14px; border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+    transform:rotate(45deg); animation:bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%, 100%{ transform:rotate(45deg) translate(0,0); }
+    50%{ transform:rotate(45deg) translate(4px,4px); }
+  }
+  @media (max-width:900px){ .scroll-cue{display:none;} }
+
+  /* USP STRIP */
+  .usp-strip{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;
+    margin-top:-40px; position:relative; z-index:3;
+  }
+  @media (max-width:900px){ .usp-strip{margin-top:0;} }
+  @media (max-width:860px){ .usp-strip{grid-template-columns:repeat(2, 1fr);} }
+  .usp-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:22px 18px; text-align:center; box-shadow:var(--shadow);
+  }
+  .usp-card .ic{font-size:1.8rem; display:block; margin-bottom:10px;}
+  .usp-card .label{font-weight:600; font-size:0.95rem;}
+
+  /* SECTION HEADS */
+  .section-head{ max-width:640px; margin:0 auto 48px; text-align:center; }
+  .section-head.left{ margin:0 0 48px; text-align:left; }
+  .section-head p{ color:var(--ink-dim); font-size:1.05rem; }
+
+  /* MENU */
+  .menu-tabs{
+    display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:44px;
+  }
+  .menu-tab{
+    padding:11px 22px; border-radius:999px; border:1.5px solid var(--line-strong);
+    background:var(--surface); font-weight:600; font-size:0.92rem; cursor:pointer;
+    color:var(--ink-dim); transition:all .2s ease;
+  }
+  .menu-tab.active{ background:var(--terracotta); border-color:var(--terracotta); color:#fff8ec; }
+  .menu-panel{ display:none; }
+  .menu-panel.active{ display:block; animation:fadeIn .4s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+  .menu-category-photo{
+    position:relative; border-radius:var(--radius-lg); overflow:hidden;
+    aspect-ratio:21/7; margin-bottom:32px; box-shadow:var(--shadow);
+  }
+  @media (max-width:700px){ .menu-category-photo{ aspect-ratio:16/11; } }
+  .menu-category-photo img{ width:100%; height:100%; object-fit:cover; }
+  .menu-category-photo::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(100deg, rgba(43,24,16,0.55) 0%, rgba(43,24,16,0.08) 55%);
+  }
+  .menu-category-photo span{
+    position:absolute; left:28px; bottom:22px; z-index:2;
+    font-family:'Caveat', cursive; font-weight:700; font-size:1.6rem;
+    color:#fff8ec; transform:rotate(-2deg);
+  }
+  @media (max-width:560px){ .menu-category-photo span{ font-size:1.3rem; left:18px; bottom:14px; } }
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;
+  }
+  @media (max-width:980px){ .menu-grid{grid-template-columns:repeat(2, 1fr);} }
+  @media (max-width:560px){ .menu-grid{grid-template-columns:1fr;} }
+  .menu-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
+    overflow:hidden; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .menu-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+  .menu-card .thumb{
+    aspect-ratio:1.3/1; display:flex; align-items:center; justify-content:center;
+    font-size:2.6rem; position:relative; overflow:hidden;
+  }
+  .menu-card .thumb::before{
+    content:""; position:absolute; inset:0; opacity:0.5;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.4) 1.5px, transparent 1.8px);
+    background-size:18px 18px;
+  }
+  .thumb.c1{ background:linear-gradient(145deg, #c17f3e, #8f5a26); }
+  .thumb.c2{ background:linear-gradient(145deg, #d1704f, #b5543a); }
+  .thumb.c3{ background:linear-gradient(145deg, #e0a564, #c17f3e); }
+  .thumb.c4{ background:linear-gradient(145deg, #eec08a, #d1704f); }
+  .menu-card .info{ padding:16px 18px 20px; }
+  .menu-card h4{ font-size:1.05rem; margin-bottom:4px; }
+  .menu-card .desc{ color:var(--ink-dim); font-size:0.88rem; margin:0; }
+
+  /* O NAS */
+  .about-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr;} }
+  .about-art{
+    border-radius:var(--radius-lg); aspect-ratio:4/3; position:relative; overflow:hidden;
+    box-shadow:var(--shadow); border:1px solid var(--line);
+    transition:transform .6s var(--ease-spring);
+  }
+  .about-art:hover{ transform:scale(1.01); }
+  .about-art img{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
+  .about-art:hover img{ transform:scale(1.05); }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--bg-raised); border:1px solid var(--line);
+    padding:9px 16px; border-radius:999px; font-size:0.88rem; font-weight:500;
+  }
+
+  /* CONTACT */
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1.1fr; gap:48px;
+  }
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr;} }
+  .info-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:32px; box-shadow:var(--shadow);
+  }
+  .info-row{
+    display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .info-row:last-child{ border-bottom:none; }
+  .info-row .ic{ font-size:1.3rem; width:28px; flex-shrink:0; }
+  .info-row strong{ display:block; font-size:0.95rem; }
+  .info-row span.sub{ color:var(--ink-dim); font-size:0.9rem; }
+  .hours-table{ width:100%; border-collapse:collapse; margin-top:4px; }
+  .hours-table td{ padding:3px 0; font-size:0.92rem; }
+  .hours-table td:last-child{ text-align:right; font-weight:600; }
+  .social-row{ display:flex; gap:12px; margin-top:18px; }
+  .social-btn{
+    width:42px; height:42px; border-radius:50%; background:var(--bg-raised);
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+    border:1px solid var(--line); transition:transform .2s ease, background .2s ease;
+  }
+  .social-btn:hover{ transform:translateY(-3px); background:var(--terracotta); }
+  .map-frame{
+    border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--line);
+    box-shadow:var(--shadow); min-height:360px;
+  }
+  .map-frame iframe{ width:100%; height:100%; min-height:360px; border:0; display:block; }
+
+  /* FOOTER — always a fixed dark espresso bar, independent of site theme */
+  footer{
+    background:#2a1810; color:#fdf3e4;
+    padding:56px 0 28px;
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; padding-bottom:36px;
+    border-bottom:1px solid rgba(253,243,228,0.14);
+  }
+  .footer-grid .logo{ color:#fdf3e4; }
+  .footer-grid .logo span.dot{ color:var(--caramel-bright); }
+  footer p{ color:rgba(253,243,228,0.7); font-size:0.92rem; max-width:320px; }
+  .footer-links{ display:flex; gap:28px; flex-wrap:wrap; }
+  .footer-links a{ color:rgba(253,243,228,0.85); font-size:0.92rem; }
+  .footer-links a:hover{ color:var(--caramel-bright); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding-top:22px; font-size:0.82rem; color:rgba(253,243,228,0.55);
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="nav wrap">
+    <a href="#top" class="logo" aria-label="Kafeta — úvod">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 20h24v11c0 6.6-5.4 12-12 12s-12-5.4-12-12V20z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M34 22h3.5c3 0 5.5 2.5 5.5 5.5S40.5 33 37.5 33H33" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M17 13c-1.3-1.6-1.3-3.4 0-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M24 13c-1.3-1.6-1.3-3.4 0-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      Kafeta<span class="dot">.</span>
+    </a>
+    <div class="nav-links">
+      <a href="#nabidka">Nabídka</a>
+      <a href="#o-nas">O nás</a>
+      <a href="#kontakt">Kontakt</a>
+      <span class="status-badge" id="statusBadge"><span class="status-dot"></span><span id="statusText">Zjišťuji…</span></span>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Otevřít menu" aria-expanded="false">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel">
+    <div class="mobile-panel-inner">
+      <div class="mobile-panel-content">
+        <a href="#nabidka">Nabídka</a>
+        <a href="#o-nas">O nás</a>
+        <a href="#kontakt">Kontakt</a>
+        <span class="status-badge" style="margin-top:10px; align-self:flex-start;" id="statusBadgeMobile"><span class="status-dot"></span><span id="statusTextMobile">Zjišťuji…</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow-row reveal reveal-1">
+            <div class="eyebrow">Karlovo náměstí 87 · Roudnice nad Labem</div>
+          </div>
+          <h1 class="reveal reveal-2">Kavárna pro všechny milovníky <em>dobré kávy</em> a poctivých dobrot</h1>
+          <p class="hero-sub reveal reveal-3">Italská káva, domácí dorty z vlastní výroby a celodenní snídaně v srdci Roudnice. Zastavte se — se psem, s dětmi, nebo si jen vychutnejte klid na zahrádce.</p>
+
+          <div class="hero-meta reveal reveal-4">
+            <span class="meta-chip"><span class="ic">📍</span> Karlovo náměstí 87, Roudnice n. L.</span>
+            <span class="meta-chip"><span class="ic">🕗</span> Po–Ne 8:00–20:00</span>
+          </div>
+
+          <div class="hero-ctas reveal reveal-5">
+            <a href="#nabidka" class="btn btn-primary">Zobrazit nabídku</a>
+            <a href="#kontakt" class="btn btn-ghost">Kde nás najdete</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-3">
+          <div class="photo-art">
+            <img src="images/hero-interior.jpg" alt="Interiér kavárny Kafeta na Karlově náměstí v Roudnici nad Labem" loading="eager" />
+            <div class="photo-caption">📍 U nás v Kafetě</div>
+          </div>
+
+          <div class="hero-sticker">
+            <span>Pečeme s láskou<br>každý den ✶</span>
+          </div>
+
+          <div class="hero-float-card" id="heroFloatCard">
+            <span class="dot-lg"></span>
+            <div>
+              <strong id="heroFloatStatus">Zjišťujeme…</strong>
+              <span class="sub" id="heroFloatSub">otevírací doba</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="usp-strip">
+        <div class="usp-card"><span class="ic">☕</span><span class="label">Italská káva &amp; čaje</span></div>
+        <div class="usp-card"><span class="ic">🍰</span><span class="label">Domácí dorty a zákusky</span></div>
+        <div class="usp-card"><span class="ic">🐾</span><span class="label">Vstup se psem vítán</span></div>
+        <div class="usp-card"><span class="ic">🌳</span><span class="label">Příjemná zahrádka</span></div>
+      </div>
+
+      <div class="scroll-cue"><span>Objevte nabídku</span><span class="chev"></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="nabidka">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" style="justify-content:center;">Co u nás najdete</div>
+        <h2>Nabídka, do které se zamilujete</h2>
+        <p>Od ranní kávy přes vydatnou snídani až po kopeček zmrzliny k odpolední procházce náměstím.</p>
+      </div>
+
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab active" data-target="panel-kava">Káva &amp; čaje</button>
+        <button class="menu-tab" data-target="panel-dorty">Dorty &amp; zákusky</button>
+        <button class="menu-tab" data-target="panel-jidlo">Snídaně &amp; jídla</button>
+        <button class="menu-tab" data-target="panel-zmrzlina">Zmrzlina</button>
+      </div>
+
+      <div class="menu-panel active" id="panel-kava">
+        <div class="menu-category-photo">
+          <img src="images/menu-coffee.jpg" alt="Káva s latte art v Kafetě" loading="lazy" />
+          <span>Pražíme chuť, co má smysl</span>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-card"><div class="thumb c1">☕</div><div class="info"><h4>Espresso</h4><p class="desc">Výběrová italská směs, krémový ristretto na přání.</p></div></div>
+          <div class="menu-card"><div class="thumb c2">🥛</div><div class="info"><h4>Cappuccino</h4><p class="desc">Jemně nadýchané mléko, kakao nebo skořice navrch.</p></div></div>
+          <div class="menu-card"><div class="thumb c3">🧊</div><div class="info"><h4>Flat White / Ledová káva</h4><p class="desc">Plná chuť kávy, hladká textura, i v letní verzi.</p></div></div>
+          <div class="menu-card"><div class="thumb c4">🍵</div><div class="info"><h4>Výběrové čaje</h4><p class="desc">Sypané čaje a bylinné směsi pro chvíli pohody.</p></div></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-dorty">
+        <div class="menu-category-photo">
+          <img src="images/menu-cake.jpg" alt="Domácí dort z vlastní výroby" loading="lazy" />
+          <span>Pečeme s láskou každý den</span>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-card"><div class="thumb c2">🍰</div><div class="info"><h4>Domácí cheesecake</h4><p class="desc">Hustý, krémový, podle rodinného receptu.</p></div></div>
+          <div class="menu-card"><div class="thumb c1">🍫</div><div class="info"><h4>Čokoládový dort</h4><p class="desc">Vrstvy vláčného korpusu a hutného krému.</p></div></div>
+          <div class="menu-card"><div class="thumb c3">🥧</div><div class="info"><h4>Ovocný koláč</h4><p class="desc">Sezónní ovoce na křehkém drobenkovém těstě.</p></div></div>
+          <div class="menu-card"><div class="thumb c4">🌀</div><div class="info"><h4>Štrúdl</h4><p class="desc">Jablečný štrúdl s troškou skořice, podáváme teplý.</p></div></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-jidlo">
+        <div class="menu-category-photo">
+          <img src="images/menu-breakfast.jpg" alt="Celodenní snídaně s vejci a toastem" loading="lazy" />
+          <span>Snídaně, na kterou se vyplatí vstát</span>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-card"><div class="thumb c3">🍳</div><div class="info"><h4>Celodenní snídaně</h4><p class="desc">Vejce, pečivo a čerstvá zelenina kdykoliv během dne.</p></div></div>
+          <div class="menu-card"><div class="thumb c1">🥪</div><div class="info"><h4>Toasty &amp; sendviče</h4><p class="desc">Poctivé plnění mezi křupavým pečivem.</p></div></div>
+          <div class="menu-card"><div class="thumb c4">🍲</div><div class="info"><h4>Polévka dne</h4><p class="desc">Domácí polévka, vždy čerstvě uvařená.</p></div></div>
+          <div class="menu-card"><div class="thumb c2">🥗</div><div class="info"><h4>Saláty</h4><p class="desc">Lehké a výživné, jako svěží přestávka ve dni.</p></div></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-zmrzlina">
+        <div class="menu-category-photo">
+          <img src="images/menu-icecream.jpg" alt="Kopečková zmrzlina s oříšky" loading="lazy" />
+          <span>Zmrzlina po celý rok ✶</span>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-card"><div class="thumb c4">🍦</div><div class="info"><h4>Kopečková zmrzlina</h4><p class="desc">Točíme po celý rok, klasické i sezónní příchutě.</p></div></div>
+          <div class="menu-card"><div class="thumb c2">🍨</div><div class="info"><h4>Zmrzlinový pohár</h4><p class="desc">Se šlehačkou, ovocem a oplatkou navrch.</p></div></div>
+          <div class="menu-card"><div class="thumb c1">🧋</div><div class="info"><h4>Mražené nápoje</h4><p class="desc">Frappé a smoothie na osvěžení v letních dnech.</p></div></div>
+          <div class="menu-card"><div class="thumb c3">🍓</div><div class="info"><h4>Ovocné poháry</h4><p class="desc">Čerstvé ovoce s kopečkem dobré zmrzliny.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-raised" id="o-nas">
+    <div class="wrap about-grid">
+      <div class="about-art">
+        <img src="images/about-interior.jpg" alt="Nový interiér kavárny Kafeta s dřevěnými stoly a teplým osvětlením" loading="lazy" />
+      </div>
+      <div>
+        <div class="eyebrow">Nové prostory na Karlově náměstí</div>
+        <h2>Místo, kam se chcete vracet</h2>
+        <p>Kafeta sídlí na krásném novém místě přímo na Karlově náměstí v Roudnici nad Labem. Vytvořili jsme prostor s příjemnou, hřejivou atmosférou — ideální na ranní kávu, pracovní schůzku i odpolední posezení s přáteli.</p>
+        <p>Jsme tu pro celou rodinu. Klidně k nám zajděte se psem, s dětmi, nebo si vychutnejte kávu venku na naší zahrádce.</p>
+        <div class="pill-row">
+          <span class="pill">🐾 Vstup se psem</span>
+          <span class="pill">👪 Family friendly</span>
+          <span class="pill">🌳 Zahrádka</span>
+          <span class="pill">✨ Nové prostory</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" style="justify-content:center;">Praktické info</div>
+        <h2>Kde nás najdete</h2>
+        <p>Zastavte se na kávu — jsme otevřeni každý den, i o víkendu.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-card">
+          <div class="info-row">
+            <span class="ic">📍</span>
+            <div><strong>Adresa</strong><span class="sub">Karlovo náměstí 87, 413 01 Roudnice nad Labem</span></div>
+          </div>
+          <div class="info-row">
+            <span class="ic">🕗</span>
+            <div style="width:100%;">
+              <strong>Otevírací doba</strong>
+              <table class="hours-table">
+                <tr><td>Pondělí – Neděle</td><td>8:00 – 20:00</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ic">📞</span>
+            <div><strong>Telefon</strong><span class="sub">+420 601 234 567</span></div>
+          </div>
+          <div class="info-row">
+            <span class="ic">✉️</span>
+            <div><strong>E-mail</strong><span class="sub">info@kafeta-roudnice.cz</span></div>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Karlovo+n%C3%A1m%C4%9Bst%C3%AD+87%2C+Roudnice+nad+Labem&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo">Kafeta<span class="dot">.</span></a>
+        <p>Kavárna na Karlově náměstí v Roudnici nad Labem. Italská káva, domácí dorty a poctivé dobroty každý den.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#nabidka">Nabídka</a>
+        <a href="#o-nas">O nás</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kafeta, Roudnice nad Labem</span>
+      <span>Karlovo náměstí 87 · 413 01 Roudnice nad Labem</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const header = document.getElementById('siteHeader');
+  const burgerBtn = document.getElementById('burgerBtn');
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = header.classList.toggle('menu-open');
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.querySelectorAll('.mobile-panel a').forEach(a => {
+    a.addEventListener('click', () => {
+      header.classList.remove('menu-open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Sticky header gains a shadow/border once the page has scrolled
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Menu tabs
+  const tabs = document.querySelectorAll('.menu-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  // Open/closed status — Po-Ne 8:00-20:00
+  function updateStatus(){
+    const now = new Date();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const isOpen = minutes >= (8 * 60) && minutes < (20 * 60);
+
+    [
+      ['statusBadge', 'statusText'],
+      ['statusBadgeMobile', 'statusTextMobile']
+    ].forEach(([badgeId, textId]) => {
+      const badge = document.getElementById(badgeId);
+      const text = document.getElementById(textId);
+      if (!badge || !text) return;
+      badge.classList.toggle('open', isOpen);
+      text.textContent = isOpen ? 'Otevřeno' : 'Zavřeno';
+    });
+
+    const floatCard = document.getElementById('heroFloatCard');
+    const floatStatus = document.getElementById('heroFloatStatus');
+    const floatSub = document.getElementById('heroFloatSub');
+    if (floatCard && floatStatus && floatSub) {
+      floatCard.classList.toggle('open', isOpen);
+      floatStatus.textContent = isOpen ? 'Otevřeno teď' : 'Momentálně zavřeno';
+      floatSub.textContent = isOpen ? 'zavíráme v 20:00' : 'otevíráme zítra v 8:00';
+    }
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+</script>
+
+</body>
+</html>
