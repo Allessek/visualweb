@@ -1,0 +1,65 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "static-preview",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": ["-run", "-e", "httpd", "/Users/alesvalsa/Desktop/visualweb", "-p", "4173"],
+      "port": 4173
+    },
+    {
+      "name": "koska-cafe",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": ["-run", "-e", "httpd", "/private/tmp/claude-501/-Users-alesvalsa-Desktop-visualweb/6ff525ab-576c-4018-9e15-9a53a1956ec9/scratchpad/koska-preview", "-p", "4911"],
+      "port": 4911
+    },
+    {
+      "name": "cajovna-u-spiciho-draka",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "ruby -run -e httpd '/private/tmp/claude-501/-Users-alesvalsa-Desktop-visualweb/a6d40839-6aa7-4226-a26b-5dbadc301485/scratchpad/cajovna-preview' -p ${PORT:-3000}"],
+      "autoPort": true
+    },
+    {
+      "name": "gallery-lounge-bar",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "ruby -run -e httpd '/private/tmp/claude-501/-Users-alesvalsa-Desktop-visualweb/a6d40839-6aa7-4226-a26b-5dbadc301485/scratchpad/gallery-lounge-preview' -p ${PORT:-3001}"],
+      "autoPort": true
+    },
+    {
+      "name": "kavarna-nebeska",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "ruby -run -e httpd '/private/tmp/claude-501/-Users-alesvalsa-Desktop-visualweb/1602e0bb-9968-4e39-8edf-c3bc20522afd/scratchpad/kavarna-nebeska-preview' -p 3838"],
+      "port": 3838
+    },
+    {
+      "name": "be-beauty-roudnice",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "ruby -run -e httpd '/private/tmp/claude-501/-Users-alesvalsa-Desktop-visualweb/bd4844e7-462d-44b7-8422-c0cbd5005ddc/scratchpad/be-beauty-preview' -p 4521"],
+      "port": 4521
+    },
+    {
+      "name": "kafeta",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "ruby -run -e httpd '/private/tmp/claude-501/-Users-alesvalsa-Desktop-visualweb/20ac5047-9ca3-458d-8104-5551a82e2a69/scratchpad/kafeta-preview' -p 4612"],
+      "port": 4612
+    },
+    {
+      "name": "polovina-kafe",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "ruby -run -e httpd '/private/tmp/claude-501/-Users-alesvalsa-Desktop-visualweb/57551550-8f2a-4452-8969-36a9c21e0949/scratchpad/polovina-kafe-preview' -p 4719"],
+      "port": 4719
+    },
+    {
+      "name": "truhlar-bures",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "ruby -run -e httpd '/private/tmp/claude-501/-Users-alesvalsa-Desktop-visualweb/21ce1e1e-c8cd-4c6f-b8e9-a6bbb2c17450/scratchpad/truhlar-preview' -p 4823"],
+      "port": 4823
+    },
+    {
+      "name": "zmrzlinovy-domek-v4",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": ["-run", "-e", "httpd", "/Users/alesvalsa/Desktop/visualweb/zmrzlinovy-domek-v4", "-p", "4931"],
+      "port": 4931
+    }
+  ]
+}

@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOS.KA — výběrová káva, Hoštka</title>
+<meta name="description" content="KOS.KA — kavárna na náměstí Svobody v Hoštce u Roudnice nad Labem. Výběrová káva, domácí dezerty, chlebíčky, bagety, smoothie, domácí limonády a bubble tea. Hodnocení 4,8/5 na Googlu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KOS.KA">
+<meta property="og:title" content="KOS.KA — výběrová káva, Hoštka">
+<meta property="og:description" content="Výběrová káva, lahodné dezerty a místo, kde můžeš na chvíli zpomalit. nám. Svobody 1, Hoštka u Roudnice nad Labem.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "KOS.KA",
+  "telephone": "+420607723105",
+  "priceRange": "100–200 Kč",
+  "address": { "@type": "PostalAddress", "streetAddress": "náměstí Svobody 1", "addressLocality": "Hoštka", "postalCode": "411 72", "addressCountry": "CZ" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "13" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "13:00", "closes": "19:00" }
+  ],
+  "sameAs": ["https://www.facebook.com/p/KOSKA-61582746666870/", "https://www.instagram.com/kos.ka_cafe"]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%23141210' stroke-width='3'/%3E%3Cpath d='M24 5a19 19 0 0 1 0 38z' fill='%23141210'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ece8e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#ece8e1; --bg-raised:#e0dbd1; --surface:#ffffff;
+    --ink:#141210; --ink-dim:#5c564e; --ink-faint:#96897a;
+    --accent:#b5652f; --accent-deep:#7d4319;
+    /* fixed, never swapped by light/dark mode — for sections that must stay
+       permanently dark (the showcase/editorial sections), same technique as
+       polovina-kafe's hardcoded hex in .cups rather than a theme variable */
+    --dark-fixed:#141210; --dark-fixed-2:#1d1915; --cream-fixed:#f3ede2; --cream-fixed-dim:#bdb3a4; --cream-fixed-faint:#8a8072;
+    --line:rgba(20,18,16,0.12); --line-strong:rgba(20,18,16,0.26);
+    --shadow-sm:0 8px 20px -12px rgba(20,18,16,.22);
+    --shadow:0 26px 54px -28px rgba(20,18,16,.26);
+    --ease:cubic-bezier(.16,.84,.44,1);
+    --ease-spring:cubic-bezier(.34,1.56,.64,1);
+    --status-open:#4c7a3f; --status-closed:#a8463a;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#161310; --bg-raised:#201c17; --surface:#1d1915;
+      --ink:#f1ece2; --ink-dim:#bdb3a4; --ink-faint:#8a8072;
+      --line:rgba(241,236,226,.14); --line-strong:rgba(241,236,226,.26);
+    }
+  }
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',sans-serif;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;position:relative;overflow-x:clip}
+  body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.025;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  ::selection{background:var(--ink);color:var(--bg)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;margin:0 0 .5em;line-height:1.08;letter-spacing:-.012em}
+  em{font-style:italic;font-weight:500;color:var(--ink-dim)}
+  p{margin:0 0 1em}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .section{padding:104px 0}
+  @media (max-width:720px){.section{padding:68px 0}}
+  .section-raised{background:var(--bg-raised)}
+  .eyebrow{font-family:'Montserrat',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:600;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:1.5px;background:var(--accent);display:inline-block}
+  .center .eyebrow{justify-content:center}
+
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:translateY(0)}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:6px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;border:1.5px solid transparent;position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease;white-space:nowrap}
+  .btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{background:var(--surface);border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .btn:active{transform:scale(.97)}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .35s var(--ease)}
+  header.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;gap:16px}
+  .logo{font-family:'Playfair Display',serif;font-weight:600;font-size:1.3rem;display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
+  .logo-mark{width:24px;height:24px;color:var(--accent);flex-shrink:0;transition:transform .5s var(--ease-spring)}
+  .logo:hover .logo-mark{transform:rotate(180deg)}
+  .nav-links{display:flex;align-items:center;gap:30px;font-weight:500}
+  .nav-links a{position:relative;padding:4px 1px;font-size:.92rem}
+  .nav-links a::after{content:"";position:absolute;left:50%;bottom:-2px;width:0;height:1.5px;background:var(--accent);transition:width .3s var(--ease);transform:translateX(-50%)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .status-badge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;padding:8px 14px;border-radius:6px;background:var(--surface);border:1px solid var(--line)}
+  .status-dot{width:7px;height:7px;border-radius:50%;background:var(--status-closed);box-shadow:0 0 0 3px color-mix(in srgb,var(--status-closed) 22%,transparent);flex-shrink:0}
+  .status-badge.open .status-dot{background:var(--status-open);box-shadow:0 0 0 3px color-mix(in srgb,var(--status-open) 22%,transparent);animation:pulseDot 2.2s ease-in-out infinite}
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--status-open) 22%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--status-open) 8%,transparent)}}
+  .burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:38px;height:38px;background:none;border:none;cursor:pointer;padding:6px}
+  .burger .bar{width:100%;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .35s var(--ease),opacity .35s var(--ease)}
+  header.menu-open .burger .bar:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  header.menu-open .burger .bar:nth-child(2){opacity:0}
+  header.menu-open .burger .bar:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .mobile-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s var(--ease),opacity .3s var(--ease)}
+  header.menu-open .mobile-panel{grid-template-rows:1fr;opacity:1}
+  .mobile-panel-inner{overflow:hidden}
+  .mobile-panel-content{display:flex;flex-direction:column;gap:2px;padding:4px 24px 20px;border-top:1px solid var(--line)}
+  .mobile-panel a{padding:12px 4px;font-weight:500;border-bottom:1px solid var(--line)}
+  @media (max-width:860px){.nav-links{display:none}.burger{display:flex}.nav-cta .status-badge{display:none}}
+
+  /* ---------- hero diptych ---------- */
+  .hero-split{position:relative;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,#0a0908 50%,#f3ede2 50%)}
+  .hero-split-img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%) scale(1);animation:heroImgIn 1.8s var(--ease) both,heroImgDrift 22s ease-in-out 1.8s infinite alternate}
+  @keyframes heroImgIn{from{opacity:0;transform:translateX(-50%) scale(1.08)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+  @keyframes heroImgDrift{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.045)}}
+  .hero-top-bar{position:absolute;z-index:2;top:88px;left:0;right:0;padding:0 24px;display:flex;justify-content:space-between;gap:12px;color:#fff;mix-blend-mode:difference;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:0;animation:heroFadeDown .9s var(--ease) .5s both}
+  @keyframes heroFadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+  @media (max-width:700px){.hero-top-bar span:nth-child(2){display:none}}
+  .hero-giant-title{position:absolute;z-index:2;left:0;right:0;bottom:clamp(280px,50vh,460px);text-align:center;color:#fff;mix-blend-mode:difference;font-family:'Playfair Display',serif;font-weight:600;font-size:min(13vw,190px);line-height:.86;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+  .hero-giant-title .mask{display:inline-block;overflow:hidden;vertical-align:top}
+  .hero-giant-title .run{display:inline-block;animation:heroRise 1.2s var(--ease) .35s both}
+  .hero-giant-title .mask+.mask .run{font-style:italic;font-weight:500;animation-delay:.52s;margin-left:.16em}
+  @keyframes heroRise{from{transform:translateY(105%)}to{transform:none}}
+  @media (max-width:520px){.hero-giant-title{font-size:15vw;bottom:clamp(210px,38vh,320px)}}
+  .hero-scroll-cue{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;mix-blend-mode:difference;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:heroFadeUp .9s var(--ease) .9s both}
+  @keyframes heroFadeUp{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+  .hero-scroll-cue .chev{width:10px;height:10px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
+
+  .hero-intro{padding:68px 0 44px}
+  .hero-intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:start}
+  @media (max-width:860px){.hero-intro-grid{grid-template-columns:1fr;gap:26px}}
+  .hero-intro h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:.4em}
+  .hero-sub{font-size:1.06rem;color:var(--ink-dim);max-width:460px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 26px}
+  .meta-chip{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);padding:9px 15px;border-radius:6px;font-size:.84rem;font-weight:500;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease)}
+  .meta-chip:hover{transform:translateY(-3px)}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* ---------- mark divider ---------- */
+  .mark-divider{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 48px}
+  .mark-divider .line{height:1px;width:56px;background:var(--line-strong)}
+  .mark-divider svg{width:20px;height:20px;color:var(--accent);flex-shrink:0}
+
+  .section-head{max-width:620px;margin:0 auto 44px}
+  .section-head h2{font-size:clamp(1.85rem,3.6vw,2.6rem)}
+  .section-head p{color:var(--ink-dim);font-size:1.02rem}
+
+  /* ---------- disc showcase ---------- */
+  @property --s{syntax:'<percentage>';inherits:true;initial-value:50%}
+  .cups{background:var(--dark-fixed);color:var(--cream-fixed);padding:92px 0}
+  @media (max-width:720px){.cups{padding:60px 0}}
+  .cups .eyebrow{color:#c7a98c}
+  .cups h2{color:var(--cream-fixed)}
+  .cups-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:52px}
+  .cups-hint{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9c8f7d;white-space:nowrap}
+  .cups-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,56px)}
+  @media (max-width:720px){.cups-row{grid-template-columns:1fr;max-width:320px;margin:0 auto;gap:44px}}
+  .disc{display:block;position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;--s:50%;transition:--s 1.1s var(--ease);cursor:pointer}
+  .disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .disc img.g{filter:grayscale(1) contrast(1.12) brightness(1.04)}
+  .disc img.c{clip-path:inset(0 0 0 var(--s))}
+  .disc::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(236,232,225,.22);pointer-events:none}
+  .disc:hover,.disc:focus-visible{--s:0%}
+  .cups-row figure{margin:0}
+  .cups-row figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
+  .cups-row figcaption b{font-family:'Playfair Display',serif;font-weight:500;font-style:italic;font-size:clamp(1.15rem,2vw,1.5rem);color:var(--cream-fixed)}
+  .cups-row figcaption span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#9c8f7d;white-space:nowrap}
+  .cups-note{margin-top:38px;font-size:.78rem;color:#8a7d6c;text-align:center}
+
+  /* ---------- about / story ---------- */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+  .about-art{aspect-ratio:4/5;position:relative;padding:18px}
+  .about-art img{width:100%;height:100%;object-fit:cover;border-radius:4px;filter:drop-shadow(0 20px 24px rgba(20,18,16,.26))}
+  .about-art::before{content:"";position:absolute;inset:0;border:1px solid var(--line-strong);transform:translate(14px,14px)}
+  .about-text p{color:var(--ink-dim);max-width:52ch}
+
+  /* ---------- pick (monochrome) ---------- */
+  .pick{background:var(--dark-fixed);color:var(--cream-fixed);border-radius:4px;position:relative;overflow:hidden;border:1px solid rgba(236,232,225,.12)}
+  .pick__in{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,56px);align-items:center;padding:clamp(32px,5vw,56px);min-height:440px}
+  .pick__ripple{position:absolute;top:0;left:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(236,232,225,.3);pointer-events:none;transform:scale(0);opacity:0;z-index:1;transition:transform .8s var(--ease),opacity .8s var(--ease)}
+  .pick__display{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(20px,3vw,40px);transition:opacity .22s ease}
+  .pick__display.is-swapping{opacity:0}
+  .pick__photo{width:clamp(130px,20vw,200px);aspect-ratio:3/4;overflow:hidden;flex:none;border:1px solid rgba(236,232,225,.3);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .pick__photo img{width:100%;height:100%;object-fit:cover}
+  .pick__kind{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pc,var(--accent));font-weight:600;margin-bottom:.4rem;display:flex;align-items:center;gap:.5em}
+  .pick__kind::before{content:"";width:16px;height:1px;background:var(--pc,var(--accent))}
+  .pick__name{font-size:clamp(1.7rem,3.2vw,2.3rem);margin-bottom:.5rem;color:var(--cream-fixed)}
+  .pick__name em{color:var(--pc,var(--accent))}
+  .pick__note{color:#c7bfae;max-width:32ch;margin-bottom:1.2rem;font-size:.94rem;line-height:1.6}
+  .pick__price{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:1.4rem;color:var(--pc,var(--accent));padding-top:.85rem;border-top:1px solid rgba(236,232,225,.2);display:inline-block}
+  .pick__wheel{position:relative;aspect-ratio:1;max-width:380px;margin:0 auto;width:100%}
+  .pick__dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:1px solid rgba(236,232,225,.25);cursor:pointer;overflow:hidden;padding:0;background:var(--bg-raised);transition:transform .5s var(--ease),border-color .5s var(--ease)}
+  .pick__dot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .5s var(--ease)}
+  .pick__dot.is-on{border-color:var(--dc,var(--accent));transform:translate(-50%,-50%) scale(1.18)}
+  .pick__dot.is-on img{filter:none}
+  .pick__dot:hover{transform:translate(-50%,-50%) scale(1.08)}
+  @media (max-width:860px){
+    .pick__in{grid-template-columns:1fr;min-height:0}
+    .pick__display{flex-direction:column;text-align:center}
+    .pick__note{max-width:none}
+    .pick__wheel{display:flex;max-width:100%;aspect-ratio:auto;overflow-x:auto;gap:.9rem;padding:.3rem .1rem 1rem;scroll-snap-type:x proximity}
+    .pick__dot{position:static;transform:none!important;flex:none;scroll-snap-align:start}
+    .pick__dot:hover{transform:none!important}
+  }
+
+  /* ---------- drinks grid ---------- */
+  .drink-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+  .drink-card{background:var(--surface);padding:2rem 1.4rem;text-align:center}
+  .drink-card__photo{width:72px;height:72px;border-radius:50%;margin:0 auto .9rem;overflow:hidden;border:1px solid var(--line)}
+  .drink-card__photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+  .drink-card b{font-family:'Playfair Display',serif;font-weight:500;font-style:italic;display:block;font-size:1.1rem;margin-bottom:.2rem}
+  .drink-card small{display:block;color:var(--ink-faint);font-size:.74rem;margin-bottom:.6rem}
+  .drink-card .price{font-weight:700;color:var(--accent);font-size:.92rem}
+  @media (max-width:860px){.drink-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- menu ---------- */
+  .menu-dark{background:var(--dark-fixed);color:var(--cream-fixed)}
+  .menu-dark .eyebrow{color:#c7a98c}
+  .menu-dark h2{color:var(--cream-fixed)}
+  .menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.4rem;margin-bottom:2.4rem}
+  .filter{display:flex;gap:0;border-bottom:1px solid rgba(236,232,225,.2)}
+  .filter button{background:none;border:none;color:#9c8f7d;font-family:'Montserrat',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:.8em 1.1em;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .filter button[aria-selected="true"]{color:var(--cream-fixed);border-bottom-color:var(--accent)}
+  .menu-panel{display:none}
+  .menu-panel.active{display:block;animation:fadein .5s var(--ease)}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+  .menu-group h3{font-family:'Playfair Display',serif;font-weight:500;font-style:italic;font-size:1.25rem;color:var(--cream-fixed);margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid rgba(236,232,225,.16)}
+  .menu-row{display:flex;justify-content:space-between;gap:1rem;padding:.65em 0;border-bottom:1px solid rgba(236,232,225,.1);font-size:.92rem}
+  .menu-row:last-child{border-bottom:none}
+  .menu-row small{display:block;color:#8a7d6c;font-size:.74rem;margin-top:.15em}
+  .menu-row b{font-weight:700;color:var(--accent);white-space:nowrap}
+  .menu-note{margin-top:1.6rem;padding-top:1.4rem;border-top:1px dashed rgba(236,232,225,.16);font-size:.8rem;color:#8a7d6c;display:flex;flex-wrap:wrap;gap:.6rem 2rem}
+  @media (max-width:760px){.menu-cols{grid-template-columns:1fr;gap:2rem}}
+
+  /* ---------- reviews ---------- */
+  .rev-top{display:flex;align-items:baseline;gap:1.2rem;justify-content:center;margin-bottom:3rem}
+  .rev-score{font-family:'Playfair Display',serif;font-weight:600;font-size:3.4rem}
+  .rev-stars{color:var(--accent);letter-spacing:2px}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+  .rev-card{padding:2rem;display:flex;flex-direction:column;gap:1rem;background:var(--surface)}
+  .rev-card .rev-stars{font-size:.85rem}
+  .rev-card p{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--ink);line-height:1.5}
+  .rev-card footer{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--ink-faint);font-weight:600;font-family:'Montserrat',sans-serif;font-style:normal}
+  @media (max-width:860px){.rev-grid{grid-template-columns:1fr}}
+
+  /* ---------- practical ---------- */
+  .pract{background:var(--dark-fixed);color:var(--cream-fixed)}
+  .pract .eyebrow{color:#c7a98c}
+  .pract h2{color:var(--cream-fixed)}
+  .pract__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px)}
+  .info-row{display:flex;gap:1rem;padding:1.05em 0;border-top:1px solid rgba(236,232,225,.14)}
+  .info-row:last-of-type{border-bottom:1px solid rgba(236,232,225,.14)}
+  .info-row svg{width:19px;height:19px;flex:none;margin-top:.15em;color:var(--accent)}
+  .info-row div b{display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.96rem;margin-bottom:.15em}
+  .info-row div span{font-size:.86rem;color:#bdb3a4}
+  .hours-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.4rem}
+  .hours-table td{padding:.4em 0;border-top:1px solid rgba(236,232,225,.1)}
+  .hours-table td:last-child{text-align:right;font-weight:600}
+  .map{overflow:hidden;border:1px solid rgba(236,232,225,.14);aspect-ratio:4/5}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(.6) contrast(1.05) invert(.92) hue-rotate(180deg)}
+  .voucher{margin-top:2rem;display:flex;gap:1.2rem;align-items:center;padding:1.2rem;border:1px solid rgba(236,232,225,.14)}
+  .voucher img{width:72px;height:auto;flex:none}
+  .voucher div b{display:block;font-family:'Montserrat',sans-serif;font-weight:700;margin-bottom:.2em}
+  .voucher div span{font-size:.84rem;color:#bdb3a4}
+  @media (max-width:860px){.pract__grid{grid-template-columns:1fr}}
+
+  /* ---------- footer ---------- */
+  footer.site{background:var(--bg-raised);color:var(--ink-dim);padding:3.2rem 0 calc(2rem + var(--bar-h,64px));font-size:.86rem;border-top:1px solid var(--line)}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.2rem;margin-bottom:2.2rem}
+  .foot-grid h4{color:var(--ink);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.86rem;margin-bottom:.9rem}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+  .foot-grid a:hover{color:var(--accent)}
+  .foot-brand b{color:var(--ink);font-family:'Playfair Display',serif;font-weight:600;font-style:italic;font-size:1.2rem;display:block;margin-bottom:.6rem}
+  .foot-social{display:flex;gap:.6rem;margin-top:.8rem}
+  .foot-social a{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center}
+  .foot-social a:hover{border-color:var(--accent);color:var(--accent)}
+  .foot-social svg{width:15px;height:15px}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:1.2rem;font-size:.76rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+  @media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+  /* ---------- mobile bottom bar ---------- */
+  :root{--bar-h:64px}
+  .bottombar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;height:var(--bar-h);background:var(--dark-fixed);border-top:1px solid rgba(236,232,225,.14);padding-bottom:env(safe-area-inset-bottom)}
+  .bottombar__in{display:grid;grid-template-columns:repeat(3,1fr);height:var(--bar-h)}
+  .bottombar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;color:var(--cream-fixed);font-size:.66rem;font-weight:600}
+  .bottombar a svg{width:19px;height:19px;color:var(--accent)}
+  .bottombar a+a{border-left:1px solid rgba(236,232,225,.14)}
+  @media (max-width:768px){
+    .bottombar{display:block}
+    body{padding-bottom:var(--bar-h)}
+    .hero-giant-title{white-space:normal;line-height:.95}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="nav wrap">
+    <a class="logo" href="#top">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 16h22l-2 14a8 8 0 0 1-8 7h-2a8 8 0 0 1-8-7l-2-14Z"/><path d="M34 18h3a5 5 0 0 1 0 10h-3"/></svg>
+      KOS<em>·</em>KA
+    </a>
+    <div class="nav-links">
+      <a href="#pribeh">Příběh</a>
+      <a href="#kavy">Kávy</a>
+      <a href="#oblibene">Oblíbené</a>
+      <a href="#nabidka">Nabídka</a>
+      <a href="#recenze">Recenze</a>
+      <a href="#info">Kontakt</a>
+    </div>
+    <div class="nav-cta">
+      <span class="status-badge" id="statusBadge"><span class="status-dot"></span><span id="statusText">—</span></span>
+      <a class="btn btn-primary" href="tel:+420607723105">607 723 105</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+    </div>
+  </nav>
+  <div class="mobile-panel">
+    <div class="mobile-panel-inner">
+      <div class="mobile-panel-content">
+        <a href="#pribeh">Příběh</a>
+        <a href="#kavy">Kávy</a>
+        <a href="#oblibene">Oblíbené</a>
+        <a href="#nabidka">Nabídka</a>
+        <a href="#recenze">Recenze</a>
+        <a href="#info">Kontakt</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========== HERO DIPTYCH ========== -->
+  <section class="hero-split">
+    <img class="hero-split-img" src="images/latte-jablko.jpg" width="750" height="1000" alt="Karamelové latté se skořicí a jablečnými lupínky v KOS.KA" fetchpriority="high">
+    <div class="hero-top-bar">
+      <span>Hoštka u Roudnice n. L.</span>
+      <span>Výběrová káva · domácí dezerty</span>
+      <span>Est. 2026</span>
+    </div>
+    <h1 class="hero-giant-title">
+      <span class="mask"><span class="run">KOS·KA</span></span>
+    </h1>
+    <div class="hero-scroll-cue"><span>Scroll</span><span class="chev"></span></div>
+  </section>
+
+  <section class="hero-intro wrap">
+    <div class="hero-intro-grid">
+      <div>
+        <span class="eyebrow rv">Hoštka, náměstí Svobody</span>
+        <h2 class="rv">Místo, kde si <em>dáš</em> čas</h2>
+        <p class="hero-sub rv">Výběrová káva, lahodné dezerty a místo, kde můžeš na chvíli zpomalit — nová kavárna přímo na náměstí Svobody v Hoštce u Roudnice nad Labem.</p>
+        <ul class="hero-meta rv" style="list-style:none;padding:0">
+          <li class="meta-chip"><b>4,8</b>&nbsp;★★★★★&nbsp;13 recenzí</li>
+          <li class="meta-chip">Po–Pá 7–19</li>
+          <li class="meta-chip">So–Ne 13–19</li>
+        </ul>
+        <div class="hero-ctas rv">
+          <a class="btn btn-primary" href="#nabidka">Zobrazit nabídku</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=n%C3%A1m.+Svobody+1%2C+411+72+Ho%C5%A1tka" target="_blank" rel="noopener">Navigovat</a>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="mark-divider" style="justify-content:flex-start">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 16h22l-2 14a8 8 0 0 1-8 7h-2a8 8 0 0 1-8-7l-2-14Z"/><path d="M34 18h3a5 5 0 0 1 0 10h-3"/></svg>
+          <span class="line" style="width:120px"></span>
+        </div>
+        <p style="color:var(--ink-dim)">Základem je výběrová káva mletá na místě a domácí dezerty — připravují se tady, ne vozí z mrazáku.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PŘÍBĚH ========== -->
+  <section class="section section-raised" id="pribeh">
+    <div class="wrap about-grid">
+      <figure class="about-art rv">
+        <img src="images/dezerty-tac.jpg" width="570" height="760" alt="Domácí dezerty v KOS.KA — matcha řez, pavlova a čokoládový dort" loading="lazy">
+      </figure>
+      <div class="about-text">
+        <span class="eyebrow rv">Příběh</span>
+        <h2 class="rv">Nová kavárna, <em>bez spěchu</em></h2>
+        <p class="rv">KOS.KA je čerstvě otevřená kavárna přímo na náměstí Svobody v Hoštce. Základem je výběrová káva mletá na místě a domácí dezerty — připravují se tady, ne vozí z mrazáku.</p>
+        <p class="rv">Vedle kávy tu najdete smoothie, domácí limonády a bubble tea — nabídku, která sedí jak na rychlé espresso, tak na dlouhé odpoledne s přáteli.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== V ŠÁLKU — disc reveal ========== -->
+  <section class="cups" id="kavy">
+    <div class="wrap">
+      <div class="cups-head">
+        <div>
+          <span class="eyebrow rv">V šálku</span>
+          <h2 class="rv">Co se u nás točí</h2>
+        </div>
+        <span class="cups-hint rv">Najeď myší / podrž prst →</span>
+      </div>
+      <div class="cups-row">
+        <figure class="rv">
+          <a class="disc" href="#nabidka" aria-label="Cappuccino — zobrazit v menu">
+            <img class="g" src="images/stock-cappuccino.jpg" width="572" height="700" alt="">
+            <img class="c" src="images/stock-cappuccino.jpg" width="572" height="700" alt="Cappuccino">
+          </a>
+          <figcaption><b>Cappuccino</b><span>65 Kč</span></figcaption>
+        </figure>
+        <figure class="rv">
+          <a class="disc" href="#nabidka" aria-label="Ledová káva — zobrazit v menu">
+            <img class="g" src="images/stock-ledova-kava.jpg" width="572" height="700" alt="">
+            <img class="c" src="images/stock-ledova-kava.jpg" width="572" height="700" alt="Ledová káva se šlehačkou">
+          </a>
+          <figcaption><b>Ledová káva</b><span>80 Kč</span></figcaption>
+        </figure>
+        <figure class="rv">
+          <a class="disc" href="#nabidka" aria-label="Alžírská káva — zobrazit v menu">
+            <img class="g" src="images/stock-alzirska-kava.jpg" width="572" height="700" alt="">
+            <img class="c" src="images/stock-alzirska-kava.jpg" width="572" height="700" alt="Alžírská káva">
+          </a>
+          <figcaption><b>Alžírská</b><span>65 Kč</span></figcaption>
+        </figure>
+      </div>
+      <p class="cups-note rv">⚠ Fotky jsou dočasné stock snímky (Unsplash) — nahradíme vlastními, jakmile je dodáte.</p>
+    </div>
+  </section>
+
+  <!-- ========== OBLÍBENÉ — bubble pick ========== -->
+  <section class="section" id="oblibene">
+    <div class="wrap">
+      <div class="section-head center rv">
+        <span class="eyebrow">Co si dnes dáš</span>
+        <h2>Vyber si <em>náladu</em></h2>
+        <p>Klikni na kolečko a podívej se, co skrývá.</p>
+      </div>
+      <div class="pick rv">
+        <div class="pick__in" id="pickSection">
+          <div class="pick__ripple" id="pickRipple" aria-hidden="true"></div>
+          <div class="pick__display" id="pickDisplay">
+            <div class="pick__photo"><img id="pickPhoto" src="images/stock-cappuccino.jpg" alt="Cappuccino" width="572" height="700"></div>
+            <div class="pick__text">
+              <p class="pick__kind" id="pickKind">mléčná</p>
+              <h3 class="pick__name" id="pickName">Cappuccino</h3>
+              <p class="pick__note" id="pickNote">Espresso s jemně došlehanou mléčnou pěnou.</p>
+              <p class="pick__price" id="pickPrice">65 Kč</p>
+            </div>
+          </div>
+          <div class="pick__wheel" id="pickWheel"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STUDENÉ ========== -->
+  <section class="section section-raised" style="padding-top:0;padding-bottom:0">
+    <div class="wrap" style="padding:0">
+      <div class="section-head center rv" style="padding-top:68px">
+        <span class="eyebrow">Studené &amp; osvěžení</span>
+        <h2>Na horké <em>odpoledne</em></h2>
+        <p>Smoothie, limonády a bubble tea — chuť dle aktuální nabídky.</p>
+      </div>
+    </div>
+    <div class="drink-grid rv" style="margin-top:44px">
+      <div class="drink-card">
+        <div class="drink-card__photo"><img src="images/stock-bubbletea.jpg" width="360" height="440" alt="Bubble tea" loading="lazy"></div>
+        <b>Bubble tea</b><small>0,5 l · dle nabídky</small><span class="price">85 Kč</span>
+      </div>
+      <div class="drink-card">
+        <div class="drink-card__photo"><img src="images/stock-limonada.jpg" width="360" height="440" alt="Domácí limonáda" loading="lazy"></div>
+        <b>Domácí limonáda</b><small>0,5 l · dle nabídky</small><span class="price">65 Kč</span>
+      </div>
+      <div class="drink-card">
+        <div class="drink-card__photo"><img src="images/stock-matcha.jpg" width="360" height="440" alt="Ledové matcha latte" loading="lazy"></div>
+        <b>Matcha latte</b><small>mango, malina</small><span class="price">85 Kč</span>
+      </div>
+      <div class="drink-card">
+        <div class="drink-card__photo"><img src="images/stock-mojito.jpg" width="170" height="170" alt="Nealkoholické mojito" loading="lazy"></div>
+        <b>N. mojito</b><small>0,5 l</small><span class="price">80 Kč</span>
+      </div>
+    </div>
+    <div style="height:68px"></div>
+  </section>
+
+  <!-- ========== NABÍDKA ========== -->
+  <section class="section menu-dark" id="nabidka">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <span class="eyebrow rv">Nabídka &amp; ceny</span>
+          <h2 class="rv">Celé <em>menu</em></h2>
+        </div>
+        <div class="filter rv" id="filter" role="tablist" aria-label="Kategorie nabídky">
+          <button role="tab" aria-selected="true" data-target="panel-kava">Káva</button>
+          <button role="tab" aria-selected="false" data-target="panel-teple">Teplé</button>
+          <button role="tab" aria-selected="false" data-target="panel-studene">Studené</button>
+          <button role="tab" aria-selected="false" data-target="panel-alko">Alkohol</button>
+        </div>
+      </div>
+
+      <div class="menu-panel active rv" id="panel-kava">
+        <div class="menu-cols">
+          <div class="menu-group">
+            <h3>Espresso řada</h3>
+            <div class="menu-row"><span>Espresso</span><b>45 Kč</b></div>
+            <div class="menu-row"><span>Dopio</span><b>59 Kč</b></div>
+            <div class="menu-row"><span>Lungo</span><b>48 Kč</b></div>
+            <div class="menu-row"><span>Americano</span><b>58 Kč</b></div>
+            <div class="menu-row"><span>Espresso macchiato</span><b>52 Kč</b></div>
+            <div class="menu-row"><span>Cappuccino</span><b>65 Kč</b></div>
+          </div>
+          <div class="menu-group">
+            <h3>Mléčná &amp; tradiční</h3>
+            <div class="menu-row"><span>Flat white</span><b>78 Kč</b></div>
+            <div class="menu-row"><span>Latte macchiato</span><b>70 Kč</b></div>
+            <div class="menu-row"><span>Turecká káva</span><b>40 Kč</b></div>
+            <div class="menu-row"><span>Vídeňská káva</span><b>52 Kč</b></div>
+            <div class="menu-row"><span>Alžírská káva</span><b>65 Kč</b></div>
+            <div class="menu-row"><span>Ledová káva se šlehačkou</span><b>80 Kč</b></div>
+            <div class="menu-row"><span>Rostlinné mléko<small>příplatek</small></span><b>+10 Kč</b></div>
+          </div>
+        </div>
+        <p class="menu-note"><span>Všechny kávy lze připravit v bezkofeinové variantě.</span><span>WIFI: KOSTKA host · heslo koskacafe</span></p>
+      </div>
+
+      <div class="menu-panel" id="panel-teple">
+        <div class="menu-cols">
+          <div class="menu-group">
+            <h3>Teplé nápoje</h3>
+            <div class="menu-row"><span>Chai latte</span><b>67 Kč</b></div>
+            <div class="menu-row"><span>Matcha latte</span><b>76 Kč</b></div>
+            <div class="menu-row"><span>Horká čokoláda<small>hořká, mléčná, bílá, karamelová</small></span><b>58 Kč</b></div>
+          </div>
+          <div class="menu-group">
+            <h3>Čaje</h3>
+            <div class="menu-row"><span>Čaj<small>ovocný, černý, zelený</small></span><b>28 Kč</b></div>
+            <div class="menu-row"><span>Modrý čaj</span><b>45 Kč</b></div>
+            <div class="menu-row"><span>Kvetoucí čaj v konvičce 0,6 l</span><b>89 Kč</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-studene">
+        <div class="menu-cols">
+          <div class="menu-group">
+            <h3>Studené nápoje</h3>
+            <div class="menu-row"><span>Domácí limonáda 0,5 l<small>dle aktuální nabídky</small></span><b>65 Kč</b></div>
+            <div class="menu-row"><span>Domácí ledový čaj 0,5 l</span><b>55 Kč</b></div>
+            <div class="menu-row"><span>Ledová matcha</span><b>68 Kč</b></div>
+            <div class="menu-row"><span>Ledové matcha latte</span><b>76 Kč</b></div>
+            <div class="menu-row"><span>Ledové matcha latte<small>mango, malina</small></span><b>85 Kč</b></div>
+            <div class="menu-row"><span>Smoothie 0,5 l<small>dle aktuální nabídky</small></span><b>85 Kč</b></div>
+            <div class="menu-row"><span>Nealkoholické mojito 0,5 l</span><b>80 Kč</b></div>
+            <div class="menu-row"><span>Bubble tea 0,5 l<small>dle aktuální nabídky</small></span><b>85 Kč</b></div>
+          </div>
+          <div class="menu-group">
+            <h3>Voda &amp; limo</h3>
+            <div class="menu-row"><span>Mattoni 0,33 l</span><b>26 Kč</b></div>
+            <div class="menu-row"><span>Coca Cola / Zero 0,33 l</span><b>32 Kč</b></div>
+            <div class="menu-row"><span>Royal Crown 0,33 l</span><b>35 Kč</b></div>
+            <div class="menu-row"><span>Fanta / Sprite 0,33 l</span><b>32 Kč</b></div>
+            <div class="menu-row"><span>Tonic Kinley 0,25 l</span><b>30 Kč</b></div>
+            <div class="menu-row"><span>Džus 0,3 l<small>jablko, pomeranč</small></span><b>35 Kč</b></div>
+            <div class="menu-row"><span>Karafa vody s citronem 1 l</span><b>40 Kč</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-alko">
+        <div class="menu-cols">
+          <div class="menu-group">
+            <h3>Alkoholické nápoje</h3>
+            <div class="menu-row"><span>Prosecco 0,2 l</span><b>80 Kč</b></div>
+            <div class="menu-row"><span>Aperol spritz 0,3 l</span><b>120 Kč</b></div>
+            <div class="menu-row"><span>Mojito 0,5 l</span><b>125 Kč</b></div>
+            <div class="menu-row"><span>Hugo spritz 0,4 l</span><b>120 Kč</b></div>
+          </div>
+          <div class="menu-group">
+            <h3>Pivo &amp; víno</h3>
+            <div class="menu-row"><span>Pilsner Urquell 0,5 l</span><b>45 Kč</b></div>
+            <div class="menu-row"><span>Bílé víno 0,2 l<small>dle aktuální nabídky</small></span><b>80 Kč</b></div>
+            <div class="menu-row"><span>Červené víno 0,2 l<small>dle aktuální nabídky</small></span><b>80 Kč</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RECENZE ========== -->
+  <section class="section" id="recenze">
+    <div class="wrap">
+      <div class="section-head center rv">
+        <span class="eyebrow">Co o nás říkají</span>
+        <h2>Recenze z <em>Googlu</em></h2>
+      </div>
+      <div class="rev-top rv">
+        <span class="rev-score">4,8<span style="font-size:.4em;color:var(--ink-faint)">/5</span></span>
+        <div><div class="rev-stars">★★★★★</div><span style="font-size:.84rem;color:var(--ink-dim)">13 recenzí na Google Maps</span></div>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card rv">
+          <div class="rev-stars">★★★★★</div>
+          <p>„Velice milá obsluha, velké porce (i zmrzlina). Skvělé chutě. Zmrzlina či chlebíčky 30–40 Kč. Super ceny. Vrátíme se.“</p>
+          <footer><span>Vojta Fryc</span><span>Google · 2 měsíce</span></footer>
+        </article>
+        <article class="rev-card rv">
+          <div class="rev-stars">★★★★★</div>
+          <p>„Chutná káva, velký výběr výborných a krásných sladkých dortů a chlebíčků, popřípadě baget, kopečková i točená zmrzlina. Domácí limonády, smoothie a bubble tea.“</p>
+          <footer><span>Jakub Hranička</span><span>Google · 5 měsíců</span></footer>
+        </article>
+        <article class="rev-card rv">
+          <div class="rev-stars">★★★★★</div>
+          <p>„Krásná čistá nová kavárna. Všechno super a chutné.“</p>
+          <footer><span>Tereza Malíková</span><span>Google · 8 měsíců</span></footer>
+        </article>
+      </div>
+      <p class="rv" style="margin-top:2rem;text-align:center"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=KOS.KA+Ho%C5%A1tka" target="_blank" rel="noopener">Zobrazit všechny recenze na Googlu →</a></p>
+    </div>
+  </section>
+
+  <!-- ========== PRAKTICKÉ INFO ========== -->
+  <section class="section pract" id="info">
+    <div class="wrap pract__grid">
+      <div>
+        <span class="eyebrow rv">Praktické info</span>
+        <h2 class="rv">Najdeš nás na <em>náměstí</em></h2>
+        <div class="rv">
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+            <div><b>nám. Svobody 1</b><span>411 72 Hoštka u Roudnice nad Labem</span></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c0 8.3 6.7 15 15 15l2-4.2-5.4-2-1.6 2.2c-2.7-1.2-4.8-3.3-6-6L10.2 8 8.2 2.6 4 5Z"/></svg>
+            <div><b><a href="tel:+420607723105">607 723 105</a></b><span>denně, nejlépe v otevírací době</span></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+            <div>
+              <b>Otevírací doba</b>
+              <table class="hours-table" aria-label="Otevírací doba">
+                <tbody>
+                  <tr><td>Pondělí – pátek</td><td>7:00–19:00</td></tr>
+                  <tr><td>Sobota – neděle</td><td>13:00–19:00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="3.4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+            <div><b>Sociální sítě</b><span><a href="https://www.facebook.com/p/KOSKA-61582746666870/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/kos.ka_cafe" target="_blank" rel="noopener">Instagram @kos.ka_cafe</a></span></div>
+          </div>
+        </div>
+        <div class="voucher rv">
+          <img src="images/darkovy-poukaz.jpg" width="135" height="240" alt="Dárkové poukazy KOS.KA v hodnotě 200, 300 a 500 Kč" loading="lazy">
+          <div><b>Dárkové poukazy</b><span>V hodnotě 200, 300 nebo 500 Kč — platnost 1 rok, uplatníte přímo v kavárně.</span></div>
+        </div>
+      </div>
+      <div class="map rv">
+        <iframe src="https://www.google.com/maps?q=n%C3%A1m.%20Svobody%201%2C%20411%2072%20Ho%C5%A1tka&amp;output=embed" title="Mapa — KOS.KA, nám. Svobody 1, Hoštka" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>KOS·KA</b>
+        <p>Výběrová káva, lahodné dezerty a místo, kde můžeš na chvíli zpomalit.</p>
+        <div class="foot-social">
+          <a href="https://www.facebook.com/p/KOSKA-61582746666870/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2 0-3.5 1.5-3.5 3.5V11H8v3h2.5v7h3v-7H16l.5-3h-3V9.8c0-.5.3-.8.5-.8Z"/></svg></a>
+          <a href="https://www.instagram.com/kos.ka_cafe" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Rychlé odkazy</h4>
+        <ul><li><a href="#pribeh">Příběh</a></li><li><a href="#nabidka">Nabídka</a></li><li><a href="#recenze">Recenze</a></li><li><a href="#info">Kontakt</a></li></ul>
+      </div>
+      <div>
+        <h4>Nabídka</h4>
+        <ul><li><a href="#nabidka">Káva</a></li><li><a href="#nabidka">Teplé nápoje</a></li><li><a href="#nabidka">Studené nápoje</a></li><li><a href="#info">Dárkové poukazy</a></li></ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul><li><a href="tel:+420607723105">607 723 105</a></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=n%C3%A1m.+Svobody+1%2C+411+72+Ho%C5%A1tka" target="_blank" rel="noopener">nám. Svobody 1, Hoštka</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 KOS.KA, Hoštka u Roudnice nad Labem</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottombar" aria-label="Rychlé akce">
+  <div class="bottombar__in">
+    <a href="tel:+420607723105"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c0 8.3 6.7 15 15 15l2-4.2-5.4-2-1.6 2.2c-2.7-1.2-4.8-3.3-6-6L10.2 8 8.2 2.6 4 5Z"/></svg>Volat</a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=n%C3%A1m.+Svobody+1%2C+411+72+Ho%C5%A1tka" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Navigovat</a>
+    <a href="#nabidka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- header scroll state + burger ---------- */
+  var header = document.getElementById('header');
+  addEventListener('scroll', function(){ header.classList.toggle('scrolled', window.scrollY > 10); }, { passive:true });
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function(){
+    var open = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!open));
+    header.classList.toggle('menu-open', !open);
+  });
+  header.querySelectorAll('.mobile-panel a').forEach(function(a){
+    a.addEventListener('click', function(){ burger.setAttribute('aria-expanded','false'); header.classList.remove('menu-open'); });
+  });
+
+  /* ---------- scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold:.15, rootMargin:'0px 0px -8% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else { revealEls.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---------- menu filter tabs ---------- */
+  var filter = document.getElementById('filter');
+  var tabs = filter.querySelectorAll('button');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected', String(x===t)); });
+      document.querySelectorAll('.menu-panel').forEach(function(p){ p.classList.remove('active'); });
+      document.getElementById(t.dataset.target).classList.add('active');
+    });
+  });
+
+  /* ---------- "Co si dnes dáš" picker — monochrome, ripple + crossfade ---------- */
+  var PICKS = [
+    { name:'Cappuccino', kind:'mléčná', note:'Espresso s jemně došlehanou mléčnou pěnou.', price:'65 Kč', color:'#b5652f', photo:'images/stock-cappuccino.jpg' },
+    { name:'Flat white', kind:'mléčná', note:'Dvojité espresso s hladkým mlékem, bez přebytečné pěny.', price:'78 Kč', color:'#b5652f', photo:'images/stock-flatwhite.jpg' },
+    { name:'Matcha latte', kind:'zelená', note:'Japonský zelený čaj matcha s mlékem.', price:'76 Kč', color:'#6f8f4a', photo:'images/stock-matcha.jpg' },
+    { name:'Chai latte', kind:'kořeněná', note:'Černý čaj s kořením a mlékem.', price:'67 Kč', color:'#a8632c', photo:'images/stock-chai.jpg' },
+    { name:'Bubble tea', kind:'0,5 l', note:'Osvěžující nápoj s tapiokovými perličkami, příchuť dle dne.', price:'85 Kč', color:'#b5657d', photo:'images/stock-bubbletea.jpg' },
+    { name:'Domácí limonáda', kind:'0,5 l', note:'Vlastní limonáda, chuť se mění podle sezóny.', price:'65 Kč', color:'#c2973c', photo:'images/stock-limonada.jpg' }
+  ];
+  (function(){
+    var section = document.getElementById('pickSection');
+    var wheel = document.getElementById('pickWheel');
+    var display = document.getElementById('pickDisplay');
+    if (!section || !wheel) return;
+
+    PICKS.forEach(function(p, i){
+      var b = document.createElement('button');
+      b.className = 'pick__dot';
+      b.type = 'button';
+      b.setAttribute('aria-label', p.name);
+      b.dataset.i = i;
+      b.style.setProperty('--dc', p.color);
+      b.innerHTML = '<img src="' + p.photo + '" alt="" width="360" height="440" loading="lazy">';
+      wheel.appendChild(b);
+    });
+    var dots = wheel.querySelectorAll('.pick__dot');
+
+    function rozmisti(){
+      if (window.innerWidth <= 860) { dots.forEach(function(d){ d.style.position='static'; d.style.transform='none'; }); return; }
+      var n = dots.length, R = wheel.clientWidth / 2 - 30;
+      dots.forEach(function(d, i){
+        var angle = (-90 + i * (360 / n)) * Math.PI / 180;
+        d.style.transform = 'translate(' + (Math.cos(angle)*R) + 'px,' + (Math.sin(angle)*R) + 'px)';
+      });
+    }
+    rozmisti();
+    addEventListener('resize', rozmisti);
+
+    function render(p){
+      var photo = document.getElementById('pickPhoto');
+      photo.src = p.photo; photo.alt = p.name;
+      document.getElementById('pickKind').textContent = p.kind;
+      document.getElementById('pickKind').style.setProperty('--pc', p.color);
+      document.getElementById('pickName').textContent = p.name;
+      document.getElementById('pickNote').textContent = p.note;
+      document.getElementById('pickPrice').textContent = p.price;
+      document.getElementById('pickPrice').style.setProperty('--pc', p.color);
+    }
+
+    var ripple = document.getElementById('pickRipple');
+    var current = 0;
+    var swapTimer = null, rippleTimer = null;
+
+    function select(i, ev){
+      if (i === current) return;
+      dots.forEach(function(d){ d.classList.toggle('is-on', +d.dataset.i === i); });
+      var p = PICKS[i];
+      current = i;
+
+      if (swapTimer) { clearTimeout(swapTimer); swapTimer = null; }
+      clearTimeout(rippleTimer);
+
+      if (reduceMotion || !ev) { render(p); return; }
+
+      var rs = section.getBoundingClientRect();
+      var hasPoint = ev && typeof ev.clientX === 'number' && !isNaN(ev.clientX);
+      var x = hasPoint ? ev.clientX - rs.left : rs.width/2;
+      var y = hasPoint ? ev.clientY - rs.top : rs.height/2;
+      var reach = Math.max(Math.hypot(x,y), Math.hypot(rs.width-x,y), Math.hypot(x,rs.height-y), Math.hypot(rs.width-x,rs.height-y));
+      var scale = (reach * 2.1) / 60;
+
+      ripple.style.transition = 'none';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.style.transform = 'scale(0)';
+      ripple.style.opacity = '.3';
+      ripple.getBoundingClientRect();
+      ripple.style.transition = 'transform .8s cubic-bezier(.16,.84,.44,1), opacity .8s cubic-bezier(.16,.84,.44,1)';
+      requestAnimationFrame(function(){
+        ripple.style.transform = 'scale(' + scale + ')';
+        ripple.style.opacity = '0';
+      });
+      rippleTimer = setTimeout(function(){ ripple.style.transition = 'none'; ripple.style.transform = 'scale(0)'; }, 850);
+
+      display.classList.add('is-swapping');
+      swapTimer = setTimeout(function(){
+        render(p);
+        display.classList.remove('is-swapping');
+        swapTimer = null;
+      }, 220);
+    }
+
+    dots.forEach(function(d){ d.addEventListener('click', function(e){ select(+d.dataset.i, e); }); });
+    render(PICKS[0]);
+  })();
+
+  /* ---------- live open/closed status ---------- */
+  var HOURS = { 0:[13,0,19,0], 1:[7,0,19,0], 2:[7,0,19,0], 3:[7,0,19,0], 4:[7,0,19,0], 5:[7,0,19,0], 6:[13,0,19,0] };
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function updateStatus(){
+    var fmt = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Prague', hourCycle:'h23', hour:'2-digit', minute:'2-digit', weekday:'short' });
+    var map = {}; fmt.formatToParts(new Date()).forEach(function(p){ map[p.type] = p.value; });
+    var day = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 }[map.weekday];
+    var mins = parseInt(map.hour,10)*60 + parseInt(map.minute,10);
+    var today = HOURS[day], openMin = today[0]*60+today[1], closeMin = today[2]*60+today[3];
+    var badge = document.getElementById('statusBadge'), text = document.getElementById('statusText');
+    if (mins >= openMin && mins < closeMin) {
+      badge.classList.add('open');
+      var left = closeMin - mins;
+      text.textContent = left <= 60 ? 'Otevřeno · zavírá za ' + left + ' min' : 'Otevřeno do ' + pad(today[2]) + ':' + pad(today[3]);
+    } else {
+      badge.classList.remove('open');
+      text.textContent = mins < openMin ? 'Zavírá v ' + pad(today[0]) + ':' + pad(today[1]) : 'Zavřeno';
+    }
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+})();
+</script>
+</body>
+</html>

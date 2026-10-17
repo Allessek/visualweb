@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aleš</title>
+<meta name="description" content="Osobní charta: disciplína, hodnota, svoboda a empatie." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eee7d8;
+    --bg-raised:#e2d8c1;
+    --card:#f7f2e7;
+    --ink:#211c14;
+    --ink-dim:#5c5240;
+    --gold:#8a6a24;
+    --gold-bright:#a3812f;
+    --crimson:#7a2020;
+    --line:rgba(33,28,20,0.18);
+    --shadow: 0 18px 40px -20px rgba(20,15,5,0.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d0b08;
+      --bg-raised:#17130d;
+      --card:#1c170f;
+      --ink:#f3ecd9;
+      --ink-dim:#a89b7d;
+      --gold:#c9a44c;
+      --gold-bright:#e8c874;
+      --crimson:#b9503c;
+      --line:rgba(243,236,217,0.16);
+      --shadow: 0 24px 50px -20px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d0b08;
+    --bg-raised:#17130d;
+    --card:#1c170f;
+    --ink:#f3ecd9;
+    --ink-dim:#a89b7d;
+    --gold:#c9a44c;
+    --gold-bright:#e8c874;
+    --crimson:#b9503c;
+    --line:rgba(243,236,217,0.16);
+    --shadow: 0 24px 50px -20px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:2;
+    opacity:0.04; mix-blend-mode:overlay;
+  }
+
+  h1,h2,h3{ text-wrap:balance; margin:0; }
+
+  .serif{ font-family:'Fraunces', serif; }
+
+  a{ color:inherit; }
+
+  /* ---------- scroll progress ---------- */
+  .progress-bar{
+    position:fixed; top:0; left:0; height:2px; width:0%;
+    background:linear-gradient(90deg, var(--crimson), var(--gold-bright));
+    z-index:50; transition:width .08s linear;
+  }
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px clamp(20px,5vw,64px);
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid transparent;
+    transition:box-shadow .3s ease, border-color .3s ease, background .3s ease;
+  }
+  .topbar.scrolled{
+    border-color:var(--line);
+    background:color-mix(in srgb, var(--bg) 94%, transparent);
+    box-shadow:0 16px 30px -24px rgba(0,0,0,0.5);
+  }
+  .topbar .wordmark{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.04em;
+  }
+  .topbar nav{ display:flex; gap:clamp(16px,3vw,32px); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-dim); }
+  .topbar nav a{ text-decoration:none; transition:color .15s ease; }
+  .topbar nav a:hover, .topbar nav a:focus-visible{ color:var(--gold-bright); }
+  .topbar nav a:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; border-radius:2px; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:clamp(56px,9vw,104px) clamp(20px,5vw,64px) clamp(44px,7vw,76px);
+    position:relative;
+    border-top:1px solid var(--line);
+  }
+
+  .seal{
+    width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--gold);
+    outline:1px solid var(--line);
+    outline-offset:4px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:19px;
+    color:var(--gold-bright);
+    margin-bottom:28px;
+    opacity:0; animation:fadeIn .6s ease forwards;
+  }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12px; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--gold-bright); font-weight:600;
+    opacity:0; animation:fadeIn .6s ease .12s forwards;
+  }
+  .eyebrow::before{
+    content:""; width:26px; height:1px; background:var(--gold);
+  }
+  @keyframes fadeIn{ to{ opacity:1; } }
+
+  .hero-name{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-optical-sizing:auto;
+    font-size:clamp(72px,15vw,176px);
+    line-height:0.94;
+    letter-spacing:-0.01em;
+    margin-top:16px;
+    color:var(--ink);
+    opacity:0;
+    animation:rise .8s cubic-bezier(.16,1,.3,1) .22s forwards;
+  }
+
+  .tagline{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(18px,2.4vw,25px);
+    color:var(--ink-dim);
+    letter-spacing:0.01em;
+    margin-top:20px;
+    opacity:0;
+    animation:rise .7s cubic-bezier(.2,.8,.2,1) .55s forwards;
+  }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(16px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* pillars strip */
+  .pillars{
+    margin-top:clamp(36px,6vw,56px);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    opacity:0;
+    animation:rise .7s cubic-bezier(.2,.8,.2,1) .75s forwards;
+  }
+  .pillars .stat{
+    padding:22px 18px;
+    border-left:1px solid var(--line);
+    transition:background .25s ease;
+  }
+  .pillars .stat:hover{ background:color-mix(in srgb, var(--gold) 7%, transparent); }
+  .pillars .stat:first-child{ border-left:none; }
+  .pillars .stat .n{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:13px; letter-spacing:0.1em; color:var(--gold);
+  }
+  .pillars .stat .v{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(16px,1.8vw,20px);
+    margin-top:8px;
+  }
+  .pillars .stat .p{
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink-dim);
+    margin-top:4px;
+  }
+  @media (max-width:640px){
+    .pillars{ grid-template-columns:repeat(2,1fr); }
+    .pillars .stat:nth-child(3){ border-left:none; }
+  }
+
+  /* ---------- generic scroll reveal ---------- */
+  .reveal{
+    opacity:0; transform:translateY(20px);
+    transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- about ---------- */
+  .about{
+    padding:clamp(56px,8vw,88px) clamp(20px,5vw,64px);
+    max-width:800px;
+  }
+  .about p{
+    font-family:'Fraunces', serif;
+    font-weight:300;
+    font-size:clamp(20px,2.6vw,28px);
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .about p em{
+    font-style:italic;
+    color:var(--gold-bright);
+  }
+
+  /* ---------- charter ---------- */
+  .charter{
+    padding:0 clamp(20px,5vw,64px) clamp(40px,6vw,64px);
+  }
+  .charter-head{
+    display:flex; align-items:baseline; gap:16px;
+    padding-bottom:22px; border-bottom:1px solid var(--line);
+    margin-bottom:8px;
+  }
+  .charter-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(26px,3.6vw,38px);
+    letter-spacing:0.01em;
+  }
+  .charter-head .sub{ color:var(--ink-dim); font-size:13px; letter-spacing:0.03em; }
+
+  .article{
+    position:relative;
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:clamp(16px,4vw,40px);
+    padding:clamp(30px,5vw,46px) 0;
+    padding-left:20px;
+    border-bottom:1px solid var(--line);
+    border-left:2px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .article:hover{
+    border-left-color:var(--gold);
+    background:color-mix(in srgb, var(--gold) 4%, transparent);
+  }
+  .article:last-child{ border-bottom:none; }
+
+  .article .num{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(34px,4.6vw,52px);
+    line-height:1;
+    color:var(--gold);
+  }
+  .article .num small{
+    display:block;
+    font-family:'Work Sans', sans-serif;
+    font-weight:500;
+    color:var(--ink-dim);
+    font-size:11px; letter-spacing:0.16em; text-transform:uppercase; margin-top:8px;
+  }
+  .article .body h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(23px,3.2vw,32px);
+    margin-bottom:12px;
+  }
+  .article .body p{
+    color:var(--ink-dim);
+    font-size:clamp(15px,1.8vw,17px);
+    line-height:1.7;
+    max-width:60ch;
+  }
+  .article .body .quote{
+    margin-top:16px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold-bright);
+    font-size:15px;
+  }
+  @media (max-width:560px){
+    .article{ grid-template-columns:1fr; padding-left:16px; }
+  }
+
+  /* ---------- closing ---------- */
+  .closing{
+    padding:clamp(56px,9vw,96px) clamp(20px,5vw,64px);
+    background:var(--bg-raised);
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .closing .eyebrow{ justify-content:center; opacity:1; animation:none; }
+  .closing .eyebrow::before{ display:none; }
+  .closing h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(36px,6vw,56px);
+    margin-top:14px;
+  }
+  .closing p{
+    margin:16px auto 0;
+    max-width:48ch;
+    color:var(--ink-dim);
+    font-family:'Fraunces', serif;
+    font-size:clamp(16px,2vw,19px);
+  }
+  .contact-row{
+    margin-top:32px;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:14px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    border-radius:2px;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;
+    text-decoration:none;
+    border:1px solid var(--gold);
+    transition:transform .15s ease, background .15s ease, color .15s ease, box-shadow .25s ease;
+  }
+  .btn.primary{ background:var(--gold); color:var(--bg); }
+  .btn.primary:hover{
+    background:var(--gold-bright);
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px -10px color-mix(in srgb, var(--gold-bright) 55%, transparent);
+  }
+  .btn.ghost{ color:var(--ink); }
+  .btn.ghost:hover{
+    border-color:var(--gold-bright); color:var(--gold-bright);
+    transform:translateY(-2px);
+  }
+  .btn:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:3px; }
+
+  .signature{
+    margin:40px auto 0;
+    display:block;
+    color:var(--gold);
+    opacity:.8;
+  }
+
+  footer{
+    padding:22px clamp(20px,5vw,64px);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-size:12px; color:var(--ink-dim);
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<svg class="grain" width="100%" height="100%">
+  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#n)"/>
+</svg>
+
+<div class="topbar" id="topbar">
+  <span class="wordmark">Aleš</span>
+  <nav>
+    <a href="#o-mne">O mně</a>
+    <a href="#charta">Charta</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <span class="seal">A</span>
+  <br/>
+  <span class="eyebrow">Osobní charta</span>
+  <h1 class="hero-name">Aleš</h1>
+  <p class="tagline">Disciplína. Hodnota. Svoboda. Empatie.</p>
+
+  <div class="pillars">
+    <div class="stat">
+      <div class="n">I.</div>
+      <div class="v">Síla</div>
+      <div class="p">Bojové sporty</div>
+    </div>
+    <div class="stat">
+      <div class="n">II.</div>
+      <div class="v">Hodnota</div>
+      <div class="p">Zlato</div>
+    </div>
+    <div class="stat">
+      <div class="n">III.</div>
+      <div class="v">Svoboda</div>
+      <div class="p">Peníze</div>
+    </div>
+    <div class="stat">
+      <div class="n">IV.</div>
+      <div class="v">Empatie</div>
+      <div class="p">Naslouchání</div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="o-mne">
+  <p class="reveal">
+    Jsem Aleš. Věřím, že charakter se prokazuje činem, ne slovy —
+    v ringu, u čísel i v rozhovoru z očí do očí. <em>Následující řádky
+    nejsou životopis.</em> Jsou to zásady, podle kterých žiju.
+  </p>
+</section>
+
+<section class="charter" id="charta">
+  <div class="charter-head reveal">
+    <h2>Osobní charta</h2>
+    <span class="sub">čtyři články, které mě definují</span>
+  </div>
+
+  <article class="article reveal">
+    <div class="num">I.<small>Síla</small></div>
+    <div class="body">
+      <h3>Síla</h3>
+      <p>
+        Kázeň se necvičí v teorii. Cvičí se v sále, kde únava nelže
+        a soupeř okamžitě odhalí každou neupřímnost. Bojové sporty mě
+        naučily, že klid je výsledek přípravy — nikdy náhody.
+      </p>
+      <div class="quote">„Síla bez kázně je jen hluk.“</div>
+    </div>
+  </article>
+
+  <article class="article reveal">
+    <div class="num">II.<small>Hodnota</small></div>
+    <div class="body">
+      <h3>Hodnota</h3>
+      <p>
+        Zlato nepodléhá náladám trhu ani výmluvám. Je to hodnota,
+        kterou lze podržet v ruce a která přetrvá i tam, kde selžou
+        instituce. Sbírám ho pomalu, s rozvahou — jako dobré jméno.
+      </p>
+      <div class="quote">„Co obstojí v ruce, obstojí i v čase.“</div>
+    </div>
+  </article>
+
+  <article class="article reveal">
+    <div class="num">III.<small>Svoboda</small></div>
+    <div class="body">
+      <h3>Svoboda</h3>
+      <p>
+        Peníze beru jako nástroj, nikoli jako cíl. Dávají svobodu
+        volby — s kým pracuji, komu důvěřuji a čemu věnuji svůj čas.
+        Investuji s trpělivostí, bez zkratek.
+      </p>
+      <div class="quote">„Svoboda se počítá, nikoli popisuje.“</div>
+    </div>
+  </article>
+
+  <article class="article reveal">
+    <div class="num">IV.<small>Empatie</small></div>
+    <div class="body">
+      <h3>Empatie</h3>
+      <p>
+        Za disciplínou a čísly stojí schopnost naslouchat. Síla, která
+        nerozumí druhým, je jen okázalost. Empatie je zásada, bez
+        které žádná z předchozích nemá smysl.
+      </p>
+      <div class="quote">„Nejsilnější gesto je to, které druhého vyslechne.“</div>
+    </div>
+  </article>
+</section>
+
+<section class="closing" id="kontakt">
+  <span class="eyebrow">Kontakt</span>
+  <h2 class="reveal">Otevřeno k jednání</h2>
+  <p class="reveal" style="transition-delay:.08s">Ať jde o obchodní příležitost, spolupráci nebo osobní setkání — ozvěte se.</p>
+  <div class="contact-row reveal" style="transition-delay:.16s">
+    <a class="btn primary" href="mailto:tvuj@email.cz">Napsat e-mail</a>
+    <a class="btn ghost" href="#" aria-label="Instagram profil">Instagram</a>
+    <a class="btn ghost" href="#" aria-label="LinkedIn profil">LinkedIn</a>
+  </div>
+
+  <svg class="signature reveal" style="transition-delay:.24s" width="200" height="50" viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8 36 C 22 12, 40 12, 48 28 S 72 46, 92 22 S 118 6, 138 26 S 168 44, 192 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<footer>
+  <span>© 2026 Aleš</span>
+  <span>Osobní charta</span>
+</footer>
+
+<script>
+  (function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var revealEls = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window) || reduced){
+      revealEls.forEach(function(r){ r.classList.add('in-view'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      revealEls.forEach(function(r){ io.observe(r); });
+    }
+
+    var topbar = document.getElementById('topbar');
+    var progressBar = document.getElementById('progressBar');
+    var ticking = false;
+
+    function onScroll(){
+      var doc = document.documentElement;
+      var scrollTop = doc.scrollTop || document.body.scrollTop;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var pct = max > 0 ? (scrollTop / max) * 100 : 0;
+      progressBar.style.width = pct + '%';
+      topbar.classList.toggle('scrolled', scrollTop > 8);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ window.requestAnimationFrame(onScroll); ticking = true; }
+    }, { passive:true });
+    onScroll();
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Aleš Valsa – Životopis</title>
+<style>
+  :root {
+    --paper: #faf7f1;
+    --ink: #201d1a;
+    --body: #3c3833;
+    --muted: #726c64;
+    --blue: #2f6480;
+    --blue-tint: #dbe7ec;
+    --brown: #8a5323;
+    --brown-tint: #ece0cc;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { width: 210mm; min-height: 297mm; background: var(--paper); }
+
+  /* ---------------- HEADER ---------------- */
+  .header {
+    padding: 7mm 16mm 3mm 16mm;
+    display: flex;
+    align-items: center;
+    gap: 8mm;
+    border-bottom: 2px solid var(--blue);
+  }
+  .avatar {
+    width: 30mm;
+    height: 30mm;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2.5px solid var(--brown);
+    padding: 1.3mm;
+  }
+  .avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .head-text { flex: 1; }
+  .name { font-family: Georgia, 'Times New Roman', serif; font-size: 27pt; font-weight: 700; margin: 0; color: var(--ink); letter-spacing: 0.2px; }
+  .contact-line { font-size: 8.8pt; color: var(--muted); display: flex; flex-wrap: wrap; gap: 1mm 5mm; margin-top: 3mm; }
+  .contact-line span { white-space: nowrap; }
+  .contact-line b { color: var(--ink); font-weight: 600; }
+
+  /* ---------------- BODY GRID ---------------- */
+  .body-grid { display: flex; }
+  .main { width: 64%; padding: 5mm 8mm 5mm 16mm; }
+  .aside { width: 36%; padding: 5mm 16mm 5mm 8mm; border-left: 1px solid var(--blue-tint); }
+
+  .section { margin-bottom: 3mm; }
+  .kicker {
+    font-size: 8pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 1mm;
+  }
+  .section-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 3.5mm 0;
+  }
+  .profile-text { font-size: 9.8pt; line-height: 1.62; color: var(--body); margin: 0; }
+
+  .entry { margin-bottom: 1.8mm; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1mm 3mm; }
+  .entry-title { font-size: 10.3pt; font-weight: 700; color: var(--ink); }
+  .entry-org { font-size: 9.3pt; color: var(--blue); font-style: italic; }
+  .entry-date {
+    font-size: 7.6pt;
+    color: var(--brown);
+    background: var(--brown-tint);
+    border-radius: 8px;
+    padding: 0.6mm 2.4mm;
+    white-space: nowrap;
+    font-variant: small-caps;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+  }
+  .entry ul { margin: 1.8mm 0 0 0; padding-left: 3.6mm; }
+  .entry li { font-size: 9.2pt; line-height: 1.55; color: var(--body); margin-bottom: 0.8mm; }
+  .entry li::marker { color: var(--blue); }
+
+  .edu-line { font-size: 9.3pt; color: var(--muted); margin-top: 0.5mm; }
+
+  /* ---------------- ASIDE ---------------- */
+  .aside .section-title {
+    font-size: 11.5pt;
+    padding-bottom: 1.5mm;
+    border-bottom: 1.5px solid var(--blue-tint);
+  }
+  .info-row { font-size: 9pt; line-height: 1.7; color: var(--body); }
+  .info-row b { display: block; color: var(--muted); font-size: 7.6pt; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+  .skill-group { margin-bottom: 3.5mm; }
+  .skill-group-label { font-size: 8.3pt; font-weight: 700; color: var(--ink); margin-bottom: 1mm; }
+  .skill-list { font-size: 8.9pt; color: var(--body); line-height: 1.55; margin: 0; padding: 0; list-style: none; }
+  .skill-list li { padding-left: 3mm; position: relative; margin-bottom: 0.6mm; }
+  .skill-list li::before { content: "–"; position: absolute; left: 0; color: var(--blue); }
+
+  .lang-row { display: flex; justify-content: space-between; font-size: 9pt; margin-bottom: 1.8mm; }
+  .lang-row span:first-child { color: var(--ink); font-weight: 600; }
+  .lang-row span:last-child { color: var(--blue); font-size: 8.3pt; font-weight: 600; }
+
+  .chip-wrap { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .chip {
+    font-size: 8.2pt;
+    color: var(--body);
+    border: 1px solid var(--blue-tint);
+    background: #f3f8f9;
+    border-radius: 9px;
+    padding: 1.1mm 2.8mm;
+  }
+
+  .signoff { font-size: 7.5pt; color: var(--muted); margin-top: 2mm; padding-bottom: 1mm; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="avatar"><div class="avatar-inner"><img src="ales_foto.jpg" alt="Aleš Valsa" style="object-position: 50% 20%;"></div></div>
+    <div class="head-text">
+      <h1 class="name">Aleš Valsa</h1>
+      <div class="contact-line">
+        <span><b>Tel:</b> 728 505 879</span>
+        <span><b>E-mail:</b> valsaales9@gmail.com</span>
+        <span><b>Bydliště:</b> Štětí, Ústecký kraj</span>
+        <span><b>Řidičský průkaz:</b> sk. B</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+    <!-- ===================== MAIN ===================== -->
+    <div class="main">
+
+      <div class="section">
+        <div class="kicker">Profil</div>
+        <div class="section-title">O mně</div>
+        <p class="profile-text">
+          Umím se rychle zorientovat v novém prostředí a nebojím se skočit do něčeho jiného – ať je
+          to dílna, nebo plná loď hostů. Aktuálně pracuji na lodi Natal, která kotví na Vltavě
+          v centru Prahy, kde obsluhuji hosty, stojím za barem a starám se o doplňování zásob.
+          Naučilo mě to zachovat klid, rychle se rozhodovat a jednat s lidmi i ve chvílích, kdy se
+          toho děje hodně najednou. Vyučil jsem se autokarosářem a mám svářečské oprávnění CO2 –
+          ta praxe mi dala smysl pro pořádek, přesnost a dotažení práce do konce, i když dnes mě víc
+          než dílna táhne prostředí, kde jsem v kontaktu s lidmi. Souběžně si dodělávám nástavbové
+          studium Provozní technik a ve volném čase se sám učím stavět weby s pomocí AI, protože mě
+          baví zjišťovat, jak věci fungují a zkoušet nové věci. Jsem spolehlivý, empatický a rychle
+          se učím – do práce jdu naplno, ať mě postavíte kamkoli.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="kicker">Zkušenosti</div>
+        <div class="section-title">Praxe</div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span><span class="entry-title">Číšník &amp; barman</span> — <span class="entry-org">Natal, gastro loď na Vltavě, Praha</span></span>
+            <span class="entry-date">aktuálně</span>
+          </div>
+          <ul>
+            <li>Obsluha hostů na palubě i směny za barem – často při plně obsazené lodi v centru Prahy</li>
+            <li>Doplňování a organizace zásob zboží za plného provozu</li>
+            <li>Rychlá a přátelská komunikace s hosty i kolegy v nabitých večerních směnách</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span><span class="entry-title">Brigádník</span> — <span class="entry-org">Sportcentrum Račice</span></span>
+            <span class="entry-date">předchozí</span>
+          </div>
+          <ul>
+            <li>Údržba pořádku a čistoty v areálu centra</li>
+            <li>Asistence při závodech – obsluha a hlídání lodí na vodě</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span><span class="entry-title">Autokarosář</span> — <span class="entry-org">rodinná dílna a školní autoservis SOŠ a SOU Neklanka</span></span>
+            <span class="entry-date">praxe v oboru</span>
+          </div>
+          <ul>
+            <li>Opravy karoserií na zakázku i v rámci praktické výuky, základy svařování CO2</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section" style="margin-bottom:0;">
+        <div class="kicker">Kvalifikace</div>
+        <div class="section-title">Vzdělání</div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Provozní technik</span>
+            <span class="entry-date">probíhá, dokončení 2027</span>
+          </div>
+          <div class="edu-line">nástavbové studium · SOŠ a SOU Roudnice nad Labem – Neklanka</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Autokarosář</span>
+            <span class="entry-date">ukončeno 19. 6. 2026</span>
+          </div>
+          <div class="edu-line">výuční list · SOŠ a SOU Roudnice nad Labem – Neklanka</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Svářečský průkaz CO2 / MAG</span>
+            <span class="entry-date">29. 11. 2024</span>
+          </div>
+          <div class="edu-line">ČSN 05 0705</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== ASIDE ===================== -->
+    <div class="aside">
+
+      <div class="section">
+        <div class="section-title">Dovednosti</div>
+        <div class="skill-group">
+          <div class="skill-group-label">Servis a komunikace</div>
+          <ul class="skill-list">
+            <li>Obsluha hostů, práce za barem</li>
+            <li>Zvládání provozu pod tlakem</li>
+            <li>Komunikace se zákazníky</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Digitální</div>
+          <ul class="skill-list">
+            <li>Word, Excel – základy</li>
+            <li>Tvorba webů s AI (samostudium)</li>
+          </ul>
+        </div>
+        <div class="skill-group" style="margin-bottom:0;">
+          <div class="skill-group-label">Řemeslo</div>
+          <ul class="skill-list">
+            <li>Karosářské opravy, svařování CO2</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Jazyky</div>
+        <div class="lang-row"><span>Čeština</span><span>rodilý mluvčí</span></div>
+        <div class="lang-row" style="margin-bottom:0;"><span>Angličtina</span><span>úroveň B2 / C1</span></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Vlastnosti</div>
+        <div class="chip-wrap">
+          <span class="chip">spolupráce</span>
+          <span class="chip">empatie</span>
+          <span class="chip">flexibilita</span>
+          <span class="chip">přemýšlivost</span>
+          <span class="chip">rychlé učení</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Zájmy</div>
+        <div class="chip-wrap">
+          <span class="chip">plavání</span>
+          <span class="chip">bojové sporty</span>
+          <span class="chip">sport</span>
+          <span class="chip">čtení</span>
+          <span class="chip">čas s lidmi</span>
+        </div>
+      </div>
+
+      <div class="section" style="margin-bottom:0;">
+        <div class="section-title">Osobní údaje</div>
+        <div class="info-row"><b>Narozen</b>7. 8. 2008</div>
+        <div class="info-row" style="margin-top:2mm;"><b>Trvalé bydliště</b>Úštěk, Ústecký kraj</div>
+        <div class="info-row" style="margin-top:2mm;"><b>Národnost</b>česká</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="signoff">Souhlasím se zpracováním osobních údajů pro účely výběrového řízení.</div>
+</div>
+</body>
+</html>
