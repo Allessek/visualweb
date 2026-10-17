@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <filter id="marble" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.14 0.55" numOctaves="3" seed="9" result="noise"/>
+      <feColorMatrix in="noise" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0.6 0.6 0.6 0 -0.72" result="veinMask"/>
+      <feFlood flood-color="#c9a24c" result="goldFlood"/>
+      <feComposite in="goldFlood" in2="veinMask" operator="in" result="goldVeins"/>
+      <feGaussianBlur in="goldVeins" stdDeviation="0.25" result="veinsSoft"/>
+      <feComposite in="veinsSoft" in2="SourceGraphic" operator="in" result="veinsClipped"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="veinsClipped"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="#0f1712"/>
+  <circle cx="32" cy="32" r="31" fill="#182119" filter="url(#marble)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#b3893f" stroke-width="1.6"/>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#dab567" stroke-width="0.5" opacity="0.5"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="25" fill="#e9d6a3">CV</text>
+</svg>
