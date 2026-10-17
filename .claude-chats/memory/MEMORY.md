@@ -1,0 +1,5 @@
+- [VisualWeb Framework](visualweb_framework.md) — V2 + Master Protocol locked, workspace-wide scope, status & known gaps
+- [Feedback Style](visualweb_feedback_style.md) — user wants blunt, alibi-free honesty, no over-hedging, no apology loops
+- [Images Are Style Reference](feedback_images_are_style_reference.md) — sent images anchor visual direction, don't auto-grid them as literal content
+- [Polovina Kafe Quality Baseline](feedback_polovina_kafe_quality_baseline.md) — confirmed twice; this site's polish is the standing default bar for every VisualWeb site, "nonstop"
+- [Reference Library (Jarousek06)](visualweb_reference_library.md) — 10 colleague repos as style anchors; 3 reviewed show vanilla static stack, not Next.js — stack conflict flagged, unresolved
