@@ -282,21 +282,35 @@
   /* HERO INTRO — details strip right below the split hero */
   .hero-intro{ padding:72px 0 48px; }
   @media (max-width:720px){ .hero-intro{ padding:52px 0 36px; } }
-  .hero-intro-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start; }
+  .hero-intro-head{ max-width:720px; margin-bottom:32px; }
+  .hero-intro-grid{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+  .hero-intro-grid > *{ position:relative; z-index:1; }
   @media (max-width:860px){ .hero-intro-grid{ grid-template-columns:1fr; gap:28px; } }
+  .hero-deco-lines{ position:absolute; inset:-20px -10px; width:calc(100% + 20px); height:calc(100% + 40px); pointer-events:none; z-index:0; overflow:visible; }
+  .hero-deco-lines line{ stroke:var(--ink); stroke-width:1; opacity:0.16; vector-effect:non-scaling-stroke; }
+  @media (max-width:860px){ .hero-deco-lines{ display:none; } }
   .hero-intro h2{ font-size:clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom:0.4em; }
   .hero-intro h2 em{ font-style:italic; font-weight:500; color:var(--ink-dim); }
-  .hero-sub{ font-size:1.08rem; color:var(--ink-dim); max-width:460px; }
-  .hero-meta{ display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 26px; }
-  .meta-chip{
-    display:flex; align-items:center; gap:9px; background:var(--surface); border:1px solid var(--line);
-    padding:9px 15px; border-radius:6px; font-size:0.86rem; font-weight:500; font-family:'Montserrat', sans-serif;
-    box-shadow:var(--shadow-sm); transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  .hero-sub{ font-size:1.08rem; color:var(--ink-dim); max-width:560px; }
+  .hero-info-list{ display:flex; flex-direction:column; gap:13px; margin:26px 0 32px; list-style:none; padding:0; }
+  .hero-info-item{
+    display:flex; align-items:center; gap:11px; font-size:0.92rem; font-weight:500;
+    font-family:'Montserrat', sans-serif; color:var(--ink-dim);
   }
-  .meta-chip:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
+  .hero-info-item .icon{ color:var(--ink-faint); flex-shrink:0; }
+  .hero-info-item .status-glow{ width:7px; height:7px; border-radius:50%; background:var(--status-closed); flex-shrink:0; box-shadow:0 0 0 3px color-mix(in srgb, var(--status-closed) 20%, transparent); }
+  .hero-info-item.open .status-glow{ background:var(--status-open); box-shadow:0 0 0 3px color-mix(in srgb, var(--status-open) 18%, transparent); animation:pulseDot 2.2s ease-in-out infinite; }
   .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; }
-  .meta-chip .status-glow{ width:7px; height:7px; border-radius:50%; background:var(--status-closed); flex-shrink:0; box-shadow:0 0 0 3px color-mix(in srgb, var(--status-closed) 20%, transparent); }
-  .meta-chip.open .status-glow{ background:var(--status-open); box-shadow:0 0 0 3px color-mix(in srgb, var(--status-open) 18%, transparent); animation:pulseDot 2.2s ease-in-out infinite; }
+  .hero-ctas-stack{ display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+  .hero-links{ display:flex; flex-direction:column; gap:11px; }
+  .hero-link{
+    display:inline-flex; align-items:center; gap:7px; width:fit-content; position:relative;
+    font-family:'Montserrat', sans-serif; font-size:0.9rem; font-weight:600; color:var(--ink);
+    padding-bottom:2px; border-bottom:1px solid var(--line-strong); transition:color .25s var(--ease), border-color .25s var(--ease);
+  }
+  .hero-link .arrow{ transition:transform .25s var(--ease); }
+  .hero-link:hover{ color:var(--ink-dim); border-color:transparent; }
+  .hero-link:hover .arrow{ transform:translateX(3px); }
 
   /* USP STRIP */
   .dock-wrap{ display:flex; justify-content:center; margin-top:-8px; position:relative; z-index:3; }
@@ -398,7 +412,7 @@
   .charter-list{ max-width:760px; margin:0 auto; }
   .charter-row{
     position:relative; display:grid; grid-template-columns:96px 1fr; gap:clamp(16px,4vw,36px);
-    padding:clamp(26px,4vw,40px) 0; padding-left:20px;
+    padding:clamp(15px,2vw,20px) 0; padding-left:20px;
     border-bottom:1px solid var(--line); border-left:2px solid transparent;
     transition:border-color .3s var(--ease), background .3s var(--ease);
   }
@@ -412,7 +426,7 @@
   @media (max-width:560px){ .charter-row{ grid-template-columns:1fr; padding-left:16px; } }
 
   /* BARISTOVA POZNÁMKA — skrytá, odhalí se na klik */
-  .note-box{ max-width:420px; margin:40px auto 0; text-align:center; }
+  .note-box{ max-width:420px; margin:20px auto 0; text-align:center; }
   .note-blocked{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
   .note-blocked span{ display:block; height:12px; border-radius:2px; background:var(--line-strong); margin:0 auto; }
   .note-blocked span:nth-child(1){ width:88%; }
@@ -717,27 +731,34 @@
 
   <section class="hero-intro">
     <div class="wrap">
+      <div class="hero-intro-head rv">
+        <div class="eyebrow">Třída T. G. Masaryka 1084 · Roudnice nad Labem</div>
+        <h2>Malá kavárna. <em>Vkus jednoho člověka.</em></h2>
+        <p class="hero-sub">Malá kavárna s vkusem jednoho člověka, ne velké značky. Zrna pálí česká pražírna The Naughty Dog, zbytek dne — notebook, pes, kniha — je na vás.</p>
+      </div>
+
       <div class="hero-intro-grid">
-        <div class="rv">
-          <div class="eyebrow">Třída T. G. Masaryka 1084 · Roudnice nad Labem</div>
-          <h2>Malá kavárna. <em>Vkus jednoho člověka.</em></h2>
-          <p class="hero-sub">Malá kavárna s vkusem jednoho člověka, ne velké značky. Zrna pálí česká pražírna The Naughty Dog, zbytek dne — notebook, pes, kniha — je na vás.</p>
+        <svg class="hero-deco-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="92" y1="0" x2="20" y2="88"/>
+          <line x1="99" y1="14" x2="42" y2="100"/>
+        </svg>
+        <div class="rv d1">
+          <ul class="hero-info-list">
+            <li class="hero-info-item" id="hoursChip"><span class="status-glow"></span><svg class="icon" width="15" height="15"><use href="#i-clock"/></svg><span id="hoursChipText">Denně 7:30–17:00</span></li>
+            <li class="hero-info-item"><svg class="icon" width="15" height="15"><use href="#i-paw"/></svg>Psi i kočky vítáni</li>
+            <li class="hero-info-item" id="weatherChip" hidden><svg class="icon" width="15" height="15"><use href="#i-cloud"/></svg><span id="weatherChipText"></span></li>
+          </ul>
 
-          <div class="hero-meta">
-            <span class="meta-chip"><svg class="icon" width="15" height="15"><use href="#i-pin"/></svg> Třída T. G. Masaryka 1084</span>
-            <span class="meta-chip" id="hoursChip"><span class="status-glow"></span><svg class="icon" width="15" height="15"><use href="#i-clock"/></svg> <span id="hoursChipText">Denně 7:30–17:00</span></span>
-            <span class="meta-chip"><svg class="icon" width="15" height="15"><use href="#i-paw"/></svg> Psi i kočky vítáni</span>
-            <span class="meta-chip" id="weatherChip" hidden><svg class="icon" width="15" height="15"><use href="#i-cloud"/></svg> <span id="weatherChipText"></span></span>
-          </div>
-
-          <div class="hero-ctas">
+          <div class="hero-ctas-stack">
             <a href="#menu" class="btn btn-primary">Podívat se na menu</a>
-            <a href="#eshop" class="btn btn-ghost">Koupit zrnkovou kávu</a>
-            <a href="#kontakt" class="btn btn-ghost">Najít nás</a>
+            <div class="hero-links">
+              <a href="#eshop" class="hero-link">Koupit zrnkovou kávu <span class="arrow">→</span></a>
+              <a href="#kontakt" class="hero-link">Najít nás <span class="arrow">→</span></a>
+            </div>
           </div>
         </div>
 
-        <div class="dock-wrap rv d1">
+        <div class="dock-wrap rv d2">
           <div class="icon-btns" role="group" aria-label="Co u nás najdete">
             <button class="icon-btn" type="button" aria-label="Zrna The Naughty Dog">
               <span class="icon-btn__back"></span>
